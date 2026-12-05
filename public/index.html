@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boardtape · Self-Hosted Live Performance Archive</title>
+  <meta name="description"
+    content="Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions. Chapters, CUE sheets, artwork renditions, plugin SDK, and homelab Docker deployment under AGPL-3.0-or-later.">
+  <link rel="canonical" href="https://boardtape.org/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boardtape">
+  <meta property="og:title" content="Boardtape · Self-Hosted Live Performance Archive">
+  <meta property="og:description"
+    content="Own your live sets. Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions.">
+  <meta property="og:url" content="https://boardtape.org/">
+  <meta property="og:image" content="https://boardtape.org/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boardtape · Self-Hosted Live Performance Archive">
+  <meta name="twitter:description"
+    content="Own your live sets. Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions.">
+  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card.png">
+  <meta name="theme-color" content="#DFE1D4">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- 0. Sticky Full-Bleed Utility Header -->
+  <header class="site-header">
+    <div class="site-header__grid">
+      <a class="brand-cell" href="/">
+        <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+        <span class="brand-name">Boardtape</span>
+        <span class="brand-tag">v0.1 · AGPL-3.0+</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#why">Why Boardtape</a></li>
+          <li><a class="site-nav__link" href="#workflow">Workflow</a></li>
+          <li><a class="site-nav__link" href="#architecture">Architecture</a></li>
+          <li><a class="site-nav__link" href="#roadmap">Roadmap</a></li>
+          <li><a class="site-nav__link" href="#status">Phase 1 Status</a></li>
+          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape#readme" target="_blank"
+              rel="noopener noreferrer">Docs</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+          stroke-width="1.75" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="main">
+    <!-- 1. Hero Thesis + Interactive Sample Specimen -->
+    <section id="hero" class="band band--hero hero" aria-labelledby="hero-title">
+      <svg class="hero__watermark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+        aria-hidden="true" data-parallax="0.08">
+        <rect x="0" y="0" width="12" height="1" />
+        <rect x="0" y="1" width="14" height="1" />
+        <rect x="0" y="2" width="15" height="2" />
+        <rect x="0" y="4" width="5" height="2" />
+        <rect x="11" y="4" width="5" height="2" />
+        <rect x="0" y="7" width="5" height="1" />
+        <rect x="10" y="7" width="5" height="1" />
+        <rect x="0" y="8" width="14" height="1" />
+        <rect x="0" y="9" width="2" height="1" />
+        <rect x="12" y="9" width="2" height="1" />
+        <rect x="0" y="10" width="14" height="1" />
+        <rect x="0" y="11" width="15" height="1" />
+        <rect x="0" y="12" width="5" height="1" />
+        <rect x="11" y="12" width="5" height="1" />
+        <rect x="0" y="14" width="5" height="2" />
+        <rect x="11" y="14" width="5" height="2" />
+        <rect x="0" y="16" width="16" height="1" />
+        <rect x="0" y="17" width="15" height="1" />
+        <rect x="0" y="18" width="3" height="1" />
+        <rect x="6" y="18" width="2" height="1" />
+        <rect x="11" y="18" width="3" height="1" />
+        <rect x="0" y="19" width="13" height="1" />
+      </svg>
+
+      <div class="band-inner">
+        <div class="hero__split">
+          <div class="hero__copy">
+            <div class="hero__headline-group">
+              <h1 id="hero-title" class="hero__title">Own your live sets. Not a folder of nameless MP3s.</h1>
+              <p class="hero__lead">
+                Boardtape is an open-source, self-hosted archive built for DJ sets, concerts, festival streams, and
+                radio sessions. Organize long-form recordings with chapters, CUE sheets, artwork renditions, and
+                browser-initiated tracklist imports.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="https://github.com/Boardtape/boardtape" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>View on GitHub</span>
+                  <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                  </svg>
+                </a>
+                <a class="btn btn--secondary" href="https://github.com/Boardtape/boardtape#readme" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>Read the README</span>
+                  <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <ul class="hero__meta-strip" aria-label="Project specifications">
+              <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Pre-v1 · Phase 1 Active
+              </li>
+              <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>AGPL-3.0-or-later</li>
+              <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Homelab-First Docker
+              </li>
+              <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>boardtape-sdk</li>
+            </ul>
+          </div>
+
+          <div class="hero__specimen-wrap">
+            <div class="specimen" aria-label="Interactive sample archive entry">
+              <div class="specimen__topbar stamp">
+                <span class="specimen__badge">
+                  <span class="specimen__led" aria-hidden="true"></span>
+                  Sample Archive Entry
+                </span>
+                <span>Radio Session · 02:04:18 · FLAC</span>
+              </div>
+
+              <div class="specimen__header">
+                <div>
+                  <p class="specimen__title">Late Night Tape Broadcast, Vol. 04</p>
+                  <p class="specimen__subtitle">Illustrative CUE + chapter structure · Click a cue point</p>
+                </div>
+                <div class="specimen__timecode-box">
+                  <span class="specimen__time-label stamp">Cue Position</span>
+                  <span id="specimen-timecode" class="specimen__time-value mono">00:24:15</span>
+                </div>
+              </div>
+
+              <div id="specimen-meter" class="specimen__meter" aria-hidden="true">
+                <span class="meter-seg is-filled"></span>
+                <span class="meter-seg is-filled"></span>
+                <span class="meter-seg is-filled"></span>
+                <span class="meter-seg is-head"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+                <span class="meter-seg"></span>
+              </div>
+
+              <div class="specimen__chapters" role="group" aria-label="Sample chapter cues">
+                <button type="button" class="chapter-btn" aria-pressed="false" data-time="00:00:00" data-head="0"
+                  data-cue="INDEX 01 · INTRO / AMBIENT BED" data-rendition="CHAPTERS.CUE + COVER ART">
+                  <span class="chapter-btn__time mono">00:00:00</span>
+                  <span class="chapter-btn__label">Warm-Up / Station Intro</span>
+                  <span class="chapter-btn__tag stamp">Cue 01</span>
+                </button>
+                <button type="button" class="chapter-btn" aria-pressed="true" data-time="00:24:15" data-head="3"
+                  data-cue="INDEX 02 · TAPE DUB TRANSITION" data-rendition="CHAPTERS.CUE + TAGS + SYNC">
+                  <span class="chapter-btn__time mono">00:24:15</span>
+                  <span class="chapter-btn__label">Tape Dub Cut</span>
+                  <span class="chapter-btn__tag stamp">Cue 02</span>
+                </button>
+                <button type="button" class="chapter-btn" aria-pressed="false" data-time="01:08:40" data-head="8"
+                  data-cue="INDEX 03 · PEAK ROOM ID" data-rendition="CHAPTERS.CUE + ID3/VORBIS">
+                  <span class="chapter-btn__time mono">01:08:40</span>
+                  <span class="chapter-btn__label">Peak Room Sequence</span>
+                  <span class="chapter-btn__tag stamp">Cue 03</span>
+                </button>
+                <button type="button" class="chapter-btn" aria-pressed="false" data-time="01:49:10" data-head="13"
+                  data-cue="INDEX 04 · CLOSING ENCORE" data-rendition="CHAPTERS.CUE + PLAYER SYNC">
+                  <span class="chapter-btn__time mono">01:49:10</span>
+                  <span class="chapter-btn__label">Closing Encore</span>
+                  <span class="chapter-btn__tag stamp">Cue 04</span>
+                </button>
+              </div>
+
+              <div class="specimen__readout">
+                <div>
+                  <span class="readout-cell__key stamp">Active CUE Entry</span>
+                  <span id="specimen-cue" class="readout-cell__val mono">INDEX 02 · TAPE DUB TRANSITION</span>
+                </div>
+                <div>
+                  <span class="readout-cell__key stamp">Rendition Output</span>
+                  <span id="specimen-rendition" class="readout-cell__val mono">CHAPTERS.CUE + TAGS + SYNC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Why Live Sets Break Album Libraries -->
+    <section id="why" class="band band--subtle" aria-labelledby="why-title">
+      <div class="band-inner">
+        <div class="band-header">
+          <h2 id="why-title" class="band-header__title">Album libraries break on two-hour recordings.</h2>
+          <p class="band-header__summary">
+            Conventional music servers assume ten discrete tracks from a studio release. Live performances are
+            continuous broadcasts: unindexed, multi-hour files paired with tracklists scattered across radio pages and
+            forums.
+          </p>
+        </div>
+
+        <div class="ledger-3col">
+          <article class="ledger-col">
+            <span class="ledger-col__code stamp">01 // Continuous Sets</span>
+            <h3 class="ledger-col__title">Built for long-form performances</h3>
+            <p class="ledger-col__body">
+              Keep full two-hour DJ mixes, live soundboard recordings, festival captures, and radio episodes intact as
+              single archival performances, navigable by embedded chapters and CUE points instead of chopped-up MP3s.
+            </p>
+          </article>
+
+          <article class="ledger-col">
+            <span class="ledger-col__code stamp">02 // Link-Rot Immunity</span>
+            <h3 class="ledger-col__title">Keep the audio and the tracklist</h3>
+            <p class="ledger-col__body">
+              Streams expire, radio archives rotate off air, and tracklist threads vanish. Boardtape stores your
+              recording alongside verified setlists, dates, venues, and artwork on disk you actually control.
+            </p>
+          </article>
+
+          <article class="ledger-col">
+            <span class="ledger-col__code stamp">03 // AGPL-3.0-or-later</span>
+            <h3 class="ledger-col__title">Self-hosted and copyleft by design</h3>
+            <p class="ledger-col__body">
+              No SaaS lock-in, no hosted account wall, and no telemetry. Deployed on your own homelab via Docker and
+              licensed under AGPL-3.0-or-later so improvements stay open to the entire archive community.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ingest -> Structure -> Publish -> Player Sync Signal Bus -->
+    <section id="workflow" class="band band--workflow workflow" aria-labelledby="workflow-title">
+      <div class="workflow__dot-plane" aria-hidden="true" data-parallax="0.06"></div>
+
+      <div class="band-inner">
+        <div class="band-header">
+          <h2 id="workflow-title" class="band-header__title">From folder drop to synced playback.</h2>
+          <p class="band-header__summary">
+            Every performance moves through a clean, inspectable pipeline: raw master files stay untouched on disk while
+            Boardtape builds structured metadata, portable renditions, and player-ready exports.
+          </p>
+        </div>
+
+        <ol class="signal-bus">
+          <li class="signal-stage">
+            <div class="signal-stage__head">
+              <span class="signal-stage__step stamp">
+                <span class="signal-stage__num">01</span>
+                <span>Ingest</span>
+              </span>
+              <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2 7H12M8 3L12 7L8 11" />
+              </svg>
+            </div>
+            <h3 class="signal-stage__title">Bring local files and live tracklists</h3>
+            <p class="signal-stage__body">
+              Point <code>import-dir</code> at existing folders of recordings on your NAS or server, and capture
+              tracklists directly from the web using the browser bookmarklet handoff.
+            </p>
+            <p class="signal-stage__io mono">IN: AUDIO + BOOKMARKLET URL</p>
+          </li>
+
+          <li class="signal-stage">
+            <div class="signal-stage__head">
+              <span class="signal-stage__step stamp">
+                <span class="signal-stage__num">02</span>
+                <span>Structure</span>
+              </span>
+              <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2 7H12M8 3L12 7L8 11" />
+              </svg>
+            </div>
+            <h3 class="signal-stage__title">Index chapters, CUEs, and plugins</h3>
+            <p class="signal-stage__body">
+              Normalize artists, event dates, timestamps, and CUE markers into a clean catalog. Extend matching or
+              metadata enrichment cleanly through <code>boardtape-sdk</code>.
+            </p>
+            <p class="signal-stage__io mono">OUT: CUE + CHAPTER INDEX</p>
+          </li>
+
+          <li class="signal-stage">
+            <div class="signal-stage__head">
+              <span class="signal-stage__step stamp">
+                <span class="signal-stage__num">03</span>
+                <span>Publish</span>
+              </span>
+              <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2 7H12M8 3L12 7L8 11" />
+              </svg>
+            </div>
+            <h3 class="signal-stage__title">Generate clean renditions</h3>
+            <p class="signal-stage__body">
+              Write portable output renditions (chapters, CUE sheets, audio tags, and embedded artwork) without ever
+              mutating your original archival master file.
+            </p>
+            <p class="signal-stage__io mono">OUT: TAGGED RENDITIONS</p>
+          </li>
+
+          <li class="signal-stage">
+            <div class="signal-stage__head">
+              <span class="signal-stage__step stamp">
+                <span class="signal-stage__num">04</span>
+                <span>Player Sync</span>
+              </span>
+              <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h3 class="signal-stage__title">Sync sets out to listen</h3>
+            <p class="signal-stage__body">
+              Push cleanly tagged, chapter-aware live performances out to compatible playback libraries and portable
+              devices with artwork and timestamps intact.
+            </p>
+            <p class="signal-stage__io mono">DEST: PLAYBACK LIBRARIES</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Architecture & Extensibility Ledger -->
+    <section id="architecture" class="band band--subtle" aria-labelledby="arch-title">
+      <div class="band-inner">
+        <div class="arch-split">
+          <div class="arch-split__aside">
+            <div class="arch-split__sticky">
+              <h2 id="arch-title" class="arch-split__title">Boring infrastructure built to outlive trends.</h2>
+              <p class="arch-split__copy">
+                Your archive shouldn't require a managed database cluster or fragile cloud services to stay online.
+                Boardtape is designed around single-host homelabs, readable files on disk, and clean extension points.
+              </p>
+              <div class="arch-split__license">
+                <p class="arch-split__license-head stamp">License // AGPL-3.0-or-later</p>
+                <p>
+                  Every server workflow, rendition pipeline, and core archive feature remains copyleft open source, free
+                  to inspect, audit, fork, and self-host forever.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-rows">
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">DOCKER COMPOSE</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Homelab-first deployment</h3>
+                <p class="arch-row__body">
+                  Built to run cleanly on a home server, Raspberry Pi, or NAS via <code>docker compose up</code> with
+                  predictable mounted volumes for masters, renditions, and app state.
+                </p>
+              </div>
+            </article>
+
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">SQLITE -&gt; POSTGRES</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Zero-ops default, clear growth path</h3>
+                <p class="arch-row__body">
+                  Starts with embedded SQLite so single-node setups need zero external services, while preserving a
+                  clean relational path to PostgreSQL as your library grows.
+                </p>
+              </div>
+            </article>
+
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">boardtape-sdk</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Typed plugin SDK for sources &amp; sync</h3>
+                <p class="arch-row__body">
+                  Add custom metadata sources, tracklist parsers, or downstream player sync targets through
+                  <code>boardtape-sdk</code> without patching core archive internals.
+                </p>
+              </div>
+            </article>
+
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">import-dir</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Bulk directory ingestion</h3>
+                <p class="arch-row__body">
+                  Bring decades of accumulated recordings into Boardtape cleanly with <code>import-dir</code>, scanning
+                  existing folder trees without reorganizing or corrupting archival files.
+                </p>
+              </div>
+            </article>
+
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">BOOKMARKLET</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Browser-initiated tracklist imports</h3>
+                <p class="arch-row__body">
+                  Spot a live mix or radio archive in your browser and trigger an import straight to your self-hosted
+                  instance, handing off page context and tracklist metadata without brittle scraping daemons.
+                </p>
+              </div>
+            </article>
+
+            <article class="arch-row">
+              <div class="arch-row__key">
+                <span class="arch-row__tag mono">RENDITIONS</span>
+              </div>
+              <div>
+                <h3 class="arch-row__title">Chapters, CUE, tags, and artwork</h3>
+                <p class="arch-row__body">
+                  Generate player-compatible renditions carrying chapter markers, standardized CUE sheets, audio tags,
+                  and cover artwork while keeping source recordings untouched.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Committed Broadcast Cobalt Roadmap Deck -->
+    <section id="roadmap" class="band band--roadmap" data-theme-surface="accent" aria-labelledby="roadmap-title">
+      <div class="roadmap__grid-plane" aria-hidden="true" data-parallax="0.05"></div>
+
+      <div class="band-inner">
+        <div class="band-header">
+          <h2 id="roadmap-title" class="band-header__title">Planned beyond Phase 1.</h2>
+          <p class="band-header__summary">
+            Core ingest, renditions, and homelab Docker deployment come first. Once the foundation settles, these planned additions extend how Boardtape fits into everyday listening.
+          </p>
+        </div>
+
+        <ol class="roadmap-queue" aria-label="Release sequence">
+          <li class="roadmap-queue__slot roadmap-queue__slot--active stamp">Phase 1 · Active</li>
+          <li class="roadmap-queue__slot stamp">Next 01 · Sync</li>
+          <li class="roadmap-queue__slot stamp">Next 02 · Enrich</li>
+          <li class="roadmap-queue__slot stamp">Next 03 · Web UI</li>
+        </ol>
+
+        <div class="roadmap-deck">
+          <article class="roadmap-bay roadmap-bay--lead">
+            <div class="roadmap-bay__top">
+              <svg class="roadmap-bay__icon" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="2" width="2" height="8" />
+                <rect x="4" y="4" width="2" height="6" />
+                <rect x="7" y="1" width="2" height="9" />
+                <rect x="10" y="5" width="1" height="5" />
+              </svg>
+              <span class="roadmap-bay__tag stamp">Planned · Sync</span>
+            </div>
+            <h3 class="roadmap-bay__title">Integration with Music Assistant</h3>
+            <p class="roadmap-bay__body">
+              Connect Boardtape renditions and chapter metadata directly to Music Assistant so long-form live sets play alongside your existing home audio library without manual file juggling.
+            </p>
+            <p class="roadmap-bay__io mono">RENDITIONS + CHAPTERS -&gt; MUSIC ASSISTANT</p>
+          </article>
+
+          <div class="roadmap-stack">
+            <article class="roadmap-bay">
+              <div class="roadmap-bay__top">
+                <svg class="roadmap-bay__icon" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                  <rect x="1" y="2" width="10" height="2" />
+                  <rect x="1" y="5" width="7" height="2" />
+                  <rect x="1" y="8" width="9" height="2" />
+                  <rect x="9" y="5" width="2" height="2" />
+                </svg>
+                <span class="roadmap-bay__tag stamp">Planned · Enrich</span>
+              </div>
+              <h3 class="roadmap-bay__title">Automated track name and cue retrieval</h3>
+              <p class="roadmap-bay__body">
+                Pull candidate track names, timestamps, and CUE timings automatically from supported sources to reduce manual tracklist cleanup.
+              </p>
+              <p class="roadmap-bay__io mono">TRACKLIST + CUE TIMINGS</p>
+            </article>
+
+            <article class="roadmap-bay">
+              <div class="roadmap-bay__top">
+                <svg class="roadmap-bay__icon" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                  <rect x="1" y="1" width="10" height="2" />
+                  <rect x="1" y="4" width="1" height="7" />
+                  <rect x="10" y="4" width="1" height="7" />
+                  <rect x="1" y="10" width="10" height="1" />
+                  <rect x="3" y="5" width="3" height="4" />
+                  <rect x="7" y="5" width="2" height="2" />
+                </svg>
+                <span class="roadmap-bay__tag stamp">Planned · Web UI</span>
+              </div>
+              <h3 class="roadmap-bay__title">Lightweight management UI</h3>
+              <p class="roadmap-bay__body">
+                Browse archived performances, inspect chapter cues, review metadata matches, and manage renditions from a fast, minimal web interface.
+              </p>
+              <p class="roadmap-bay__io mono">MINIMAL BROWSER CONTROL</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="roadmap-note">
+          Roadmap items are planned work rather than shipped Phase 1 features. Track progress or suggest integrations in
+          <a class="roadmap-note__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Issues</span>
+            <svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+            </svg>
+          </a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Pre-v1 Status & Hardware Deployment Bay -->
+    <section id="status" class="band band--hardware" data-theme-surface="dark" aria-labelledby="status-title">
+      <div class="band-inner">
+        <div class="hardware-split">
+          <div class="hardware-status">
+            <h2 id="status-title" class="hardware-status__title">Pre-v1, open source, built in public.</h2>
+            <p class="hardware-status__copy">
+              Boardtape is actively under Phase 1 development. We are shipping the core ingest, chapter/CUE rendition,
+              plugin SDK, and homelab deployment workflows openly, with no inflated maturity claims and no closed betas.
+            </p>
+            <p class="hardware-status__copy">
+              Follow progress, read the README documentation, or jump into issues and plugin ideas directly on GitHub.
+            </p>
+            <div class="hardware-status__links">
+              <a class="btn btn--hardware" href="https://github.com/Boardtape/boardtape#readme" target="_blank"
+                rel="noopener noreferrer">
+                <span>Read README &amp; Docs</span>
+                <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg>
+              </a>
+              <a class="btn btn--hardware-ghost" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                rel="noopener noreferrer">
+                <span>Open Issues</span>
+                <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div id="phase-1-quickstart" class="bay-panel">
+            <div class="bay-panel__header stamp">
+              <span class="bay-panel__status">
+                <span class="bay-panel__led" aria-hidden="true"></span>
+                <span>Boardtape/boardtape</span>
+              </span>
+              <span class="bay-panel__phase">Phase 1 · Pre-v1</span>
+            </div>
+
+            <div class="bay-copy-row">
+              <code id="repo-url-code" class="bay-copy-row__code">https://github.com/Boardtape/boardtape</code>
+              <button type="button" class="copy-btn" data-copy="https://github.com/Boardtape/boardtape"
+                aria-label="Copy Boardtape GitHub repository URL">
+                <svg class="icon" width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                  stroke-width="1.5" aria-hidden="true">
+                  <rect x="4.5" y="4.5" width="7.5" height="7.5" />
+                  <path d="M9.5 4.5V2H2V9.5H4.5" />
+                </svg>
+                <span class="copy-btn__text">Copy</span>
+              </button>
+            </div>
+
+            <div class="bay-panel__body">
+              <!-- Phase 1 Quick Start CLI block placeholder: populate commands here once Phase 1 ships -->
+              <div class="bay-readout">
+                <span class="bay-readout__label stamp">Quick Start Commands // Populating With Phase 1</span>
+                <p class="bay-readout__note">
+                  Copy-paste <code>docker compose up</code> and <code>import-dir</code> Quick Start commands will land
+                  right here alongside the Phase 1 release. Until then, follow setup notes in the <a class="bay-link"
+                    href="https://github.com/Boardtape/boardtape#readme" target="_blank"
+                    rel="noopener noreferrer">Boardtape README</a>.
+                </p>
+              </div>
+
+              <div class="bay-spec-grid">
+                <div class="bay-spec">
+                  <span class="bay-spec__k stamp">License</span>
+                  <span class="bay-spec__v mono">AGPL-3.0-or-later</span>
+                </div>
+                <div class="bay-spec">
+                  <span class="bay-spec__k stamp">Target Runtime</span>
+                  <span class="bay-spec__v mono">Docker Compose · SQLite/PG</span>
+                </div>
+                <div class="bay-spec">
+                  <span class="bay-spec__k stamp">Plugin Boundary</span>
+                  <span class="bay-spec__v mono">boardtape-sdk</span>
+                </div>
+                <div class="bay-spec">
+                  <span class="bay-spec__k stamp">Ingest Paths</span>
+                  <span class="bay-spec__v mono">import-dir + Bookmarklet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Why the Name "Boardtape" -->
+    <section id="name" class="band band--origin" aria-labelledby="origin-title">
+      <div class="band-inner">
+        <div class="origin-split">
+          <div class="origin-editorial">
+            <h2 id="origin-title" class="origin-head__title">Why "Boardtape"?</h2>
+            <p class="origin-lead">
+              In live music, "board tape" carries a fitting dual meaning.
+            </p>
+            <dl class="origin-defs">
+              <div class="origin-def">
+                <dt class="origin-def__head">
+                  <span class="origin-def__num stamp">01 // Soundboard Recording</span>
+                  <span class="origin-def__term">Soundboard recording</span>
+                </dt>
+                <dd class="origin-def__desc">
+                  A direct audio recording captured straight from the front-of-house (FOH) mixing console during a concert. Bypassing room acoustics and crowd chatter makes it far cleaner than an audience bootleg, even if the dry instrument balance differs from what the live crowd heard.
+                </dd>
+              </div>
+              <div class="origin-def">
+                <dt class="origin-def__head">
+                  <span class="origin-def__num stamp">02 // Console Label Tape</span>
+                  <span class="origin-def__term">Console label tape</span>
+                </dt>
+                <dd class="origin-def__desc">
+                  The low-tack, writable paper tape engineers stick across mixing consoles, gear, and stage spots to label channels and marks, peeling away cleanly without leaving sticky residue.
+                </dd>
+              </div>
+            </dl>
+            <p class="origin-tiein">
+              Together, those meanings capture what <strong>Boardtape</strong> is built to do: give DJ sets, concerts, festival streams, and radio sessions a clean, direct home on your own hardware, with clear tracklists, chapters, and labels that keep your original files untouched.
+            </p>
+          </div>
+
+          <figure class="origin-waves" aria-label="Visual reference for both meanings of board tape: FOH soundboard vs audience bootleg waveforms, and a low-tack console label tape strip">
+            <div class="wave-track wave-track--foh">
+              <div class="wave-track__head">
+                <span class="wave-track__title stamp">FOH Soundboard</span>
+                <span class="wave-track__sub mono">Direct console feed · dry mix</span>
+              </div>
+              <svg class="wave-track__svg" viewBox="0 0 160 28" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="13" width="3" height="2" />
+                <rect x="7" y="10" width="3" height="8" />
+                <rect x="12" y="5" width="3" height="18" />
+                <rect x="17" y="11" width="3" height="6" />
+                <rect x="22" y="13" width="3" height="2" />
+                <rect x="27" y="7" width="3" height="14" />
+                <rect x="32" y="3" width="3" height="22" />
+                <rect x="37" y="9" width="3" height="10" />
+                <rect x="42" y="13" width="3" height="2" />
+                <rect x="47" y="12" width="3" height="4" />
+                <rect x="52" y="6" width="3" height="16" />
+                <rect x="57" y="2" width="3" height="24" />
+                <rect x="62" y="10" width="3" height="8" />
+                <rect x="67" y="13" width="3" height="2" />
+                <rect x="72" y="8" width="3" height="12" />
+                <rect x="77" y="4" width="3" height="20" />
+                <rect x="82" y="11" width="3" height="6" />
+                <rect x="87" y="13" width="3" height="2" />
+                <rect x="92" y="6" width="3" height="16" />
+                <rect x="97" y="9" width="3" height="10" />
+                <rect x="102" y="3" width="3" height="22" />
+                <rect x="107" y="12" width="3" height="4" />
+                <rect x="112" y="13" width="3" height="2" />
+                <rect x="117" y="7" width="3" height="14" />
+                <rect x="122" y="4" width="3" height="20" />
+                <rect x="127" y="10" width="3" height="8" />
+                <rect x="132" y="13" width="3" height="2" />
+                <rect x="137" y="8" width="3" height="12" />
+                <rect x="142" y="5" width="3" height="18" />
+                <rect x="147" y="11" width="3" height="6" />
+                <rect x="152" y="13" width="3" height="2" />
+                <rect x="157" y="12" width="3" height="4" />
+              </svg>
+            </div>
+
+            <div class="wave-track wave-track--aud">
+              <div class="wave-track__head">
+                <span class="wave-track__title stamp">Audience Bootleg</span>
+                <span class="wave-track__sub mono">Room acoustics · crowd noise</span>
+              </div>
+              <svg class="wave-track__svg" viewBox="0 0 160 28" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="8" width="3" height="12" />
+                <rect x="7" y="6" width="3" height="16" />
+                <rect x="12" y="4" width="3" height="20" />
+                <rect x="17" y="7" width="3" height="14" />
+                <rect x="22" y="5" width="3" height="18" />
+                <rect x="27" y="8" width="3" height="12" />
+                <rect x="32" y="3" width="3" height="22" />
+                <rect x="37" y="6" width="3" height="16" />
+                <rect x="42" y="7" width="3" height="14" />
+                <rect x="47" y="5" width="3" height="18" />
+                <rect x="52" y="8" width="3" height="12" />
+                <rect x="57" y="2" width="3" height="24" />
+                <rect x="62" y="6" width="3" height="16" />
+                <rect x="67" y="7" width="3" height="14" />
+                <rect x="72" y="5" width="3" height="18" />
+                <rect x="77" y="4" width="3" height="20" />
+                <rect x="82" y="8" width="3" height="12" />
+                <rect x="87" y="6" width="3" height="16" />
+                <rect x="92" y="5" width="3" height="18" />
+                <rect x="97" y="7" width="3" height="14" />
+                <rect x="102" y="3" width="3" height="22" />
+                <rect x="107" y="6" width="3" height="16" />
+                <rect x="112" y="8" width="3" height="12" />
+                <rect x="117" y="5" width="3" height="18" />
+                <rect x="122" y="4" width="3" height="20" />
+                <rect x="127" y="7" width="3" height="14" />
+                <rect x="132" y="6" width="3" height="16" />
+                <rect x="137" y="5" width="3" height="18" />
+                <rect x="142" y="7" width="3" height="14" />
+                <rect x="147" y="8" width="3" height="12" />
+                <rect x="152" y="6" width="3" height="16" />
+                <rect x="157" y="9" width="3" height="10" />
+              </svg>
+            </div>
+            <div class="wave-track wave-track--tape">
+              <div class="wave-track__head">
+                <span class="wave-track__title stamp">Console Label Tape</span>
+                <span class="wave-track__sub mono">Low-tack paper · zero residue</span>
+              </div>
+              <div class="tape-strip mono" aria-hidden="true">
+                <div class="tape-strip__cell">
+                  <span class="tape-strip__ch">01</span>
+                  <span class="tape-strip__label">KICK</span>
+                </div>
+                <div class="tape-strip__cell">
+                  <span class="tape-strip__ch">02</span>
+                  <span class="tape-strip__label">BASS</span>
+                </div>
+                <div class="tape-strip__cell">
+                  <span class="tape-strip__ch">03</span>
+                  <span class="tape-strip__label">VOX</span>
+                </div>
+                <div class="tape-strip__cell tape-strip__cell--foh">
+                  <span class="tape-strip__ch">04</span>
+                  <span class="tape-strip__label">FOH L/R</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Desktop Margin Timecode Rail (>= 1200px) -->
+  <nav class="timecode-rail" aria-label="Section timeline">
+    <div class="timecode-rail__track">
+      <a href="#hero" class="timecode-tick is-active" data-section="hero" aria-current="location" aria-label="Overview (00:00)" title="Overview">00:00</a>
+      <a href="#why" class="timecode-tick" data-section="why" aria-label="Why Boardtape (00:30)" title="Why Boardtape">00:30</a>
+      <a href="#workflow" class="timecode-tick" data-section="workflow" aria-label="Workflow (01:00)" title="Workflow">01:00</a>
+      <a href="#architecture" class="timecode-tick" data-section="architecture" aria-label="Architecture (01:30)" title="Architecture">01:30</a>
+      <a href="#roadmap" class="timecode-tick" data-section="roadmap" aria-label="Roadmap (02:00)" title="Roadmap">02:00</a>
+      <a href="#status" class="timecode-tick" data-section="status" aria-label="Phase 1 Status (02:30)" title="Phase 1 Status">02:30</a>
+      <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (03:00)" title="Why Boardtape?">03:00</a>
+    </div>
+  </nav>
+  </div>
+
+  <!-- 6. Full-Bleed Colophon & Footer -->
+  <footer class="site-footer">
+    <div class="band-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+            aria-hidden="true">
+            <rect x="0" y="0" width="12" height="1" />
+            <rect x="0" y="1" width="14" height="1" />
+            <rect x="0" y="2" width="15" height="2" />
+            <rect x="0" y="4" width="5" height="2" />
+            <rect x="11" y="4" width="5" height="2" />
+            <rect x="0" y="7" width="5" height="1" />
+            <rect x="10" y="7" width="5" height="1" />
+            <rect x="0" y="8" width="14" height="1" />
+            <rect x="0" y="9" width="2" height="1" />
+            <rect x="12" y="9" width="2" height="1" />
+            <rect x="0" y="10" width="14" height="1" />
+            <rect x="0" y="11" width="15" height="1" />
+            <rect x="0" y="12" width="5" height="1" />
+            <rect x="11" y="12" width="5" height="1" />
+            <rect x="0" y="14" width="5" height="2" />
+            <rect x="11" y="14" width="5" height="2" />
+            <rect x="0" y="16" width="16" height="1" />
+            <rect x="0" y="17" width="15" height="1" />
+            <rect x="0" y="18" width="3" height="1" />
+            <rect x="6" y="18" width="2" height="1" />
+            <rect x="11" y="18" width="3" height="1" />
+            <rect x="0" y="19" width="13" height="1" />
+          </svg>
+          <div class="footer-brand__text">
+            <span class="footer-brand__name">Boardtape</span>
+          </div>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Boardtape/boardtape#readme" target="_blank" rel="noopener noreferrer">README /
+            Docs</a>
+          <a href="https://github.com/Boardtape/boardtape/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/Boardtape/boardtape/blob/main/LICENSE" target="_blank"
+            rel="noopener noreferrer">AGPL-3.0-or-later</a>
+        </nav>
+
+        <p class="footer-colophon">
+          Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank" rel="noopener noreferrer">Andrew Egenes</a> · Zero trackers · Zero cookies
+        </p>
+      </div>
+
+      <div class="footer-cassette">
+        <div id="cassette-deck" class="cassette-deck" data-playing="true">
+          <svg class="cassette-svg" viewBox="0 0 180 84" shape-rendering="crispEdges" role="img" aria-label="Interactive 8-bit Boardtape C-90 cassette tape with spinning reels and live transport controls">
+            <g fill="#12150B">
+              <rect x="6" y="3" width="168" height="1" />
+              <rect x="6" y="4" width="168" height="1" />
+              <rect x="4" y="5" width="4" height="1" />
+              <rect x="172" y="5" width="4" height="1" />
+              <rect x="4" y="6" width="4" height="1" />
+              <rect x="172" y="6" width="4" height="1" />
+              <rect x="4" y="7" width="2" height="1" />
+              <rect x="8" y="7" width="4" height="1" />
+              <rect x="168" y="7" width="4" height="1" />
+              <rect x="174" y="7" width="2" height="1" />
+              <rect x="4" y="8" width="2" height="1" />
+              <rect x="8" y="8" width="1" height="1" />
+              <rect x="11" y="8" width="1" height="1" />
+              <rect x="168" y="8" width="1" height="1" />
+              <rect x="171" y="8" width="1" height="1" />
+              <rect x="174" y="8" width="2" height="1" />
+              <rect x="4" y="9" width="2" height="1" />
+              <rect x="8" y="9" width="1" height="1" />
+              <rect x="11" y="9" width="1" height="1" />
+              <rect x="18" y="9" width="144" height="1" />
+              <rect x="168" y="9" width="1" height="1" />
+              <rect x="171" y="9" width="1" height="1" />
+              <rect x="174" y="9" width="2" height="1" />
+              <rect x="4" y="10" width="2" height="1" />
+              <rect x="8" y="10" width="4" height="1" />
+              <rect x="18" y="10" width="1" height="1" />
+              <rect x="39" y="10" width="1" height="1" />
+              <rect x="161" y="10" width="1" height="1" />
+              <rect x="168" y="10" width="4" height="1" />
+              <rect x="174" y="10" width="2" height="1" />
+              <rect x="4" y="11" width="2" height="1" />
+              <rect x="18" y="11" width="1" height="1" />
+              <rect x="21" y="11" width="12" height="1" />
+              <rect x="39" y="11" width="1" height="1" />
+              <rect x="161" y="11" width="1" height="1" />
+              <rect x="174" y="11" width="2" height="1" />
+              <rect x="4" y="12" width="2" height="1" />
+              <rect x="18" y="12" width="1" height="1" />
+              <rect x="21" y="12" width="14" height="1" />
+              <rect x="39" y="12" width="1" height="1" />
+              <rect x="161" y="12" width="1" height="1" />
+              <rect x="174" y="12" width="2" height="1" />
+              <rect x="4" y="13" width="2" height="1" />
+              <rect x="18" y="13" width="1" height="1" />
+              <rect x="21" y="13" width="15" height="1" />
+              <rect x="39" y="13" width="1" height="1" />
+              <rect x="161" y="13" width="1" height="1" />
+              <rect x="174" y="13" width="2" height="1" />
+              <rect x="4" y="14" width="2" height="1" />
+              <rect x="18" y="14" width="1" height="1" />
+              <rect x="21" y="14" width="15" height="1" />
+              <rect x="39" y="14" width="1" height="1" />
+              <rect x="161" y="14" width="1" height="1" />
+              <rect x="174" y="14" width="2" height="1" />
+              <rect x="4" y="15" width="2" height="1" />
+              <rect x="18" y="15" width="1" height="1" />
+              <rect x="21" y="15" width="5" height="1" />
+              <rect x="32" y="15" width="5" height="1" />
+              <rect x="39" y="15" width="1" height="1" />
+              <rect x="161" y="15" width="1" height="1" />
+              <rect x="174" y="15" width="2" height="1" />
+              <rect x="4" y="16" width="2" height="1" />
+              <rect x="18" y="16" width="1" height="1" />
+              <rect x="21" y="16" width="5" height="1" />
+              <rect x="32" y="16" width="5" height="1" />
+              <rect x="39" y="16" width="1" height="1" />
+              <rect x="161" y="16" width="1" height="1" />
+              <rect x="174" y="16" width="2" height="1" />
+              <rect x="4" y="17" width="2" height="1" />
+              <rect x="18" y="17" width="1" height="1" />
+              <rect x="39" y="17" width="1" height="1" />
+              <rect x="161" y="17" width="1" height="1" />
+              <rect x="174" y="17" width="2" height="1" />
+              <rect x="4" y="18" width="2" height="1" />
+              <rect x="18" y="18" width="1" height="1" />
+              <rect x="21" y="18" width="5" height="1" />
+              <rect x="31" y="18" width="5" height="1" />
+              <rect x="39" y="18" width="1" height="1" />
+              <rect x="161" y="18" width="1" height="1" />
+              <rect x="174" y="18" width="2" height="1" />
+              <rect x="4" y="19" width="2" height="1" />
+              <rect x="18" y="19" width="1" height="1" />
+              <rect x="21" y="19" width="14" height="1" />
+              <rect x="39" y="19" width="1" height="1" />
+              <rect x="161" y="19" width="1" height="1" />
+              <rect x="174" y="19" width="2" height="1" />
+              <rect x="4" y="20" width="2" height="1" />
+              <rect x="18" y="20" width="1" height="1" />
+              <rect x="21" y="20" width="2" height="1" />
+              <rect x="33" y="20" width="2" height="1" />
+              <rect x="39" y="20" width="1" height="1" />
+              <rect x="161" y="20" width="1" height="1" />
+              <rect x="174" y="20" width="2" height="1" />
+              <rect x="4" y="21" width="2" height="1" />
+              <rect x="18" y="21" width="1" height="1" />
+              <rect x="21" y="21" width="14" height="1" />
+              <rect x="39" y="21" width="1" height="1" />
+              <rect x="161" y="21" width="1" height="1" />
+              <rect x="174" y="21" width="2" height="1" />
+              <rect x="4" y="22" width="2" height="1" />
+              <rect x="18" y="22" width="1" height="1" />
+              <rect x="21" y="22" width="15" height="1" />
+              <rect x="39" y="22" width="1" height="1" />
+              <rect x="161" y="22" width="1" height="1" />
+              <rect x="174" y="22" width="2" height="1" />
+              <rect x="4" y="23" width="2" height="1" />
+              <rect x="18" y="23" width="1" height="1" />
+              <rect x="21" y="23" width="5" height="1" />
+              <rect x="32" y="23" width="5" height="1" />
+              <rect x="39" y="23" width="1" height="1" />
+              <rect x="161" y="23" width="1" height="1" />
+              <rect x="174" y="23" width="2" height="1" />
+              <rect x="4" y="24" width="2" height="1" />
+              <rect x="18" y="24" width="1" height="1" />
+              <rect x="39" y="24" width="1" height="1" />
+              <rect x="161" y="24" width="1" height="1" />
+              <rect x="174" y="24" width="2" height="1" />
+              <rect x="4" y="25" width="3" height="1" />
+              <rect x="18" y="25" width="1" height="1" />
+              <rect x="21" y="25" width="5" height="1" />
+              <rect x="32" y="25" width="5" height="1" />
+              <rect x="39" y="25" width="1" height="1" />
+              <rect x="161" y="25" width="1" height="1" />
+              <rect x="173" y="25" width="3" height="1" />
+              <rect x="4" y="26" width="1" height="1" />
+              <rect x="18" y="26" width="1" height="1" />
+              <rect x="21" y="26" width="5" height="1" />
+              <rect x="32" y="26" width="5" height="1" />
+              <rect x="39" y="26" width="1" height="1" />
+              <rect x="161" y="26" width="1" height="1" />
+              <rect x="175" y="26" width="1" height="1" />
+              <rect x="4" y="27" width="2" height="1" />
+              <rect x="18" y="27" width="1" height="1" />
+              <rect x="21" y="27" width="16" height="1" />
+              <rect x="39" y="27" width="1" height="1" />
+              <rect x="161" y="27" width="1" height="1" />
+              <rect x="174" y="27" width="2" height="1" />
+              <rect x="4" y="28" width="3" height="1" />
+              <rect x="18" y="28" width="1" height="1" />
+              <rect x="21" y="28" width="15" height="1" />
+              <rect x="39" y="28" width="1" height="1" />
+              <rect x="161" y="28" width="1" height="1" />
+              <rect x="173" y="28" width="3" height="1" />
+              <rect x="4" y="29" width="1" height="1" />
+              <rect x="18" y="29" width="1" height="1" />
+              <rect x="21" y="29" width="3" height="1" />
+              <rect x="27" y="29" width="2" height="1" />
+              <rect x="32" y="29" width="3" height="1" />
+              <rect x="39" y="29" width="1" height="1" />
+              <rect x="161" y="29" width="1" height="1" />
+              <rect x="175" y="29" width="1" height="1" />
+              <rect x="4" y="30" width="2" height="1" />
+              <rect x="18" y="30" width="1" height="1" />
+              <rect x="21" y="30" width="13" height="1" />
+              <rect x="39" y="30" width="1" height="1" />
+              <rect x="161" y="30" width="1" height="1" />
+              <rect x="174" y="30" width="2" height="1" />
+              <rect x="4" y="31" width="3" height="1" />
+              <rect x="18" y="31" width="1" height="1" />
+              <rect x="39" y="31" width="1" height="1" />
+              <rect x="161" y="31" width="1" height="1" />
+              <rect x="173" y="31" width="3" height="1" />
+              <rect x="4" y="32" width="1" height="1" />
+              <rect x="18" y="32" width="1" height="1" />
+              <rect x="39" y="32" width="1" height="1" />
+              <rect x="161" y="32" width="1" height="1" />
+              <rect x="175" y="32" width="1" height="1" />
+              <rect x="4" y="33" width="2" height="1" />
+              <rect x="18" y="33" width="144" height="1" />
+              <rect x="174" y="33" width="2" height="1" />
+              <rect x="4" y="34" width="3" height="1" />
+              <rect x="173" y="34" width="3" height="1" />
+              <rect x="4" y="35" width="1" height="1" />
+              <rect x="175" y="35" width="1" height="1" />
+              <rect x="4" y="36" width="2" height="1" />
+              <rect x="34" y="36" width="112" height="1" />
+              <rect x="174" y="36" width="2" height="1" />
+              <rect x="4" y="37" width="3" height="1" />
+              <rect x="34" y="37" width="20" height="1" />
+              <rect x="61" y="37" width="85" height="1" />
+              <rect x="173" y="37" width="3" height="1" />
+              <rect x="4" y="38" width="1" height="1" />
+              <rect x="34" y="38" width="2" height="1" />
+              <rect x="144" y="38" width="2" height="1" />
+              <rect x="175" y="38" width="1" height="1" />
+              <rect x="4" y="39" width="2" height="1" />
+              <rect x="34" y="39" width="2" height="1" />
+              <rect x="144" y="39" width="2" height="1" />
+              <rect x="174" y="39" width="2" height="1" />
+              <rect x="4" y="40" width="3" height="1" />
+              <rect x="34" y="40" width="2" height="1" />
+              <rect x="75" y="40" width="30" height="1" />
+              <rect x="144" y="40" width="2" height="1" />
+              <rect x="173" y="40" width="3" height="1" />
+              <rect x="4" y="41" width="1" height="1" />
+              <rect x="34" y="41" width="2" height="1" />
+              <rect x="75" y="41" width="1" height="1" />
+              <rect x="104" y="41" width="1" height="1" />
+              <rect x="144" y="41" width="2" height="1" />
+              <rect x="175" y="41" width="1" height="1" />
+              <rect x="4" y="42" width="2" height="1" />
+              <rect x="34" y="42" width="2" height="1" />
+              <rect x="75" y="42" width="1" height="1" />
+              <rect x="104" y="42" width="1" height="1" />
+              <rect x="144" y="42" width="2" height="1" />
+              <rect x="174" y="42" width="2" height="1" />
+              <rect x="4" y="43" width="3" height="1" />
+              <rect x="34" y="43" width="2" height="1" />
+              <rect x="75" y="43" width="1" height="1" />
+              <rect x="104" y="43" width="1" height="1" />
+              <rect x="144" y="43" width="2" height="1" />
+              <rect x="173" y="43" width="3" height="1" />
+              <rect x="4" y="44" width="1" height="1" />
+              <rect x="34" y="44" width="2" height="1" />
+              <rect x="75" y="44" width="1" height="1" />
+              <rect x="104" y="44" width="1" height="1" />
+              <rect x="144" y="44" width="2" height="1" />
+              <rect x="175" y="44" width="1" height="1" />
+              <rect x="4" y="45" width="2" height="1" />
+              <rect x="34" y="45" width="2" height="1" />
+              <rect x="75" y="45" width="1" height="1" />
+              <rect x="104" y="45" width="1" height="1" />
+              <rect x="144" y="45" width="2" height="1" />
+              <rect x="174" y="45" width="2" height="1" />
+              <rect x="4" y="46" width="3" height="1" />
+              <rect x="34" y="46" width="2" height="1" />
+              <rect x="75" y="46" width="1" height="1" />
+              <rect x="104" y="46" width="1" height="1" />
+              <rect x="144" y="46" width="2" height="1" />
+              <rect x="173" y="46" width="3" height="1" />
+              <rect x="4" y="47" width="1" height="1" />
+              <rect x="34" y="47" width="2" height="1" />
+              <rect x="75" y="47" width="1" height="1" />
+              <rect x="104" y="47" width="1" height="1" />
+              <rect x="144" y="47" width="2" height="1" />
+              <rect x="175" y="47" width="1" height="1" />
+              <rect x="4" y="48" width="2" height="1" />
+              <rect x="34" y="48" width="2" height="1" />
+              <rect x="75" y="48" width="1" height="1" />
+              <rect x="104" y="48" width="1" height="1" />
+              <rect x="144" y="48" width="2" height="1" />
+              <rect x="174" y="48" width="2" height="1" />
+              <rect x="4" y="49" width="3" height="1" />
+              <rect x="34" y="49" width="2" height="1" />
+              <rect x="75" y="49" width="1" height="1" />
+              <rect x="104" y="49" width="1" height="1" />
+              <rect x="144" y="49" width="2" height="1" />
+              <rect x="173" y="49" width="3" height="1" />
+              <rect x="4" y="50" width="1" height="1" />
+              <rect x="34" y="50" width="2" height="1" />
+              <rect x="75" y="50" width="1" height="1" />
+              <rect x="104" y="50" width="1" height="1" />
+              <rect x="144" y="50" width="2" height="1" />
+              <rect x="175" y="50" width="1" height="1" />
+              <rect x="4" y="51" width="2" height="1" />
+              <rect x="34" y="51" width="2" height="1" />
+              <rect x="75" y="51" width="1" height="1" />
+              <rect x="104" y="51" width="1" height="1" />
+              <rect x="144" y="51" width="2" height="1" />
+              <rect x="174" y="51" width="2" height="1" />
+              <rect x="4" y="52" width="3" height="1" />
+              <rect x="34" y="52" width="2" height="1" />
+              <rect x="75" y="52" width="1" height="1" />
+              <rect x="104" y="52" width="1" height="1" />
+              <rect x="144" y="52" width="2" height="1" />
+              <rect x="173" y="52" width="3" height="1" />
+              <rect x="4" y="53" width="1" height="1" />
+              <rect x="34" y="53" width="2" height="1" />
+              <rect x="75" y="53" width="1" height="1" />
+              <rect x="104" y="53" width="1" height="1" />
+              <rect x="144" y="53" width="2" height="1" />
+              <rect x="175" y="53" width="1" height="1" />
+              <rect x="4" y="54" width="2" height="1" />
+              <rect x="34" y="54" width="2" height="1" />
+              <rect x="75" y="54" width="30" height="1" />
+              <rect x="144" y="54" width="2" height="1" />
+              <rect x="174" y="54" width="2" height="1" />
+              <rect x="4" y="55" width="3" height="1" />
+              <rect x="34" y="55" width="2" height="1" />
+              <rect x="144" y="55" width="2" height="1" />
+              <rect x="173" y="55" width="3" height="1" />
+              <rect x="4" y="56" width="1" height="1" />
+              <rect x="34" y="56" width="2" height="1" />
+              <rect x="144" y="56" width="2" height="1" />
+              <rect x="175" y="56" width="1" height="1" />
+              <rect x="4" y="57" width="2" height="1" />
+              <rect x="34" y="57" width="2" height="1" />
+              <rect x="144" y="57" width="2" height="1" />
+              <rect x="174" y="57" width="2" height="1" />
+              <rect x="4" y="58" width="3" height="1" />
+              <rect x="34" y="58" width="112" height="1" />
+              <rect x="173" y="58" width="3" height="1" />
+              <rect x="4" y="59" width="1" height="1" />
+              <rect x="175" y="59" width="1" height="1" />
+              <rect x="4" y="60" width="2" height="1" />
+              <rect x="174" y="60" width="2" height="1" />
+              <rect x="4" y="61" width="2" height="1" />
+              <rect x="42" y="61" width="96" height="1" />
+              <rect x="174" y="61" width="2" height="1" />
+              <rect x="4" y="62" width="2" height="1" />
+              <rect x="42" y="62" width="96" height="1" />
+              <rect x="174" y="62" width="2" height="1" />
+              <rect x="4" y="63" width="2" height="1" />
+              <rect x="38" y="63" width="6" height="1" />
+              <rect x="136" y="63" width="6" height="1" />
+              <rect x="174" y="63" width="2" height="1" />
+              <rect x="4" y="64" width="2" height="1" />
+              <rect x="38" y="64" width="6" height="1" />
+              <rect x="136" y="64" width="6" height="1" />
+              <rect x="174" y="64" width="2" height="1" />
+              <rect x="4" y="65" width="2" height="1" />
+              <rect x="38" y="65" width="2" height="1" />
+              <rect x="140" y="65" width="2" height="1" />
+              <rect x="174" y="65" width="2" height="1" />
+              <rect x="4" y="66" width="2" height="1" />
+              <rect x="38" y="66" width="2" height="1" />
+              <rect x="140" y="66" width="2" height="1" />
+              <rect x="174" y="66" width="2" height="1" />
+              <rect x="4" y="67" width="2" height="1" />
+              <rect x="38" y="67" width="2" height="1" />
+              <rect x="140" y="67" width="2" height="1" />
+              <rect x="174" y="67" width="2" height="1" />
+              <rect x="4" y="68" width="2" height="1" />
+              <rect x="38" y="68" width="2" height="1" />
+              <rect x="140" y="68" width="2" height="1" />
+              <rect x="174" y="68" width="2" height="1" />
+              <rect x="4" y="69" width="2" height="1" />
+              <rect x="38" y="69" width="2" height="1" />
+              <rect x="54" y="69" width="6" height="1" />
+              <rect x="72" y="69" width="6" height="1" />
+              <rect x="102" y="69" width="6" height="1" />
+              <rect x="122" y="69" width="6" height="1" />
+              <rect x="140" y="69" width="2" height="1" />
+              <rect x="174" y="69" width="2" height="1" />
+              <rect x="4" y="70" width="2" height="1" />
+              <rect x="38" y="70" width="2" height="1" />
+              <rect x="54" y="70" width="1" height="1" />
+              <rect x="59" y="70" width="1" height="1" />
+              <rect x="72" y="70" width="1" height="1" />
+              <rect x="77" y="70" width="1" height="1" />
+              <rect x="88" y="70" width="4" height="1" />
+              <rect x="102" y="70" width="1" height="1" />
+              <rect x="107" y="70" width="1" height="1" />
+              <rect x="122" y="70" width="1" height="1" />
+              <rect x="127" y="70" width="1" height="1" />
+              <rect x="140" y="70" width="2" height="1" />
+              <rect x="174" y="70" width="2" height="1" />
+              <rect x="4" y="71" width="2" height="1" />
+              <rect x="8" y="71" width="4" height="1" />
+              <rect x="38" y="71" width="2" height="1" />
+              <rect x="54" y="71" width="1" height="1" />
+              <rect x="59" y="71" width="1" height="1" />
+              <rect x="72" y="71" width="1" height="1" />
+              <rect x="77" y="71" width="1" height="1" />
+              <rect x="88" y="71" width="1" height="1" />
+              <rect x="91" y="71" width="1" height="1" />
+              <rect x="102" y="71" width="1" height="1" />
+              <rect x="107" y="71" width="1" height="1" />
+              <rect x="122" y="71" width="1" height="1" />
+              <rect x="127" y="71" width="1" height="1" />
+              <rect x="140" y="71" width="2" height="1" />
+              <rect x="168" y="71" width="4" height="1" />
+              <rect x="174" y="71" width="2" height="1" />
+              <rect x="4" y="72" width="2" height="1" />
+              <rect x="8" y="72" width="1" height="1" />
+              <rect x="11" y="72" width="1" height="1" />
+              <rect x="38" y="72" width="2" height="1" />
+              <rect x="54" y="72" width="1" height="1" />
+              <rect x="59" y="72" width="1" height="1" />
+              <rect x="72" y="72" width="1" height="1" />
+              <rect x="77" y="72" width="1" height="1" />
+              <rect x="88" y="72" width="1" height="1" />
+              <rect x="91" y="72" width="1" height="1" />
+              <rect x="102" y="72" width="1" height="1" />
+              <rect x="107" y="72" width="1" height="1" />
+              <rect x="122" y="72" width="1" height="1" />
+              <rect x="127" y="72" width="1" height="1" />
+              <rect x="140" y="72" width="2" height="1" />
+              <rect x="168" y="72" width="1" height="1" />
+              <rect x="171" y="72" width="1" height="1" />
+              <rect x="174" y="72" width="2" height="1" />
+              <rect x="4" y="73" width="2" height="1" />
+              <rect x="8" y="73" width="1" height="1" />
+              <rect x="11" y="73" width="1" height="1" />
+              <rect x="38" y="73" width="2" height="1" />
+              <rect x="54" y="73" width="1" height="1" />
+              <rect x="59" y="73" width="1" height="1" />
+              <rect x="72" y="73" width="6" height="1" />
+              <rect x="88" y="73" width="4" height="1" />
+              <rect x="102" y="73" width="6" height="1" />
+              <rect x="122" y="73" width="1" height="1" />
+              <rect x="127" y="73" width="1" height="1" />
+              <rect x="140" y="73" width="2" height="1" />
+              <rect x="168" y="73" width="1" height="1" />
+              <rect x="171" y="73" width="1" height="1" />
+              <rect x="174" y="73" width="2" height="1" />
+              <rect x="4" y="74" width="2" height="1" />
+              <rect x="8" y="74" width="4" height="1" />
+              <rect x="38" y="74" width="2" height="1" />
+              <rect x="54" y="74" width="6" height="1" />
+              <rect x="122" y="74" width="6" height="1" />
+              <rect x="140" y="74" width="2" height="1" />
+              <rect x="168" y="74" width="4" height="1" />
+              <rect x="174" y="74" width="2" height="1" />
+              <rect x="4" y="75" width="2" height="1" />
+              <rect x="38" y="75" width="2" height="1" />
+              <rect x="140" y="75" width="2" height="1" />
+              <rect x="174" y="75" width="2" height="1" />
+              <rect x="4" y="76" width="4" height="1" />
+              <rect x="38" y="76" width="2" height="1" />
+              <rect x="140" y="76" width="2" height="1" />
+              <rect x="172" y="76" width="4" height="1" />
+              <rect x="4" y="77" width="4" height="1" />
+              <rect x="38" y="77" width="2" height="1" />
+              <rect x="140" y="77" width="2" height="1" />
+              <rect x="172" y="77" width="4" height="1" />
+              <rect x="6" y="78" width="168" height="1" />
+              <rect x="6" y="79" width="168" height="1" />
+            </g>
+            <g fill="#394132">
+              <rect x="8" y="5" width="162" height="1" />
+              <rect x="6" y="7" width="1" height="1" />
+              <rect x="6" y="8" width="1" height="1" />
+              <rect x="6" y="9" width="1" height="1" />
+              <rect x="6" y="10" width="1" height="1" />
+              <rect x="6" y="11" width="1" height="1" />
+              <rect x="6" y="12" width="1" height="1" />
+              <rect x="6" y="13" width="1" height="1" />
+              <rect x="6" y="14" width="1" height="1" />
+              <rect x="6" y="15" width="1" height="1" />
+              <rect x="6" y="16" width="1" height="1" />
+              <rect x="6" y="17" width="1" height="1" />
+              <rect x="6" y="18" width="1" height="1" />
+              <rect x="6" y="19" width="1" height="1" />
+              <rect x="6" y="20" width="1" height="1" />
+              <rect x="6" y="21" width="1" height="1" />
+              <rect x="6" y="22" width="1" height="1" />
+              <rect x="6" y="23" width="1" height="1" />
+              <rect x="6" y="24" width="1" height="1" />
+              <rect x="5" y="26" width="2" height="1" />
+              <rect x="173" y="26" width="2" height="1" />
+              <rect x="6" y="27" width="1" height="1" />
+              <rect x="5" y="29" width="2" height="1" />
+              <rect x="173" y="29" width="2" height="1" />
+              <rect x="6" y="30" width="1" height="1" />
+              <rect x="5" y="32" width="2" height="1" />
+              <rect x="173" y="32" width="2" height="1" />
+              <rect x="6" y="33" width="1" height="1" />
+              <rect x="5" y="35" width="2" height="1" />
+              <rect x="173" y="35" width="2" height="1" />
+              <rect x="6" y="36" width="1" height="1" />
+              <rect x="5" y="38" width="2" height="1" />
+              <rect x="173" y="38" width="2" height="1" />
+              <rect x="6" y="39" width="1" height="1" />
+              <rect x="5" y="41" width="2" height="1" />
+              <rect x="173" y="41" width="2" height="1" />
+              <rect x="6" y="42" width="1" height="1" />
+              <rect x="5" y="44" width="2" height="1" />
+              <rect x="173" y="44" width="2" height="1" />
+              <rect x="6" y="45" width="1" height="1" />
+              <rect x="5" y="47" width="2" height="1" />
+              <rect x="173" y="47" width="2" height="1" />
+              <rect x="6" y="48" width="1" height="1" />
+              <rect x="5" y="50" width="2" height="1" />
+              <rect x="173" y="50" width="2" height="1" />
+              <rect x="6" y="51" width="1" height="1" />
+              <rect x="5" y="53" width="2" height="1" />
+              <rect x="173" y="53" width="2" height="1" />
+              <rect x="6" y="54" width="1" height="1" />
+              <rect x="5" y="56" width="2" height="1" />
+              <rect x="173" y="56" width="2" height="1" />
+              <rect x="6" y="57" width="1" height="1" />
+              <rect x="36" y="57" width="18" height="1" />
+              <rect x="61" y="57" width="83" height="1" />
+              <rect x="5" y="59" width="2" height="1" />
+              <rect x="173" y="59" width="2" height="1" />
+              <rect x="6" y="60" width="1" height="1" />
+              <rect x="6" y="61" width="1" height="1" />
+              <rect x="6" y="62" width="1" height="1" />
+              <rect x="6" y="63" width="1" height="1" />
+              <rect x="6" y="64" width="1" height="1" />
+              <rect x="44" y="64" width="92" height="1" />
+              <rect x="6" y="65" width="1" height="1" />
+              <rect x="40" y="65" width="100" height="1" />
+              <rect x="6" y="66" width="1" height="1" />
+              <rect x="40" y="66" width="100" height="1" />
+              <rect x="6" y="67" width="1" height="1" />
+              <rect x="40" y="67" width="100" height="1" />
+              <rect x="6" y="68" width="1" height="1" />
+              <rect x="40" y="68" width="100" height="1" />
+              <rect x="6" y="69" width="1" height="1" />
+              <rect x="40" y="69" width="14" height="1" />
+              <rect x="60" y="69" width="12" height="1" />
+              <rect x="78" y="69" width="24" height="1" />
+              <rect x="108" y="69" width="14" height="1" />
+              <rect x="128" y="69" width="12" height="1" />
+              <rect x="6" y="70" width="1" height="1" />
+              <rect x="40" y="70" width="14" height="1" />
+              <rect x="60" y="70" width="12" height="1" />
+              <rect x="78" y="70" width="10" height="1" />
+              <rect x="92" y="70" width="10" height="1" />
+              <rect x="108" y="70" width="14" height="1" />
+              <rect x="128" y="70" width="12" height="1" />
+              <rect x="6" y="71" width="1" height="1" />
+              <rect x="40" y="71" width="14" height="1" />
+              <rect x="60" y="71" width="12" height="1" />
+              <rect x="78" y="71" width="10" height="1" />
+              <rect x="92" y="71" width="10" height="1" />
+              <rect x="108" y="71" width="14" height="1" />
+              <rect x="128" y="71" width="12" height="1" />
+              <rect x="6" y="72" width="1" height="1" />
+              <rect x="40" y="72" width="14" height="1" />
+              <rect x="60" y="72" width="12" height="1" />
+              <rect x="78" y="72" width="10" height="1" />
+              <rect x="92" y="72" width="10" height="1" />
+              <rect x="108" y="72" width="14" height="1" />
+              <rect x="128" y="72" width="12" height="1" />
+              <rect x="6" y="73" width="1" height="1" />
+              <rect x="40" y="73" width="14" height="1" />
+              <rect x="60" y="73" width="12" height="1" />
+              <rect x="78" y="73" width="10" height="1" />
+              <rect x="92" y="73" width="10" height="1" />
+              <rect x="108" y="73" width="14" height="1" />
+              <rect x="128" y="73" width="12" height="1" />
+              <rect x="40" y="74" width="14" height="1" />
+              <rect x="60" y="74" width="62" height="1" />
+              <rect x="128" y="74" width="12" height="1" />
+              <rect x="40" y="75" width="100" height="1" />
+              <rect x="40" y="76" width="100" height="1" />
+              <rect x="40" y="77" width="100" height="1" />
+            </g>
+            <g fill="#242A1F">
+              <rect x="170" y="5" width="2" height="1" />
+              <rect x="8" y="6" width="164" height="1" />
+              <rect x="7" y="7" width="1" height="1" />
+              <rect x="12" y="7" width="156" height="1" />
+              <rect x="172" y="7" width="2" height="1" />
+              <rect x="7" y="8" width="1" height="1" />
+              <rect x="12" y="8" width="156" height="1" />
+              <rect x="172" y="8" width="2" height="1" />
+              <rect x="7" y="9" width="1" height="1" />
+              <rect x="12" y="9" width="6" height="1" />
+              <rect x="162" y="9" width="6" height="1" />
+              <rect x="172" y="9" width="2" height="1" />
+              <rect x="7" y="10" width="1" height="1" />
+              <rect x="12" y="10" width="6" height="1" />
+              <rect x="162" y="10" width="6" height="1" />
+              <rect x="172" y="10" width="2" height="1" />
+              <rect x="7" y="11" width="11" height="1" />
+              <rect x="162" y="11" width="12" height="1" />
+              <rect x="7" y="12" width="11" height="1" />
+              <rect x="162" y="12" width="12" height="1" />
+              <rect x="7" y="13" width="11" height="1" />
+              <rect x="162" y="13" width="12" height="1" />
+              <rect x="7" y="14" width="11" height="1" />
+              <rect x="162" y="14" width="12" height="1" />
+              <rect x="7" y="15" width="11" height="1" />
+              <rect x="162" y="15" width="12" height="1" />
+              <rect x="7" y="16" width="11" height="1" />
+              <rect x="162" y="16" width="12" height="1" />
+              <rect x="7" y="17" width="11" height="1" />
+              <rect x="162" y="17" width="12" height="1" />
+              <rect x="7" y="18" width="11" height="1" />
+              <rect x="162" y="18" width="12" height="1" />
+              <rect x="7" y="19" width="11" height="1" />
+              <rect x="162" y="19" width="12" height="1" />
+              <rect x="7" y="20" width="11" height="1" />
+              <rect x="162" y="20" width="12" height="1" />
+              <rect x="7" y="21" width="11" height="1" />
+              <rect x="162" y="21" width="12" height="1" />
+              <rect x="7" y="22" width="11" height="1" />
+              <rect x="162" y="22" width="12" height="1" />
+              <rect x="7" y="23" width="11" height="1" />
+              <rect x="162" y="23" width="12" height="1" />
+              <rect x="7" y="24" width="11" height="1" />
+              <rect x="162" y="24" width="12" height="1" />
+              <rect x="7" y="25" width="11" height="1" />
+              <rect x="162" y="25" width="11" height="1" />
+              <rect x="7" y="26" width="11" height="1" />
+              <rect x="162" y="26" width="11" height="1" />
+              <rect x="7" y="27" width="11" height="1" />
+              <rect x="162" y="27" width="12" height="1" />
+              <rect x="7" y="28" width="11" height="1" />
+              <rect x="162" y="28" width="11" height="1" />
+              <rect x="7" y="29" width="11" height="1" />
+              <rect x="162" y="29" width="11" height="1" />
+              <rect x="7" y="30" width="11" height="1" />
+              <rect x="162" y="30" width="12" height="1" />
+              <rect x="7" y="31" width="11" height="1" />
+              <rect x="162" y="31" width="11" height="1" />
+              <rect x="7" y="32" width="11" height="1" />
+              <rect x="162" y="32" width="11" height="1" />
+              <rect x="7" y="33" width="11" height="1" />
+              <rect x="162" y="33" width="12" height="1" />
+              <rect x="7" y="34" width="166" height="1" />
+              <rect x="7" y="35" width="166" height="1" />
+              <rect x="7" y="36" width="27" height="1" />
+              <rect x="146" y="36" width="28" height="1" />
+              <rect x="7" y="37" width="27" height="1" />
+              <rect x="146" y="37" width="27" height="1" />
+              <rect x="7" y="38" width="27" height="1" />
+              <rect x="146" y="38" width="27" height="1" />
+              <rect x="7" y="39" width="27" height="1" />
+              <rect x="146" y="39" width="28" height="1" />
+              <rect x="7" y="40" width="27" height="1" />
+              <rect x="146" y="40" width="27" height="1" />
+              <rect x="7" y="41" width="27" height="1" />
+              <rect x="146" y="41" width="27" height="1" />
+              <rect x="7" y="42" width="27" height="1" />
+              <rect x="146" y="42" width="28" height="1" />
+              <rect x="7" y="43" width="27" height="1" />
+              <rect x="146" y="43" width="27" height="1" />
+              <rect x="7" y="44" width="27" height="1" />
+              <rect x="146" y="44" width="27" height="1" />
+              <rect x="7" y="45" width="27" height="1" />
+              <rect x="146" y="45" width="28" height="1" />
+              <rect x="7" y="46" width="27" height="1" />
+              <rect x="146" y="46" width="27" height="1" />
+              <rect x="7" y="47" width="27" height="1" />
+              <rect x="146" y="47" width="27" height="1" />
+              <rect x="7" y="48" width="27" height="1" />
+              <rect x="146" y="48" width="28" height="1" />
+              <rect x="7" y="49" width="27" height="1" />
+              <rect x="146" y="49" width="27" height="1" />
+              <rect x="7" y="50" width="27" height="1" />
+              <rect x="146" y="50" width="27" height="1" />
+              <rect x="7" y="51" width="27" height="1" />
+              <rect x="146" y="51" width="28" height="1" />
+              <rect x="7" y="52" width="27" height="1" />
+              <rect x="146" y="52" width="27" height="1" />
+              <rect x="7" y="53" width="27" height="1" />
+              <rect x="146" y="53" width="27" height="1" />
+              <rect x="7" y="54" width="27" height="1" />
+              <rect x="146" y="54" width="28" height="1" />
+              <rect x="7" y="55" width="27" height="1" />
+              <rect x="146" y="55" width="27" height="1" />
+              <rect x="7" y="56" width="27" height="1" />
+              <rect x="146" y="56" width="27" height="1" />
+              <rect x="7" y="57" width="27" height="1" />
+              <rect x="146" y="57" width="28" height="1" />
+              <rect x="7" y="58" width="27" height="1" />
+              <rect x="146" y="58" width="27" height="1" />
+              <rect x="7" y="59" width="166" height="1" />
+              <rect x="7" y="60" width="167" height="1" />
+              <rect x="7" y="61" width="35" height="1" />
+              <rect x="138" y="61" width="36" height="1" />
+              <rect x="7" y="62" width="35" height="1" />
+              <rect x="138" y="62" width="36" height="1" />
+              <rect x="7" y="63" width="31" height="1" />
+              <rect x="142" y="63" width="32" height="1" />
+              <rect x="7" y="64" width="31" height="1" />
+              <rect x="142" y="64" width="32" height="1" />
+              <rect x="7" y="65" width="31" height="1" />
+              <rect x="142" y="65" width="32" height="1" />
+              <rect x="7" y="66" width="31" height="1" />
+              <rect x="142" y="66" width="32" height="1" />
+              <rect x="7" y="67" width="31" height="1" />
+              <rect x="142" y="67" width="32" height="1" />
+              <rect x="7" y="68" width="31" height="1" />
+              <rect x="142" y="68" width="32" height="1" />
+              <rect x="7" y="69" width="31" height="1" />
+              <rect x="142" y="69" width="32" height="1" />
+              <rect x="7" y="70" width="31" height="1" />
+              <rect x="142" y="70" width="32" height="1" />
+              <rect x="7" y="71" width="1" height="1" />
+              <rect x="12" y="71" width="26" height="1" />
+              <rect x="142" y="71" width="26" height="1" />
+              <rect x="172" y="71" width="2" height="1" />
+              <rect x="7" y="72" width="1" height="1" />
+              <rect x="12" y="72" width="26" height="1" />
+              <rect x="142" y="72" width="26" height="1" />
+              <rect x="172" y="72" width="2" height="1" />
+              <rect x="7" y="73" width="1" height="1" />
+              <rect x="12" y="73" width="26" height="1" />
+              <rect x="142" y="73" width="26" height="1" />
+              <rect x="172" y="73" width="2" height="1" />
+              <rect x="6" y="74" width="2" height="1" />
+              <rect x="12" y="74" width="26" height="1" />
+              <rect x="142" y="74" width="26" height="1" />
+              <rect x="172" y="74" width="2" height="1" />
+              <rect x="6" y="75" width="32" height="1" />
+              <rect x="142" y="75" width="32" height="1" />
+              <rect x="8" y="76" width="30" height="1" />
+              <rect x="142" y="76" width="30" height="1" />
+              <rect x="8" y="77" width="30" height="1" />
+              <rect x="142" y="77" width="30" height="1" />
+            </g>
+            <g fill="#D5D9C8">
+              <rect x="9" y="8" width="1" height="1" />
+              <rect x="169" y="8" width="1" height="1" />
+              <rect x="40" y="20" width="116" height="1" />
+              <rect x="40" y="30" width="121" height="1" />
+              <rect x="40" y="31" width="121" height="1" />
+              <rect x="40" y="32" width="121" height="1" />
+              <rect x="9" y="72" width="1" height="1" />
+              <rect x="169" y="72" width="1" height="1" />
+            </g>
+            <g fill="#7B8270">
+              <rect x="10" y="8" width="1" height="1" />
+              <rect x="170" y="8" width="1" height="1" />
+              <rect x="9" y="9" width="2" height="1" />
+              <rect x="169" y="9" width="2" height="1" />
+              <rect x="79" y="41" width="1" height="1" />
+              <rect x="84" y="41" width="1" height="1" />
+              <rect x="89" y="41" width="1" height="1" />
+              <rect x="94" y="41" width="1" height="1" />
+              <rect x="99" y="41" width="1" height="1" />
+              <rect x="79" y="42" width="1" height="1" />
+              <rect x="84" y="42" width="1" height="1" />
+              <rect x="89" y="42" width="1" height="1" />
+              <rect x="94" y="42" width="1" height="1" />
+              <rect x="99" y="42" width="1" height="1" />
+              <rect x="79" y="43" width="1" height="1" />
+              <rect x="89" y="43" width="1" height="1" />
+              <rect x="99" y="43" width="1" height="1" />
+              <rect x="79" y="44" width="1" height="1" />
+              <rect x="89" y="44" width="1" height="1" />
+              <rect x="99" y="44" width="1" height="1" />
+              <rect x="44" y="63" width="92" height="1" />
+              <rect x="89" y="71" width="2" height="1" />
+              <rect x="10" y="72" width="1" height="1" />
+              <rect x="89" y="72" width="2" height="1" />
+              <rect x="170" y="72" width="1" height="1" />
+              <rect x="9" y="73" width="2" height="1" />
+              <rect x="169" y="73" width="2" height="1" />
+            </g>
+            <g fill="#ECEEE4">
+              <rect x="19" y="10" width="20" height="1" />
+              <rect x="40" y="10" width="121" height="1" />
+              <rect x="19" y="11" width="2" height="1" />
+              <rect x="33" y="11" width="6" height="1" />
+              <rect x="40" y="11" width="121" height="1" />
+              <rect x="19" y="12" width="2" height="1" />
+              <rect x="35" y="12" width="4" height="1" />
+              <rect x="40" y="12" width="121" height="1" />
+              <rect x="19" y="13" width="2" height="1" />
+              <rect x="36" y="13" width="3" height="1" />
+              <rect x="40" y="13" width="121" height="1" />
+              <rect x="19" y="14" width="2" height="1" />
+              <rect x="36" y="14" width="3" height="1" />
+              <rect x="40" y="14" width="121" height="1" />
+              <rect x="19" y="15" width="2" height="1" />
+              <rect x="26" y="15" width="6" height="1" />
+              <rect x="37" y="15" width="2" height="1" />
+              <rect x="40" y="15" width="121" height="1" />
+              <rect x="19" y="16" width="2" height="1" />
+              <rect x="26" y="16" width="6" height="1" />
+              <rect x="37" y="16" width="2" height="1" />
+              <rect x="40" y="16" width="121" height="1" />
+              <rect x="19" y="17" width="20" height="1" />
+              <rect x="40" y="17" width="121" height="1" />
+              <rect x="19" y="18" width="2" height="1" />
+              <rect x="26" y="18" width="5" height="1" />
+              <rect x="36" y="18" width="3" height="1" />
+              <rect x="40" y="18" width="121" height="1" />
+              <rect x="19" y="19" width="2" height="1" />
+              <rect x="35" y="19" width="4" height="1" />
+              <rect x="40" y="19" width="121" height="1" />
+              <rect x="19" y="20" width="2" height="1" />
+              <rect x="23" y="20" width="10" height="1" />
+              <rect x="35" y="20" width="4" height="1" />
+              <rect x="156" y="20" width="5" height="1" />
+              <rect x="19" y="21" width="2" height="1" />
+              <rect x="35" y="21" width="4" height="1" />
+              <rect x="40" y="21" width="121" height="1" />
+              <rect x="19" y="22" width="2" height="1" />
+              <rect x="36" y="22" width="3" height="1" />
+              <rect x="40" y="22" width="121" height="1" />
+              <rect x="19" y="23" width="2" height="1" />
+              <rect x="26" y="23" width="6" height="1" />
+              <rect x="37" y="23" width="2" height="1" />
+              <rect x="40" y="23" width="121" height="1" />
+              <rect x="19" y="24" width="20" height="1" />
+              <rect x="40" y="24" width="121" height="1" />
+              <rect x="19" y="25" width="2" height="1" />
+              <rect x="26" y="25" width="6" height="1" />
+              <rect x="37" y="25" width="2" height="1" />
+              <rect x="19" y="26" width="2" height="1" />
+              <rect x="26" y="26" width="6" height="1" />
+              <rect x="37" y="26" width="2" height="1" />
+              <rect x="19" y="27" width="2" height="1" />
+              <rect x="37" y="27" width="2" height="1" />
+              <rect x="19" y="28" width="2" height="1" />
+              <rect x="36" y="28" width="3" height="1" />
+              <rect x="19" y="29" width="2" height="1" />
+              <rect x="24" y="29" width="3" height="1" />
+              <rect x="29" y="29" width="3" height="1" />
+              <rect x="35" y="29" width="4" height="1" />
+              <rect x="19" y="30" width="2" height="1" />
+              <rect x="34" y="30" width="5" height="1" />
+              <rect x="19" y="31" width="20" height="1" />
+              <rect x="19" y="32" width="20" height="1" />
+            </g>
+            <g fill="#154FC3">
+              <rect x="40" y="25" width="121" height="1" />
+              <rect x="40" y="26" width="121" height="1" />
+              <rect x="40" y="27" width="121" height="1" />
+              <rect x="40" y="28" width="121" height="1" />
+              <rect x="40" y="29" width="121" height="1" />
+            </g>
+            <g fill="#181C13">
+              <rect x="54" y="37" width="7" height="1" />
+              <rect x="52" y="38" width="2" height="1" />
+              <rect x="61" y="38" width="2" height="1" />
+              <rect x="50" y="39" width="2" height="1" />
+              <rect x="57" y="39" width="1" height="1" />
+              <rect x="63" y="39" width="2" height="1" />
+              <rect x="123" y="39" width="1" height="1" />
+              <rect x="49" y="40" width="2" height="1" />
+              <rect x="54" y="40" width="7" height="1" />
+              <rect x="64" y="40" width="2" height="1" />
+              <rect x="120" y="40" width="2" height="1" />
+              <rect x="125" y="40" width="2" height="1" />
+              <rect x="49" y="41" width="1" height="1" />
+              <rect x="52" y="41" width="11" height="1" />
+              <rect x="65" y="41" width="1" height="1" />
+              <rect x="76" y="41" width="3" height="1" />
+              <rect x="80" y="41" width="4" height="1" />
+              <rect x="85" y="41" width="4" height="1" />
+              <rect x="90" y="41" width="4" height="1" />
+              <rect x="95" y="41" width="4" height="1" />
+              <rect x="100" y="41" width="4" height="1" />
+              <rect x="118" y="41" width="2" height="1" />
+              <rect x="127" y="41" width="2" height="1" />
+              <rect x="48" y="42" width="1" height="1" />
+              <rect x="51" y="42" width="13" height="1" />
+              <rect x="66" y="42" width="1" height="1" />
+              <rect x="76" y="42" width="3" height="1" />
+              <rect x="80" y="42" width="4" height="1" />
+              <rect x="85" y="42" width="4" height="1" />
+              <rect x="90" y="42" width="4" height="1" />
+              <rect x="95" y="42" width="4" height="1" />
+              <rect x="100" y="42" width="4" height="1" />
+              <rect x="117" y="42" width="1" height="1" />
+              <rect x="121" y="42" width="5" height="1" />
+              <rect x="129" y="42" width="1" height="1" />
+              <rect x="48" y="43" width="1" height="1" />
+              <rect x="51" y="43" width="13" height="1" />
+              <rect x="66" y="43" width="1" height="1" />
+              <rect x="76" y="43" width="3" height="1" />
+              <rect x="80" y="43" width="9" height="1" />
+              <rect x="90" y="43" width="9" height="1" />
+              <rect x="100" y="43" width="4" height="1" />
+              <rect x="117" y="43" width="1" height="1" />
+              <rect x="119" y="43" width="9" height="1" />
+              <rect x="129" y="43" width="1" height="1" />
+              <rect x="47" y="44" width="1" height="1" />
+              <rect x="50" y="44" width="15" height="1" />
+              <rect x="67" y="44" width="1" height="1" />
+              <rect x="76" y="44" width="3" height="1" />
+              <rect x="80" y="44" width="9" height="1" />
+              <rect x="90" y="44" width="9" height="1" />
+              <rect x="100" y="44" width="4" height="1" />
+              <rect x="116" y="44" width="1" height="1" />
+              <rect x="119" y="44" width="9" height="1" />
+              <rect x="130" y="44" width="1" height="1" />
+              <rect x="47" y="45" width="1" height="1" />
+              <rect x="50" y="45" width="15" height="1" />
+              <rect x="67" y="45" width="1" height="1" />
+              <rect x="76" y="45" width="28" height="1" />
+              <rect x="116" y="45" width="1" height="1" />
+              <rect x="118" y="45" width="11" height="1" />
+              <rect x="130" y="45" width="1" height="1" />
+              <rect x="47" y="46" width="1" height="1" />
+              <rect x="50" y="46" width="15" height="1" />
+              <rect x="67" y="46" width="1" height="1" />
+              <rect x="76" y="46" width="12" height="1" />
+              <rect x="91" y="46" width="13" height="1" />
+              <rect x="118" y="46" width="11" height="1" />
+              <rect x="47" y="47" width="1" height="1" />
+              <rect x="49" y="47" width="17" height="1" />
+              <rect x="67" y="47" width="1" height="1" />
+              <rect x="115" y="47" width="1" height="1" />
+              <rect x="118" y="47" width="11" height="1" />
+              <rect x="131" y="47" width="1" height="1" />
+              <rect x="47" y="48" width="1" height="1" />
+              <rect x="50" y="48" width="15" height="1" />
+              <rect x="67" y="48" width="1" height="1" />
+              <rect x="76" y="48" width="12" height="1" />
+              <rect x="91" y="48" width="13" height="1" />
+              <rect x="118" y="48" width="11" height="1" />
+              <rect x="47" y="49" width="1" height="1" />
+              <rect x="50" y="49" width="15" height="1" />
+              <rect x="67" y="49" width="1" height="1" />
+              <rect x="76" y="49" width="28" height="1" />
+              <rect x="116" y="49" width="1" height="1" />
+              <rect x="118" y="49" width="11" height="1" />
+              <rect x="130" y="49" width="1" height="1" />
+              <rect x="47" y="50" width="1" height="1" />
+              <rect x="50" y="50" width="15" height="1" />
+              <rect x="67" y="50" width="1" height="1" />
+              <rect x="76" y="50" width="28" height="1" />
+              <rect x="116" y="50" width="1" height="1" />
+              <rect x="119" y="50" width="9" height="1" />
+              <rect x="130" y="50" width="1" height="1" />
+              <rect x="48" y="51" width="1" height="1" />
+              <rect x="51" y="51" width="13" height="1" />
+              <rect x="66" y="51" width="1" height="1" />
+              <rect x="76" y="51" width="28" height="1" />
+              <rect x="117" y="51" width="1" height="1" />
+              <rect x="119" y="51" width="9" height="1" />
+              <rect x="129" y="51" width="1" height="1" />
+              <rect x="48" y="52" width="1" height="1" />
+              <rect x="51" y="52" width="13" height="1" />
+              <rect x="66" y="52" width="1" height="1" />
+              <rect x="76" y="52" width="28" height="1" />
+              <rect x="117" y="52" width="1" height="1" />
+              <rect x="121" y="52" width="5" height="1" />
+              <rect x="129" y="52" width="1" height="1" />
+              <rect x="49" y="53" width="1" height="1" />
+              <rect x="52" y="53" width="11" height="1" />
+              <rect x="65" y="53" width="1" height="1" />
+              <rect x="76" y="53" width="28" height="1" />
+              <rect x="118" y="53" width="2" height="1" />
+              <rect x="127" y="53" width="2" height="1" />
+              <rect x="49" y="54" width="2" height="1" />
+              <rect x="54" y="54" width="7" height="1" />
+              <rect x="64" y="54" width="2" height="1" />
+              <rect x="120" y="54" width="2" height="1" />
+              <rect x="125" y="54" width="2" height="1" />
+              <rect x="50" y="55" width="2" height="1" />
+              <rect x="57" y="55" width="1" height="1" />
+              <rect x="63" y="55" width="2" height="1" />
+              <rect x="123" y="55" width="1" height="1" />
+              <rect x="52" y="56" width="2" height="1" />
+              <rect x="61" y="56" width="2" height="1" />
+              <rect x="54" y="57" width="7" height="1" />
+            </g>
+            <g fill="#0C0E08">
+              <rect x="36" y="38" width="16" height="1" />
+              <rect x="63" y="38" width="81" height="1" />
+              <rect x="36" y="39" width="14" height="1" />
+              <rect x="65" y="39" width="58" height="1" />
+              <rect x="124" y="39" width="20" height="1" />
+              <rect x="36" y="40" width="13" height="1" />
+              <rect x="66" y="40" width="9" height="1" />
+              <rect x="105" y="40" width="15" height="1" />
+              <rect x="127" y="40" width="17" height="1" />
+              <rect x="36" y="41" width="13" height="1" />
+              <rect x="66" y="41" width="9" height="1" />
+              <rect x="105" y="41" width="13" height="1" />
+              <rect x="129" y="41" width="15" height="1" />
+              <rect x="36" y="42" width="12" height="1" />
+              <rect x="67" y="42" width="8" height="1" />
+              <rect x="105" y="42" width="12" height="1" />
+              <rect x="130" y="42" width="14" height="1" />
+              <rect x="36" y="43" width="12" height="1" />
+              <rect x="67" y="43" width="8" height="1" />
+              <rect x="105" y="43" width="12" height="1" />
+              <rect x="130" y="43" width="14" height="1" />
+              <rect x="36" y="44" width="11" height="1" />
+              <rect x="68" y="44" width="7" height="1" />
+              <rect x="105" y="44" width="11" height="1" />
+              <rect x="131" y="44" width="13" height="1" />
+              <rect x="36" y="45" width="11" height="1" />
+              <rect x="68" y="45" width="7" height="1" />
+              <rect x="105" y="45" width="11" height="1" />
+              <rect x="131" y="45" width="13" height="1" />
+              <rect x="36" y="46" width="11" height="1" />
+              <rect x="68" y="46" width="7" height="1" />
+              <rect x="105" y="46" width="11" height="1" />
+              <rect x="131" y="46" width="13" height="1" />
+              <rect x="36" y="47" width="11" height="1" />
+              <rect x="68" y="47" width="7" height="1" />
+              <rect x="105" y="47" width="10" height="1" />
+              <rect x="132" y="47" width="12" height="1" />
+              <rect x="36" y="48" width="11" height="1" />
+              <rect x="68" y="48" width="7" height="1" />
+              <rect x="105" y="48" width="11" height="1" />
+              <rect x="131" y="48" width="13" height="1" />
+              <rect x="36" y="49" width="11" height="1" />
+              <rect x="68" y="49" width="7" height="1" />
+              <rect x="105" y="49" width="11" height="1" />
+              <rect x="131" y="49" width="13" height="1" />
+              <rect x="36" y="50" width="11" height="1" />
+              <rect x="68" y="50" width="7" height="1" />
+              <rect x="105" y="50" width="11" height="1" />
+              <rect x="131" y="50" width="13" height="1" />
+              <rect x="36" y="51" width="12" height="1" />
+              <rect x="67" y="51" width="8" height="1" />
+              <rect x="105" y="51" width="12" height="1" />
+              <rect x="130" y="51" width="14" height="1" />
+              <rect x="36" y="52" width="12" height="1" />
+              <rect x="67" y="52" width="8" height="1" />
+              <rect x="105" y="52" width="12" height="1" />
+              <rect x="130" y="52" width="14" height="1" />
+              <rect x="36" y="53" width="13" height="1" />
+              <rect x="66" y="53" width="9" height="1" />
+              <rect x="105" y="53" width="13" height="1" />
+              <rect x="129" y="53" width="15" height="1" />
+              <rect x="36" y="54" width="13" height="1" />
+              <rect x="66" y="54" width="9" height="1" />
+              <rect x="105" y="54" width="15" height="1" />
+              <rect x="127" y="54" width="17" height="1" />
+              <rect x="36" y="55" width="14" height="1" />
+              <rect x="65" y="55" width="58" height="1" />
+              <rect x="124" y="55" width="20" height="1" />
+              <rect x="36" y="56" width="16" height="1" />
+              <rect x="63" y="56" width="81" height="1" />
+              <rect x="55" y="70" width="4" height="1" />
+              <rect x="73" y="70" width="4" height="1" />
+              <rect x="103" y="70" width="4" height="1" />
+              <rect x="123" y="70" width="4" height="1" />
+              <rect x="55" y="71" width="4" height="1" />
+              <rect x="73" y="71" width="4" height="1" />
+              <rect x="103" y="71" width="4" height="1" />
+              <rect x="123" y="71" width="4" height="1" />
+              <rect x="55" y="72" width="4" height="1" />
+              <rect x="73" y="72" width="4" height="1" />
+              <rect x="103" y="72" width="4" height="1" />
+              <rect x="123" y="72" width="4" height="1" />
+              <rect x="55" y="73" width="4" height="1" />
+              <rect x="123" y="73" width="4" height="1" />
+            </g>
+            <g fill="#2B3224">
+              <rect x="54" y="38" width="7" height="1" />
+              <rect x="52" y="39" width="5" height="1" />
+              <rect x="58" y="39" width="5" height="1" />
+              <rect x="51" y="40" width="3" height="1" />
+              <rect x="61" y="40" width="3" height="1" />
+              <rect x="122" y="40" width="3" height="1" />
+              <rect x="50" y="41" width="2" height="1" />
+              <rect x="63" y="41" width="2" height="1" />
+              <rect x="120" y="41" width="7" height="1" />
+              <rect x="49" y="42" width="2" height="1" />
+              <rect x="64" y="42" width="2" height="1" />
+              <rect x="118" y="42" width="3" height="1" />
+              <rect x="126" y="42" width="3" height="1" />
+              <rect x="49" y="43" width="2" height="1" />
+              <rect x="64" y="43" width="2" height="1" />
+              <rect x="118" y="43" width="1" height="1" />
+              <rect x="128" y="43" width="1" height="1" />
+              <rect x="48" y="44" width="2" height="1" />
+              <rect x="65" y="44" width="2" height="1" />
+              <rect x="117" y="44" width="2" height="1" />
+              <rect x="128" y="44" width="2" height="1" />
+              <rect x="48" y="45" width="2" height="1" />
+              <rect x="65" y="45" width="2" height="1" />
+              <rect x="117" y="45" width="1" height="1" />
+              <rect x="129" y="45" width="1" height="1" />
+              <rect x="48" y="46" width="2" height="1" />
+              <rect x="65" y="46" width="2" height="1" />
+              <rect x="116" y="46" width="2" height="1" />
+              <rect x="129" y="46" width="2" height="1" />
+              <rect x="48" y="47" width="1" height="1" />
+              <rect x="66" y="47" width="1" height="1" />
+              <rect x="76" y="47" width="12" height="1" />
+              <rect x="91" y="47" width="13" height="1" />
+              <rect x="116" y="47" width="2" height="1" />
+              <rect x="129" y="47" width="2" height="1" />
+              <rect x="48" y="48" width="2" height="1" />
+              <rect x="65" y="48" width="2" height="1" />
+              <rect x="116" y="48" width="2" height="1" />
+              <rect x="129" y="48" width="2" height="1" />
+              <rect x="48" y="49" width="2" height="1" />
+              <rect x="65" y="49" width="2" height="1" />
+              <rect x="117" y="49" width="1" height="1" />
+              <rect x="129" y="49" width="1" height="1" />
+              <rect x="48" y="50" width="2" height="1" />
+              <rect x="65" y="50" width="2" height="1" />
+              <rect x="117" y="50" width="2" height="1" />
+              <rect x="128" y="50" width="2" height="1" />
+              <rect x="49" y="51" width="2" height="1" />
+              <rect x="64" y="51" width="2" height="1" />
+              <rect x="118" y="51" width="1" height="1" />
+              <rect x="128" y="51" width="1" height="1" />
+              <rect x="49" y="52" width="2" height="1" />
+              <rect x="64" y="52" width="2" height="1" />
+              <rect x="118" y="52" width="3" height="1" />
+              <rect x="126" y="52" width="3" height="1" />
+              <rect x="50" y="53" width="2" height="1" />
+              <rect x="63" y="53" width="2" height="1" />
+              <rect x="120" y="53" width="7" height="1" />
+              <rect x="51" y="54" width="3" height="1" />
+              <rect x="61" y="54" width="3" height="1" />
+              <rect x="122" y="54" width="3" height="1" />
+              <rect x="52" y="55" width="5" height="1" />
+              <rect x="58" y="55" width="5" height="1" />
+              <rect x="54" y="56" width="7" height="1" />
+            </g>
+            <g fill="#E8A438">
+              <rect x="88" y="46" width="3" height="1" />
+              <rect x="88" y="47" width="3" height="1" />
+              <rect x="88" y="48" width="3" height="1" />
+            </g>
+            <g fill="#B4B9A6">
+              <rect x="6" y="80" width="1" height="1" />
+              <rect x="8" y="80" width="1" height="1" />
+              <rect x="12" y="80" width="3" height="1" />
+              <rect x="18" y="80" width="1" height="1" />
+              <rect x="20" y="80" width="1" height="1" />
+              <rect x="24" y="80" width="3" height="1" />
+              <rect x="30" y="80" width="1" height="1" />
+              <rect x="32" y="80" width="1" height="1" />
+              <rect x="36" y="80" width="3" height="1" />
+              <rect x="42" y="80" width="1" height="1" />
+              <rect x="44" y="80" width="1" height="1" />
+              <rect x="48" y="80" width="3" height="1" />
+              <rect x="54" y="80" width="1" height="1" />
+              <rect x="56" y="80" width="1" height="1" />
+              <rect x="60" y="80" width="3" height="1" />
+              <rect x="66" y="80" width="1" height="1" />
+              <rect x="68" y="80" width="1" height="1" />
+              <rect x="72" y="80" width="3" height="1" />
+              <rect x="78" y="80" width="1" height="1" />
+              <rect x="80" y="80" width="1" height="1" />
+              <rect x="84" y="80" width="3" height="1" />
+              <rect x="90" y="80" width="1" height="1" />
+              <rect x="92" y="80" width="1" height="1" />
+              <rect x="96" y="80" width="3" height="1" />
+              <rect x="102" y="80" width="1" height="1" />
+              <rect x="104" y="80" width="1" height="1" />
+              <rect x="108" y="80" width="3" height="1" />
+              <rect x="114" y="80" width="1" height="1" />
+              <rect x="116" y="80" width="1" height="1" />
+              <rect x="120" y="80" width="3" height="1" />
+              <rect x="126" y="80" width="1" height="1" />
+              <rect x="128" y="80" width="1" height="1" />
+              <rect x="132" y="80" width="3" height="1" />
+              <rect x="138" y="80" width="1" height="1" />
+              <rect x="140" y="80" width="1" height="1" />
+              <rect x="144" y="80" width="3" height="1" />
+              <rect x="150" y="80" width="1" height="1" />
+              <rect x="152" y="80" width="1" height="1" />
+              <rect x="156" y="80" width="3" height="1" />
+              <rect x="162" y="80" width="1" height="1" />
+              <rect x="164" y="80" width="1" height="1" />
+              <rect x="168" y="80" width="3" height="1" />
+              <rect x="9" y="81" width="2" height="1" />
+              <rect x="16" y="81" width="2" height="1" />
+              <rect x="21" y="81" width="2" height="1" />
+              <rect x="28" y="81" width="2" height="1" />
+              <rect x="33" y="81" width="2" height="1" />
+              <rect x="40" y="81" width="2" height="1" />
+              <rect x="45" y="81" width="2" height="1" />
+              <rect x="52" y="81" width="2" height="1" />
+              <rect x="57" y="81" width="2" height="1" />
+              <rect x="64" y="81" width="2" height="1" />
+              <rect x="69" y="81" width="2" height="1" />
+              <rect x="76" y="81" width="2" height="1" />
+              <rect x="81" y="81" width="2" height="1" />
+              <rect x="88" y="81" width="2" height="1" />
+              <rect x="93" y="81" width="2" height="1" />
+              <rect x="100" y="81" width="2" height="1" />
+              <rect x="105" y="81" width="2" height="1" />
+              <rect x="112" y="81" width="2" height="1" />
+              <rect x="117" y="81" width="2" height="1" />
+              <rect x="124" y="81" width="2" height="1" />
+              <rect x="129" y="81" width="2" height="1" />
+              <rect x="136" y="81" width="2" height="1" />
+              <rect x="141" y="81" width="2" height="1" />
+              <rect x="148" y="81" width="2" height="1" />
+              <rect x="153" y="81" width="2" height="1" />
+              <rect x="160" y="81" width="2" height="1" />
+              <rect x="165" y="81" width="2" height="1" />
+              <rect x="172" y="81" width="2" height="1" />
+              <rect x="6" y="82" width="1" height="1" />
+              <rect x="8" y="82" width="1" height="1" />
+              <rect x="12" y="82" width="3" height="1" />
+              <rect x="18" y="82" width="1" height="1" />
+              <rect x="20" y="82" width="1" height="1" />
+              <rect x="24" y="82" width="3" height="1" />
+              <rect x="30" y="82" width="1" height="1" />
+              <rect x="32" y="82" width="1" height="1" />
+              <rect x="36" y="82" width="3" height="1" />
+              <rect x="42" y="82" width="1" height="1" />
+              <rect x="44" y="82" width="1" height="1" />
+              <rect x="48" y="82" width="3" height="1" />
+              <rect x="54" y="82" width="1" height="1" />
+              <rect x="56" y="82" width="1" height="1" />
+              <rect x="60" y="82" width="3" height="1" />
+              <rect x="66" y="82" width="1" height="1" />
+              <rect x="68" y="82" width="1" height="1" />
+              <rect x="72" y="82" width="3" height="1" />
+              <rect x="78" y="82" width="1" height="1" />
+              <rect x="80" y="82" width="1" height="1" />
+              <rect x="84" y="82" width="3" height="1" />
+              <rect x="90" y="82" width="1" height="1" />
+              <rect x="92" y="82" width="1" height="1" />
+              <rect x="96" y="82" width="3" height="1" />
+              <rect x="102" y="82" width="1" height="1" />
+              <rect x="104" y="82" width="1" height="1" />
+              <rect x="108" y="82" width="3" height="1" />
+              <rect x="114" y="82" width="1" height="1" />
+              <rect x="116" y="82" width="1" height="1" />
+              <rect x="120" y="82" width="3" height="1" />
+              <rect x="126" y="82" width="1" height="1" />
+              <rect x="128" y="82" width="1" height="1" />
+              <rect x="132" y="82" width="3" height="1" />
+              <rect x="138" y="82" width="1" height="1" />
+              <rect x="140" y="82" width="1" height="1" />
+              <rect x="144" y="82" width="3" height="1" />
+              <rect x="150" y="82" width="1" height="1" />
+              <rect x="152" y="82" width="1" height="1" />
+              <rect x="156" y="82" width="3" height="1" />
+              <rect x="162" y="82" width="1" height="1" />
+              <rect x="164" y="82" width="1" height="1" />
+              <rect x="168" y="82" width="3" height="1" />
+            </g>
+            <text class="cassette-label__title" x="45" y="18">BOARDTAPE</text>
+            <text id="cassette-side-label" class="cassette-label__sub" x="45" y="28.6">SIDE A · C-90 · HOUSE SET</text>
+            <g transform="translate(57.5 47.5)">
+              <g class="cassette-reel">
+                <g fill="#12150B">
+                  <rect x="-2.5" y="-6.5" width="2" height="1" />
+                  <rect x="0.5" y="-6.5" width="2" height="1" />
+                  <rect x="-4.5" y="-5.5" width="2" height="1" />
+                  <rect x="2.5" y="-5.5" width="2" height="1" />
+                  <rect x="-5.5" y="-4.5" width="1" height="1" />
+                  <rect x="4.5" y="-4.5" width="1" height="1" />
+                  <rect x="-5.5" y="-3.5" width="1" height="1" />
+                  <rect x="-1.5" y="-3.5" width="3" height="1" />
+                  <rect x="4.5" y="-3.5" width="1" height="1" />
+                  <rect x="-6.5" y="-2.5" width="1" height="1" />
+                  <rect x="-3.5" y="-2.5" width="2" height="1" />
+                  <rect x="1.5" y="-2.5" width="1" height="1" />
+                  <rect x="5.5" y="-2.5" width="1" height="1" />
+                  <rect x="-3.5" y="-1.5" width="1" height="1" />
+                  <rect x="-1.5" y="-1.5" width="3" height="1" />
+                  <rect x="2.5" y="-1.5" width="1" height="1" />
+                  <rect x="-6.5" y="-0.5" width="1" height="1" />
+                  <rect x="-3.5" y="-0.5" width="1" height="1" />
+                  <rect x="-1.5" y="-0.5" width="3" height="1" />
+                  <rect x="2.5" y="-0.5" width="1" height="1" />
+                  <rect x="5.5" y="-0.5" width="1" height="1" />
+                  <rect x="-3.5" y="0.5" width="1" height="1" />
+                  <rect x="-1.5" y="0.5" width="3" height="1" />
+                  <rect x="2.5" y="0.5" width="1" height="1" />
+                  <rect x="-6.5" y="1.5" width="1" height="1" />
+                  <rect x="-3.5" y="1.5" width="2" height="1" />
+                  <rect x="1.5" y="1.5" width="1" height="1" />
+                  <rect x="5.5" y="1.5" width="1" height="1" />
+                  <rect x="-5.5" y="2.5" width="1" height="1" />
+                  <rect x="-1.5" y="2.5" width="3" height="1" />
+                  <rect x="4.5" y="2.5" width="1" height="1" />
+                  <rect x="-5.5" y="3.5" width="1" height="1" />
+                  <rect x="4.5" y="3.5" width="1" height="1" />
+                  <rect x="-4.5" y="4.5" width="2" height="1" />
+                  <rect x="2.5" y="4.5" width="2" height="1" />
+                  <rect x="-2.5" y="5.5" width="2" height="1" />
+                  <rect x="0.5" y="5.5" width="2" height="1" />
+                </g>
+                <g fill="#ECEEE4">
+                  <rect x="-2.5" y="-5.5" width="2" height="1" />
+                  <rect x="0.5" y="-5.5" width="2" height="1" />
+                  <rect x="-4.5" y="-4.5" width="2" height="1" />
+                  <rect x="2.5" y="-4.5" width="2" height="1" />
+                  <rect x="-4.5" y="-3.5" width="1" height="1" />
+                  <rect x="3.5" y="-3.5" width="1" height="1" />
+                  <rect x="-5.5" y="-2.5" width="1" height="1" />
+                  <rect x="-1.5" y="-2.5" width="3" height="1" />
+                  <rect x="4.5" y="-2.5" width="1" height="1" />
+                  <rect x="-2.5" y="-1.5" width="1" height="1" />
+                  <rect x="1.5" y="-1.5" width="1" height="1" />
+                  <rect x="-5.5" y="-0.5" width="1" height="1" />
+                  <rect x="-2.5" y="-0.5" width="1" height="1" />
+                  <rect x="1.5" y="-0.5" width="1" height="1" />
+                  <rect x="4.5" y="-0.5" width="1" height="1" />
+                  <rect x="-2.5" y="0.5" width="1" height="1" />
+                  <rect x="1.5" y="0.5" width="1" height="1" />
+                  <rect x="-5.5" y="1.5" width="1" height="1" />
+                  <rect x="-1.5" y="1.5" width="3" height="1" />
+                  <rect x="4.5" y="1.5" width="1" height="1" />
+                  <rect x="-4.5" y="2.5" width="1" height="1" />
+                  <rect x="3.5" y="2.5" width="1" height="1" />
+                  <rect x="-4.5" y="3.5" width="2" height="1" />
+                  <rect x="2.5" y="3.5" width="2" height="1" />
+                  <rect x="-2.5" y="4.5" width="2" height="1" />
+                  <rect x="0.5" y="4.5" width="2" height="1" />
+                </g>
+                <g fill="#154FC3">
+                  <rect x="-2.5" y="-4.5" width="5" height="1" />
+                  <rect x="-3.5" y="-3.5" width="2" height="1" />
+                  <rect x="1.5" y="-3.5" width="2" height="1" />
+                  <rect x="-4.5" y="-2.5" width="1" height="1" />
+                  <rect x="2.5" y="-2.5" width="2" height="1" />
+                  <rect x="-4.5" y="-1.5" width="1" height="1" />
+                  <rect x="3.5" y="-1.5" width="1" height="1" />
+                  <rect x="-4.5" y="-0.5" width="1" height="1" />
+                  <rect x="3.5" y="-0.5" width="1" height="1" />
+                  <rect x="-4.5" y="0.5" width="1" height="1" />
+                  <rect x="3.5" y="0.5" width="1" height="1" />
+                  <rect x="-4.5" y="1.5" width="1" height="1" />
+                  <rect x="2.5" y="1.5" width="2" height="1" />
+                  <rect x="-3.5" y="2.5" width="2" height="1" />
+                  <rect x="1.5" y="2.5" width="2" height="1" />
+                  <rect x="-2.5" y="3.5" width="5" height="1" />
+                </g>
+              </g>
+            </g>
+            <g transform="translate(123.5 47.5)">
+              <g class="cassette-reel">
+                <g fill="#12150B">
+                  <rect x="-2.5" y="-6.5" width="2" height="1" />
+                  <rect x="0.5" y="-6.5" width="2" height="1" />
+                  <rect x="-4.5" y="-5.5" width="2" height="1" />
+                  <rect x="2.5" y="-5.5" width="2" height="1" />
+                  <rect x="-5.5" y="-4.5" width="1" height="1" />
+                  <rect x="4.5" y="-4.5" width="1" height="1" />
+                  <rect x="-5.5" y="-3.5" width="1" height="1" />
+                  <rect x="-1.5" y="-3.5" width="3" height="1" />
+                  <rect x="4.5" y="-3.5" width="1" height="1" />
+                  <rect x="-6.5" y="-2.5" width="1" height="1" />
+                  <rect x="-3.5" y="-2.5" width="2" height="1" />
+                  <rect x="1.5" y="-2.5" width="1" height="1" />
+                  <rect x="5.5" y="-2.5" width="1" height="1" />
+                  <rect x="-3.5" y="-1.5" width="1" height="1" />
+                  <rect x="-1.5" y="-1.5" width="3" height="1" />
+                  <rect x="2.5" y="-1.5" width="1" height="1" />
+                  <rect x="-6.5" y="-0.5" width="1" height="1" />
+                  <rect x="-3.5" y="-0.5" width="1" height="1" />
+                  <rect x="-1.5" y="-0.5" width="3" height="1" />
+                  <rect x="2.5" y="-0.5" width="1" height="1" />
+                  <rect x="5.5" y="-0.5" width="1" height="1" />
+                  <rect x="-3.5" y="0.5" width="1" height="1" />
+                  <rect x="-1.5" y="0.5" width="3" height="1" />
+                  <rect x="2.5" y="0.5" width="1" height="1" />
+                  <rect x="-6.5" y="1.5" width="1" height="1" />
+                  <rect x="-3.5" y="1.5" width="2" height="1" />
+                  <rect x="1.5" y="1.5" width="1" height="1" />
+                  <rect x="5.5" y="1.5" width="1" height="1" />
+                  <rect x="-5.5" y="2.5" width="1" height="1" />
+                  <rect x="-1.5" y="2.5" width="3" height="1" />
+                  <rect x="4.5" y="2.5" width="1" height="1" />
+                  <rect x="-5.5" y="3.5" width="1" height="1" />
+                  <rect x="4.5" y="3.5" width="1" height="1" />
+                  <rect x="-4.5" y="4.5" width="2" height="1" />
+                  <rect x="2.5" y="4.5" width="2" height="1" />
+                  <rect x="-2.5" y="5.5" width="2" height="1" />
+                  <rect x="0.5" y="5.5" width="2" height="1" />
+                </g>
+                <g fill="#ECEEE4">
+                  <rect x="-2.5" y="-5.5" width="2" height="1" />
+                  <rect x="0.5" y="-5.5" width="2" height="1" />
+                  <rect x="-4.5" y="-4.5" width="2" height="1" />
+                  <rect x="2.5" y="-4.5" width="2" height="1" />
+                  <rect x="-4.5" y="-3.5" width="1" height="1" />
+                  <rect x="3.5" y="-3.5" width="1" height="1" />
+                  <rect x="-5.5" y="-2.5" width="1" height="1" />
+                  <rect x="-1.5" y="-2.5" width="3" height="1" />
+                  <rect x="4.5" y="-2.5" width="1" height="1" />
+                  <rect x="-2.5" y="-1.5" width="1" height="1" />
+                  <rect x="1.5" y="-1.5" width="1" height="1" />
+                  <rect x="-5.5" y="-0.5" width="1" height="1" />
+                  <rect x="-2.5" y="-0.5" width="1" height="1" />
+                  <rect x="1.5" y="-0.5" width="1" height="1" />
+                  <rect x="4.5" y="-0.5" width="1" height="1" />
+                  <rect x="-2.5" y="0.5" width="1" height="1" />
+                  <rect x="1.5" y="0.5" width="1" height="1" />
+                  <rect x="-5.5" y="1.5" width="1" height="1" />
+                  <rect x="-1.5" y="1.5" width="3" height="1" />
+                  <rect x="4.5" y="1.5" width="1" height="1" />
+                  <rect x="-4.5" y="2.5" width="1" height="1" />
+                  <rect x="3.5" y="2.5" width="1" height="1" />
+                  <rect x="-4.5" y="3.5" width="2" height="1" />
+                  <rect x="2.5" y="3.5" width="2" height="1" />
+                  <rect x="-2.5" y="4.5" width="2" height="1" />
+                  <rect x="0.5" y="4.5" width="2" height="1" />
+                </g>
+                <g fill="#154FC3">
+                  <rect x="-2.5" y="-4.5" width="5" height="1" />
+                  <rect x="-3.5" y="-3.5" width="2" height="1" />
+                  <rect x="1.5" y="-3.5" width="2" height="1" />
+                  <rect x="-4.5" y="-2.5" width="1" height="1" />
+                  <rect x="2.5" y="-2.5" width="2" height="1" />
+                  <rect x="-4.5" y="-1.5" width="1" height="1" />
+                  <rect x="3.5" y="-1.5" width="1" height="1" />
+                  <rect x="-4.5" y="-0.5" width="1" height="1" />
+                  <rect x="3.5" y="-0.5" width="1" height="1" />
+                  <rect x="-4.5" y="0.5" width="1" height="1" />
+                  <rect x="3.5" y="0.5" width="1" height="1" />
+                  <rect x="-4.5" y="1.5" width="1" height="1" />
+                  <rect x="2.5" y="1.5" width="2" height="1" />
+                  <rect x="-3.5" y="2.5" width="2" height="1" />
+                  <rect x="1.5" y="2.5" width="2" height="1" />
+                  <rect x="-2.5" y="3.5" width="5" height="1" />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div class="cassette-transport" data-theme-surface="dark" role="group" aria-label="Cassette deck transport">
+            <div class="cassette-transport__controls">
+              <button type="button" id="cassette-sound" class="deck-btn deck-btn--ghost" aria-pressed="false" aria-label="Unmute cassette audio">
+                <svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M1.5 5H4.5L8 2.2V11.8L4.5 9H1.5V5Z" fill="currentColor" stroke="none" />
+                  <g id="sound-icon-off">
+                    <path d="M10.2 5L13.2 9M13.2 5L10.2 9" />
+                  </g>
+                  <g id="sound-icon-on" hidden>
+                    <path d="M10 4.8C10.9 5.5 11.4 6.2 11.4 7C11.4 7.8 10.9 8.5 10 9.2" />
+                    <path d="M11.7 3C13 4.1 13.6 5.4 13.6 7C13.6 8.6 13 9.9 11.7 11" />
+                  </g>
+                </svg>
+                <span class="deck-btn__text">Muted</span>
+              </button>
+              <button type="button" id="cassette-play" class="deck-btn" aria-pressed="true">
+                <svg id="cassette-play-icon" class="icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="2" width="3" height="8" />
+                  <rect x="7" y="2" width="3" height="8" />
+                </svg>
+                <span class="deck-btn__text">Pause</span>
+              </button>
+              <button type="button" id="cassette-side" class="deck-btn deck-btn--ghost" aria-pressed="false">
+                <span class="deck-btn__text">Side A</span>
+              </button>
+            </div>
+
+            <div class="cassette-transport__readout">
+              <div class="deck-vu" aria-hidden="true">
+                <span class="deck-vu__bar deck-vu__bar--1"></span>
+                <span class="deck-vu__bar deck-vu__bar--2"></span>
+                <span class="deck-vu__bar deck-vu__bar--3"></span>
+                <span class="deck-vu__bar deck-vu__bar--4"></span>
+                <span class="deck-vu__bar deck-vu__bar--5"></span>
+              </div>
+              <span id="cassette-counter" class="deck-counter mono">00:24:15</span>
+            </div>
+          </div>
+        </div>
+        <p class="footer-credit mono">
+          Footer centerpiece inspired by <a class="footer-colophon__link" href="https://caveman.so/" target="_blank" rel="noopener noreferrer">Caveman</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>
