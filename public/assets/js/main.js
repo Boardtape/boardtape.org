@@ -344,6 +344,30 @@
       return audioCtx;
     }
 
+    function unlockAudio() {
+      try {
+        if ("audioSession" in navigator && navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch {
+        // audioSession not supported or read-only
+      }
+      const ctx = ensureAudioEngine();
+      if (!ctx) return;
+      if (ctx.state !== "running") {
+        ctx.resume().catch(() => {});
+      }
+      try {
+        const silent = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch {
+        // ignore if context is not yet ready
+      }
+    }
+
     function snapZeroCrossing(channel, idx, maxStep) {
       const lo = Math.max(1, idx - maxStep);
       for (let i = idx; i >= lo; i--) {
@@ -423,7 +447,7 @@
       try {
         const ctx = ensureAudioEngine();
         if (!ctx) throw new Error("Web Audio unavailable");
-        if (ctx.state === "suspended") {
+        if (ctx.state !== "running") {
           await ctx.resume();
         }
         const entry = await loadSide(key);
@@ -489,6 +513,9 @@
     if (soundBtn) {
       soundBtn.addEventListener("click", () => {
         soundOn = !soundOn;
+        if (soundOn) {
+          unlockAudio();
+        }
         if (soundOn && !playing) {
           playing = true;
           syncPlayState();
@@ -502,6 +529,9 @@
 
     playBtn.addEventListener("click", () => {
       playing = !playing;
+      if (playing && soundOn) {
+        unlockAudio();
+      }
       syncPlayState();
       announce(playing ? "Cassette deck playing." : "Cassette deck paused.");
     });
@@ -518,6 +548,7 @@
       seconds = side.startSec;
       counterEl.textContent = formatTime(seconds);
       if (soundOn && playing) {
+        unlockAudio();
         syncAudio();
       }
       announce(`Flipped cassette to ${side.btnText}.`);
