@@ -4,24 +4,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Boardtape · Self-Hosted Live Performance Archive</title>
+  <title>Boardtape · Self-Hosted Live Performance Archiver</title>
   <meta name="description"
-    content="Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions. Chapters, CUE sheets, artwork renditions, plugin SDK, and homelab Docker deployment under AGPL-3.0-or-later.">
+    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <link rel="canonical" href="https://boardtape.org/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boardtape">
-  <meta property="og:title" content="Boardtape · Self-Hosted Live Performance Archive">
+  <meta property="og:title" content="Boardtape · Self-Hosted Live Performance Archiver">
   <meta property="og:description"
-    content="Own your live sets. Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions.">
+    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <meta property="og:url" content="https://boardtape.org/">
   <meta property="og:image" content="https://boardtape.org/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Boardtape · Self-Hosted Live Performance Archive">
+  <meta name="twitter:title" content="Boardtape · Self-Hosted Live Performance Archiver">
   <meta name="twitter:description"
-    content="Own your live sets. Open-source, self-hosted archive for DJ sets, concerts, festival streams, and radio sessions.">
+    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card.png">
   <meta name="theme-color" content="#DFE1D4">
 
@@ -69,7 +69,7 @@
           <rect x="0" y="19" width="13" height="1" />
         </svg>
         <span class="brand-name">Boardtape</span>
-        <span class="brand-tag">v0.1 · AGPL-3.0+</span>
+        <span class="brand-tag">0.1.0a1 PRE-RELEASE · AGPL-3.0+</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
@@ -78,8 +78,8 @@
           <li><a class="site-nav__link" href="#workflow">Workflow</a></li>
           <li><a class="site-nav__link" href="#architecture">Architecture</a></li>
           <li><a class="site-nav__link" href="#roadmap">Roadmap</a></li>
-          <li><a class="site-nav__link" href="#status">Phase 1 Status</a></li>
-          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape#readme" target="_blank"
+          <li><a class="site-nav__link" href="#status">Status</a></li>
+          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
               rel="noopener noreferrer">Docs</a></li>
         </ul>
       </nav>
@@ -130,9 +130,9 @@
               <div class="hero__headline-group">
                 <h1 id="hero-title" class="hero__title">Own your live sets. Not a folder of nameless MP3s.</h1>
                 <p class="hero__lead">
-                  Boardtape is an open-source, self-hosted archive built for DJ sets, concerts, festival streams, and
-                  radio sessions. Organize long-form recordings with chapters, CUE sheets, artwork renditions, and
-                  browser-initiated tracklist imports.
+                  Boardtape is an open-source, self-hosted archive being built for DJ sets, concerts, festival streams
+                  and radio sessions: long-form recordings with chapters, CUE sheets, tags and artwork, matched with
+                  tracklists you import from your browser.
                 </p>
                 <div class="hero__actions">
                   <a class="btn btn--primary" href="https://github.com/Boardtape/boardtape" target="_blank"
@@ -155,8 +155,8 @@
               </div>
 
               <ul class="hero__meta-strip" aria-label="Project specifications">
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Pre-v1 · Phase 1
-                  Active
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Phase 0 · Pre-release
+                  0.1.0a1
                 </li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>AGPL-3.0-or-later
                 </li>
@@ -173,7 +173,7 @@
                     <span class="specimen__led" aria-hidden="true"></span>
                     Sample Archive Entry
                   </span>
-                  <span>Radio Session · 02:04:18 · FLAC</span>
+                  <span>Radio Session · 02:04:18 · M4A</span>
                 </div>
 
                 <div class="specimen__header">
@@ -183,7 +183,7 @@
                   </div>
                   <div class="specimen__timecode-box">
                     <span class="specimen__time-label stamp">Cue Position</span>
-                    <span id="specimen-timecode" class="specimen__time-value mono">00:24:15</span>
+                    <span id="specimen-timecode" class="specimen__time-value mono">24:15:00</span>
                   </div>
                 </div>
 
@@ -208,26 +208,28 @@
 
                 <div class="specimen__chapters" role="group" aria-label="Sample chapter cues">
                   <button type="button" class="chapter-btn" aria-pressed="false" data-time="00:00:00" data-head="0"
-                    data-cue="INDEX 01 · INTRO / AMBIENT BED" data-rendition="CHAPTERS.CUE + COVER ART">
+                    data-cue="TRACK 01 · INDEX 01 · 00:00:00"
+                    data-rendition="CHAPTERS + Late Night Tape Broadcast, Vol. 04.cue + COVER">
                     <span class="chapter-btn__time mono">00:00:00</span>
                     <span class="chapter-btn__label">Warm-Up / Station Intro</span>
                     <span class="chapter-btn__tag stamp">Cue 01</span>
                   </button>
-                  <button type="button" class="chapter-btn" aria-pressed="true" data-time="00:24:15" data-head="3"
-                    data-cue="INDEX 02 · TAPE DUB TRANSITION" data-rendition="CHAPTERS.CUE + TAGS + SYNC">
-                    <span class="chapter-btn__time mono">00:24:15</span>
+                  <button type="button" class="chapter-btn" aria-pressed="true" data-time="24:15:00" data-head="3"
+                    data-cue="TRACK 02 · INDEX 01 · 24:15:00" data-rendition="CHAPTERS + .CUE + TAGS + COVER">
+                    <span class="chapter-btn__time mono">24:15:00</span>
                     <span class="chapter-btn__label">Tape Dub Cut</span>
                     <span class="chapter-btn__tag stamp">Cue 02</span>
                   </button>
-                  <button type="button" class="chapter-btn" aria-pressed="false" data-time="01:08:40" data-head="8"
-                    data-cue="INDEX 03 · PEAK ROOM ID" data-rendition="CHAPTERS.CUE + ID3/VORBIS">
-                    <span class="chapter-btn__time mono">01:08:40</span>
+                  <button type="button" class="chapter-btn" aria-pressed="false" data-time="68:40:00" data-head="8"
+                    data-cue="TRACK 03 · INDEX 01 · 68:40:00" data-rendition="CHAPTERS + .CUE + TAGS + COVER">
+                    <span class="chapter-btn__time mono">68:40:00</span>
                     <span class="chapter-btn__label">Peak Room Sequence</span>
                     <span class="chapter-btn__tag stamp">Cue 03</span>
                   </button>
-                  <button type="button" class="chapter-btn" aria-pressed="false" data-time="01:49:10" data-head="13"
-                    data-cue="INDEX 04 · CLOSING ENCORE" data-rendition="CHAPTERS.CUE + PLAYER SYNC">
-                    <span class="chapter-btn__time mono">01:49:10</span>
+                  <button type="button" class="chapter-btn" aria-pressed="false" data-time="109:10:00" data-head="13"
+                    data-cue="TRACK 04 · INDEX 01 · 109:10:00"
+                    data-rendition="CHAPTERS + Late Night Tape Broadcast, Vol. 04.cue + COVER">
+                    <span class="chapter-btn__time mono">109:10:00</span>
                     <span class="chapter-btn__label">Closing Encore</span>
                     <span class="chapter-btn__tag stamp">Cue 04</span>
                   </button>
@@ -236,11 +238,11 @@
                 <div class="specimen__readout">
                   <div>
                     <span class="readout-cell__key stamp">Active CUE Entry</span>
-                    <span id="specimen-cue" class="readout-cell__val mono">INDEX 02 · TAPE DUB TRANSITION</span>
+                    <span id="specimen-cue" class="readout-cell__val mono">TRACK 02 · INDEX 01 · 24:15:00</span>
                   </div>
                   <div>
                     <span class="readout-cell__key stamp">Rendition Output</span>
-                    <span id="specimen-rendition" class="readout-cell__val mono">CHAPTERS.CUE + TAGS + SYNC</span>
+                    <span id="specimen-rendition" class="readout-cell__val mono">CHAPTERS + .CUE + TAGS + COVER</span>
                   </div>
                 </div>
               </div>
@@ -266,8 +268,9 @@
               <span class="ledger-col__code stamp">01 // Continuous Sets</span>
               <h3 class="ledger-col__title">Built for long-form performances</h3>
               <p class="ledger-col__body">
-                Keep full two-hour DJ mixes, live soundboard recordings, festival captures, and radio episodes intact as
-                single archival performances, navigable by embedded chapters and CUE points instead of chopped-up MP3s.
+                Boardtape is designed to keep full two-hour DJ mixes, live soundboard recordings, festival captures, and
+                radio episodes intact as single archival performances, navigable by embedded chapters and CUE points
+                instead of chopped-up MP3s.
               </p>
             </article>
 
@@ -275,8 +278,8 @@
               <span class="ledger-col__code stamp">02 // Link-Rot Immunity</span>
               <h3 class="ledger-col__title">Keep the audio and the tracklist</h3>
               <p class="ledger-col__body">
-                Streams expire, radio archives rotate off air, and tracklist threads vanish. Boardtape stores your
-                recording alongside verified setlists, dates, venues, and artwork on disk you actually control.
+                Streams expire, radio archives rotate off air, and tracklist threads vanish. Boardtape is designed to
+                store each recording with its tracklist, chapters, date and artwork, on disk you control.
               </p>
             </article>
 
@@ -284,8 +287,8 @@
               <span class="ledger-col__code stamp">03 // AGPL-3.0-or-later</span>
               <h3 class="ledger-col__title">Self-hosted and copyleft by design</h3>
               <p class="ledger-col__body">
-                No SaaS lock-in, no hosted account wall, and no telemetry. Deployed on your own homelab via Docker and
-                licensed under AGPL-3.0-or-later so improvements stay open to the entire archive community.
+                No SaaS lock-in, no hosted account wall, and no telemetry. Designed to run on your own homelab via
+                Docker and licensed under AGPL-3.0-or-later so improvements stay open to the entire archive community.
               </p>
             </article>
           </div>
@@ -298,11 +301,11 @@
 
         <div class="band-inner">
           <div class="band-header">
-            <h2 id="workflow-title" class="band-header__title">From folder drop to synced playback.</h2>
+            <h2 id="workflow-title" class="band-header__title">From source to your media server.</h2>
             <p class="band-header__summary">
-              Every performance moves through a clean, inspectable pipeline: raw master files stay untouched on disk
-              while
-              Boardtape builds structured metadata, portable renditions, and player-ready exports.
+              Every performance is designed to move through an inspectable pipeline: <code>import-dir</code> copy mode
+              leaves originals untouched, files are only ever replaced by an atomic rename, and unchanged files are
+              never rewritten.
             </p>
           </div>
 
@@ -318,12 +321,13 @@
                   <path d="M2 7H12M8 3L12 7L8 11" />
                 </svg>
               </div>
-              <h3 class="signal-stage__title">Bring local files and live tracklists</h3>
+              <h3 class="signal-stage__title">Bring sources, local libraries, and tracklists</h3>
               <p class="signal-stage__body">
-                Point <code>import-dir</code> at existing folders of recordings on your NAS or server, and capture
-                tracklists directly from the web using the browser bookmarklet handoff.
+                Subscribe to YouTube playlists and channels or add single URLs (YouTube is the first source plugin; more
+                follow), point <code>import-dir</code> at an existing library on your NAS, and bring in tracklists from
+                1001tracklists with the bookmarklet.
               </p>
-              <p class="signal-stage__io mono">IN: AUDIO + BOOKMARKLET URL</p>
+              <p class="signal-stage__io mono">IN: SOURCES + IMPORT-DIR + BOOKMARKLET</p>
             </li>
 
             <li class="signal-stage">
@@ -337,12 +341,14 @@
                   <path d="M2 7H12M8 3L12 7L8 11" />
                 </svg>
               </div>
-              <h3 class="signal-stage__title">Index chapters, CUEs, and plugins</h3>
+              <h3 class="signal-stage__title">Plan chapters and CUE markers</h3>
               <p class="signal-stage__body">
-                Normalize artists, event dates, timestamps, and CUE markers into a clean catalog. Extend matching or
-                metadata enrichment cleanly through <code>boardtape-sdk</code>.
+                Plan chapters from imported tracklists, YouTube chapters, and description timestamps: <code>w/</code>
+                rows
+                merge into one chapter and unusable rows are kept as <code>REM SKIPPED</code>. Plugins will be able to
+                add sources and setlist providers once <code>boardtape-sdk</code> settles.
               </p>
-              <p class="signal-stage__io mono">OUT: CUE + CHAPTER INDEX</p>
+              <p class="signal-stage__io mono">OUT: CUE + CHAPTER PLAN</p>
             </li>
 
             <li class="signal-stage">
@@ -356,31 +362,32 @@
                   <path d="M2 7H12M8 3L12 7L8 11" />
                 </svg>
               </div>
-              <h3 class="signal-stage__title">Generate clean renditions</h3>
+              <h3 class="signal-stage__title">Write clean library files</h3>
               <p class="signal-stage__body">
-                Write portable output renditions (chapters, CUE sheets, audio tags, and embedded artwork) without ever
-                mutating your original archival master file.
+                Boardtape publishes each recording into a library layout you choose, with embedded chapters, a
+                <code>.cue</code> sidecar, normalised tags and cover art. Files appear only by atomic rename, and
+                unchanged files are never rewritten.
               </p>
-              <p class="signal-stage__io mono">OUT: TAGGED RENDITIONS</p>
+              <p class="signal-stage__io mono">OUT: LIBRARY FILES</p>
             </li>
 
             <li class="signal-stage">
               <div class="signal-stage__head">
                 <span class="signal-stage__step stamp">
                   <span class="signal-stage__num">04</span>
-                  <span>Player Sync</span>
+                  <span>Refresh</span>
                 </span>
                 <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
                   stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                   <rect x="3" y="3" width="8" height="8" fill="currentColor" stroke="none" />
                 </svg>
               </div>
-              <h3 class="signal-stage__title">Sync sets out to listen</h3>
+              <h3 class="signal-stage__title">Refresh your players</h3>
               <p class="signal-stage__body">
-                Push cleanly tagged, chapter-aware live performances out to compatible playback libraries and portable
-                devices with artwork and timestamps intact.
+                Your media server reads the library folder. Boardtape tells Music Assistant to rescan, and can call a
+                webhook for Jellyfin, Plex, Navidrome or Home Assistant.
               </p>
-              <p class="signal-stage__io mono">DEST: PLAYBACK LIBRARIES</p>
+              <p class="signal-stage__io mono">NOTIFY: MUSIC ASSISTANT + WEBHOOKS</p>
             </li>
           </ol>
         </div>
@@ -416,8 +423,9 @@
                 <div>
                   <h3 class="arch-row__title">Homelab-first deployment</h3>
                   <p class="arch-row__body">
-                    Built to run cleanly on a home server, Raspberry Pi, or NAS via <code>docker compose up</code> with
-                    predictable mounted volumes for masters, renditions, and app state.
+                    Built to run on a home server, 64-bit Raspberry Pi (amd64 and arm64), or NAS via Docker Compose with
+                    two mounts: <code>/data</code> for the database and settings, and <code>/library</code> for your
+                    published files.
                   </p>
                 </div>
               </article>
@@ -429,8 +437,8 @@
                 <div>
                   <h3 class="arch-row__title">Zero-ops default, clear growth path</h3>
                   <p class="arch-row__body">
-                    Starts with embedded SQLite so single-node setups need zero external services, while preserving a
-                    clean relational path to PostgreSQL as your library grows.
+                    SQLite by default; PostgreSQL supported. Single-node setups need no external database service while
+                    preserving a relational path to PostgreSQL as your library grows.
                   </p>
                 </div>
               </article>
@@ -440,10 +448,11 @@
                   <span class="arch-row__tag mono">boardtape-sdk</span>
                 </div>
                 <div>
-                  <h3 class="arch-row__title">Typed plugin SDK for sources &amp; sync</h3>
+                  <h3 class="arch-row__title">Plugin SDK (0.x, unstable)</h3>
                   <p class="arch-row__body">
-                    Add custom metadata sources, tracklist parsers, or downstream player sync targets through
-                    <code>boardtape-sdk</code> without patching core archive internals.
+                    Plugins come in four kinds: sources, setlist providers, storage drivers and player integrations.
+                    Currently 0.x and still changing: not ready for third-party plugins yet. Plugins run in the same
+                    process, so they must be AGPL-compatible.
                   </p>
                 </div>
               </article>
@@ -455,9 +464,10 @@
                 <div>
                   <h3 class="arch-row__title">Bulk directory ingestion</h3>
                   <p class="arch-row__body">
-                    Bring decades of accumulated recordings into Boardtape cleanly with <code>import-dir</code>,
-                    scanning
-                    existing folder trees without reorganizing or corrupting archival files.
+                    Bring an existing library of <code>.m4a</code>, <code>.mp3</code> and <code>.flac</code> recordings
+                    into Boardtape: adopt files where they are, or copy or move them into your layout, with a dry run
+                    first. It reads embedded chapters, <code>.cue</code> sidecars, yt-dlp <code>.info.json</code> files
+                    (so nothing is downloaded twice) and exported tracklists.
                   </p>
                 </div>
               </article>
@@ -469,8 +479,9 @@
                 <div>
                   <h3 class="arch-row__title">Browser-initiated tracklist imports</h3>
                   <p class="arch-row__body">
-                    Spot a live mix or radio archive in your browser and trigger an import straight to your self-hosted
-                    instance, handing off page context and tracklist metadata without brittle scraping daemons.
+                    On a 1001tracklists tracklist page, one click extracts the tracklist and opens it in your Boardtape
+                    instance's Ingest screen to preview and import. It falls back to the clipboard or a downloaded file.
+                    Nothing is scraped by your server.
                   </p>
                 </div>
               </article>
@@ -482,8 +493,22 @@
                 <div>
                   <h3 class="arch-row__title">Chapters, CUE, tags, and artwork</h3>
                   <p class="arch-row__body">
-                    Generate player-compatible renditions carrying chapter markers, standardized CUE sheets, audio tags,
-                    and cover artwork while keeping source recordings untouched.
+                    Planned to write embedded chapters (MP4/M4A; MP3 chapter frames planned), a <code>.cue</code>
+                    sidecar named after the recording, normalised tags, and cover artwork, writing only by atomic
+                    rename and never rewriting unchanged files.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">YOUTUBE SOURCE</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Planned first source: YouTube</h3>
+                  <p class="arch-row__body">
+                    Playlists, channels, and single URLs, cookie-free by default. Boardtape is for archiving recordings
+                    you have the right to keep. It never requires account cookies and doesn't circumvent DRM.
                   </p>
                 </div>
               </article>
@@ -498,18 +523,18 @@
 
         <div class="band-inner">
           <div class="band-header">
-            <h2 id="roadmap-title" class="band-header__title">Planned beyond Phase 1.</h2>
+            <h2 id="roadmap-title" class="band-header__title">Roadmap</h2>
             <p class="band-header__summary">
-              Core ingest, renditions, and homelab Docker deployment come first. Once the foundation settles, these
-              planned additions extend how Boardtape fits into everyday listening.
+              Phase 0 (pre-release 0.1.0a1) is the bootstrap. Phase 1 (v0.1) brings parity with the prototype on a
+              homelab, followed by live music and cloud features in Phase 2 and ecosystem scale in Phase 3.
             </p>
           </div>
 
           <ol class="roadmap-queue" aria-label="Release sequence">
-            <li class="roadmap-queue__slot roadmap-queue__slot--active stamp">Phase 1 · Active</li>
-            <li class="roadmap-queue__slot stamp">Next 01 · Sync</li>
-            <li class="roadmap-queue__slot stamp">Next 02 · Enrich</li>
-            <li class="roadmap-queue__slot stamp">Next 03 · Web UI</li>
+            <li class="roadmap-queue__slot roadmap-queue__slot--active stamp">Phase 0 (now)</li>
+            <li class="roadmap-queue__slot stamp">Phase 1 · v0.1</li>
+            <li class="roadmap-queue__slot stamp">Phase 2 · v0.2+</li>
+            <li class="roadmap-queue__slot stamp">Phase 3</li>
           </ol>
 
           <div class="roadmap-deck">
@@ -522,14 +547,17 @@
                   <rect x="7" y="1" width="2" height="9" />
                   <rect x="10" y="5" width="1" height="5" />
                 </svg>
-                <span class="roadmap-bay__tag stamp">Planned · Sync</span>
+                <span class="roadmap-bay__tag stamp">Phase 1 · v0.1</span>
               </div>
               <h3 class="roadmap-bay__title">Integration with Music Assistant</h3>
               <p class="roadmap-bay__body">
-                Connect Boardtape renditions and chapter metadata directly to Music Assistant so long-form live sets
-                play alongside your existing home audio library without manual file juggling.
+                Phase 1 deliverable: tell Music Assistant to rescan when recordings are published, plus a generic
+                webhook
+                for Jellyfin, Plex, Navidrome and Home Assistant. Paired with the job runner, scheduler, daily YouTube
+                subscriptions with catch-up, setlist import (1001tracklists, CUE, JSON, CSV), <code>import-dir</code>,
+                publication tracking, a lean CLI and diagnostics.
               </p>
-              <p class="roadmap-bay__io mono">RENDITIONS + CHAPTERS -&gt; MUSIC ASSISTANT</p>
+              <p class="roadmap-bay__io mono">MUSIC ASSISTANT + WEBHOOKS</p>
             </article>
 
             <div class="roadmap-stack">
@@ -542,12 +570,12 @@
                     <rect x="1" y="8" width="9" height="2" />
                     <rect x="9" y="5" width="2" height="2" />
                   </svg>
-                  <span class="roadmap-bay__tag stamp">Planned · Enrich</span>
+                  <span class="roadmap-bay__tag stamp">Phase 1 · v0.1</span>
                 </div>
-                <h3 class="roadmap-bay__title">Automated track name and cue retrieval</h3>
+                <h3 class="roadmap-bay__title">YouTube chapters and description timestamps</h3>
                 <p class="roadmap-bay__body">
-                  Pull candidate track names, timestamps, and CUE timings automatically from supported sources to reduce
-                  manual tracklist cleanup.
+                  Phase 1 deliverable: automated track name and cue retrieval from YouTube chapters and description
+                  timestamps as automatic chapter sources.
                 </p>
                 <p class="roadmap-bay__io mono">TRACKLIST + CUE TIMINGS</p>
               </article>
@@ -563,21 +591,47 @@
                     <rect x="3" y="5" width="3" height="4" />
                     <rect x="7" y="5" width="2" height="2" />
                   </svg>
-                  <span class="roadmap-bay__tag stamp">Planned · Web UI</span>
+                  <span class="roadmap-bay__tag stamp">Phase 1 · v0.1</span>
                 </div>
                 <h3 class="roadmap-bay__title">Lightweight management UI</h3>
                 <p class="roadmap-bay__body">
-                  Browse archived performances, inspect chapter cues, review metadata matches, and manage renditions
-                  from a fast, minimal web interface.
+                  Phase 1 deliverable: a web UI with four screens: Ingest, Activity, Archive with a table-based chapter
+                  editor, and Settings.
                 </p>
-                <p class="roadmap-bay__io mono">MINIMAL BROWSER CONTROL</p>
+                <p class="roadmap-bay__io mono">INGEST · ACTIVITY · ARCHIVE · SETTINGS</p>
               </article>
             </div>
           </div>
 
+          <div class="roadmap-deck">
+            <article class="roadmap-bay">
+              <div class="roadmap-bay__top">
+                <span class="roadmap-bay__tag stamp">Phase 2 · v0.2+</span>
+              </div>
+              <h3 class="roadmap-bay__title">Live music and cloud</h3>
+              <p class="roadmap-bay__body">
+                Browser extension and iOS Shortcut; Setlist.fm and MusicBrainz enrichment; in-browser playback with
+                chapter scrubbing and waveforms; S3-compatible storage, multi-replica PostgreSQL, single sign-on (OIDC),
+                invitations and library roles; and a remote worker.
+              </p>
+              <p class="roadmap-bay__io mono">EXTENSION · SETLIST.FM · S3 · OIDC · WORKER</p>
+            </article>
+
+            <article class="roadmap-bay">
+              <div class="roadmap-bay__top">
+                <span class="roadmap-bay__tag stamp">Phase 3</span>
+              </div>
+              <h3 class="roadmap-bay__title">SDK 1.0, more sources, and split renditions</h3>
+              <p class="roadmap-bay__body">
+                <code>boardtape-sdk</code> 1.0; more sources (SoundCloud, Mixcloud, Internet Archive, Bandcamp purchases
+                you own, RSS/podcasts) and more player integrations; split per-track renditions; and a docs site.
+              </p>
+              <p class="roadmap-bay__io mono">SDK 1.0 · MORE SOURCES · DOCS SITE</p>
+            </article>
+          </div>
+
           <p class="roadmap-note">
-            Roadmap items are planned work rather than shipped Phase 1 features. Track progress or suggest integrations
-            in
+            Roadmap items are planned work rather than shipped features. Track progress or suggest integrations in
             <a class="roadmap-note__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
               rel="noopener noreferrer">
               <span>GitHub Issues</span>
@@ -597,17 +651,19 @@
             <div class="hardware-status">
               <h2 id="status-title" class="hardware-status__title">Pre-v1, open source, built in public.</h2>
               <p class="hardware-status__copy">
-                Boardtape is actively under Phase 1 development. We are shipping the core ingest, chapter/CUE rendition,
-                plugin SDK, and homelab deployment workflows openly, with no inflated maturity claims and no closed
-                betas.
+                Boardtape is in Phase 0. The first pre-release, 0.1.0a1, contains the tested core ported from a working
+                prototype (timecodes, the chapter planner, the CUE renderer, MP4 chapter embedding, tagging, safe file
+                writes, the tracklist parser and the bookmarklet's extractor), a server shell with a health check and a
+                placeholder page, and the Docker image. It is not ready for real archiving: there is no login yet and
+                nothing is imported or published end to end. Phase 1, v0.1, makes it usable on a homelab.
               </p>
               <p class="hardware-status__copy">
-                Follow progress, read the README documentation, or jump into issues and plugin ideas directly on GitHub.
+                Follow progress, read the docs, or jump into issues and ideas directly on GitHub.
               </p>
               <div class="hardware-status__links">
-                <a class="btn btn--hardware" href="https://github.com/Boardtape/boardtape#readme" target="_blank"
-                  rel="noopener noreferrer">
-                  <span>Read README &amp; Docs</span>
+                <a class="btn btn--hardware" href="https://github.com/Boardtape/boardtape/tree/main/docs"
+                  target="_blank" rel="noopener noreferrer">
+                  <span>Read Docs</span>
                   <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
                     stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                     <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
@@ -630,7 +686,7 @@
                   <span class="bay-panel__led" aria-hidden="true"></span>
                   <span>Boardtape/boardtape</span>
                 </span>
-                <span class="bay-panel__phase">Phase 1 · Pre-v1</span>
+                <span class="bay-panel__phase">Phase 0 · 0.1.0a1</span>
               </div>
 
               <div class="bay-copy-row">
@@ -665,7 +721,7 @@
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Target Runtime</span>
-                    <span class="bay-spec__v mono">Docker Compose · SQLite/PG</span>
+                    <span class="bay-spec__v mono">Docker Compose · SQLite (PostgreSQL supported)</span>
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Plugin Boundary</span>
@@ -673,7 +729,7 @@
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Ingest Paths</span>
-                    <span class="bay-spec__v mono">import-dir + Bookmarklet</span>
+                    <span class="bay-spec__v mono">Sources (YouTube first) + import-dir + bookmarklet</span>
                   </div>
                 </div>
               </div>
@@ -834,6 +890,104 @@
           </div>
         </div>
       </section>
+
+      <!-- 8. Copyright & Legal FAQ -->
+      <section id="faq" class="band band--subtle" aria-labelledby="faq-title">
+        <div class="band-inner">
+          <div class="arch-split">
+            <div class="arch-split__aside">
+              <div class="arch-split__sticky">
+                <h2 id="faq-title" class="arch-split__title">Copyright &amp; responsible use FAQ.</h2>
+                <p class="arch-split__copy">
+                  Boardtape is a self-hosted archiving and library tool. Here is what "recordings you have the right to
+                  keep" means and how the software is designed around copyright and access boundaries.
+                </p>
+                <div class="arch-split__license">
+                  <p class="arch-split__license-head stamp">Note // Not Legal Advice</p>
+                  <p>
+                    This section explains how Boardtape is designed to be used. It is general information, not legal
+                    advice; copyright and private-copying rules vary by jurisdiction.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-rows">
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 01</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">What does "recordings you have the right to keep" mean?</h3>
+                  <p class="arch-row__body">
+                    It refers to recordings you recorded or uploaded yourself, sets published under Creative Commons or
+                    other open licenses, recordings where the artist, label, festival, or radio station explicitly
+                    permits downloads, and files you already own or legitimately purchased (for example, local
+                    recordings brought in via <code>import-dir</code>).
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 02</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does Boardtape circumvent DRM or paywalls?</h3>
+                  <p class="arch-row__body">
+                    No. Boardtape never circumvents DRM or technological protection measures. The planned YouTube source
+                    is cookie-free by default, so it does not use account credentials to access private, member-only, or
+                    paywalled streams.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 03</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">How do copyright and platform Terms of Service differ?</h3>
+                  <p class="arch-row__body">
+                    Even when a stream is unencrypted, a platform's Terms of Service may restrict downloading unless a
+                    download option or permission is provided. Copyright law and platform terms are separate: users are
+                    responsible for complying with both the copyright laws in their jurisdiction and the terms of any
+                    source they use.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 04</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does the Boardtape server scrape third-party sites?</h3>
+                  <p class="arch-row__body">
+                    No. The core focuses on chapter planning, CUE rendering, tagging, and local library management
+                    (<code>import-dir</code>). For 1001tracklists, a client-side bookmarklet extracts the tracklist in
+                    your browser and passes it to your instance's Ingest screen—your server never scrapes
+                    1001tracklists itself.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 05</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does Boardtape host or distribute any audio?</h3>
+                  <p class="arch-row__body">
+                    No. Boardtape is self-hosted software licensed under AGPL-3.0-or-later. It runs on your own
+                    hardware, includes no telemetry, and does not host, bundle, or distribute recordings.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Desktop Margin Timecode Rail (>= 1200px) -->
@@ -849,10 +1003,11 @@
           title="Architecture">01:30</a>
         <a href="#roadmap" class="timecode-tick" data-section="roadmap" aria-label="Roadmap (02:00)"
           title="Roadmap">02:00</a>
-        <a href="#status" class="timecode-tick" data-section="status" aria-label="Phase 1 Status (02:30)"
-          title="Phase 1 Status">02:30</a>
+        <a href="#status" class="timecode-tick" data-section="status" aria-label="Status (02:30)"
+          title="Status">02:30</a>
         <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (03:00)"
           title="Why Boardtape?">03:00</a>
+        <a href="#faq" class="timecode-tick" data-section="faq" aria-label="FAQ (03:30)" title="FAQ">03:30</a>
       </div>
     </nav>
   </div>
@@ -894,8 +1049,9 @@
 
         <nav class="footer-links" aria-label="Footer links">
           <a href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/Boardtape/boardtape#readme" target="_blank" rel="noopener noreferrer">README /
-            Docs</a>
+          <a href="https://github.com/Boardtape/boardtape#readme" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+            rel="noopener noreferrer">Docs</a>
           <a href="https://github.com/Boardtape/boardtape/issues" target="_blank" rel="noopener noreferrer">Issues</a>
           <a href="https://github.com/Boardtape/boardtape/blob/main/LICENSE" target="_blank"
             rel="noopener noreferrer">AGPL-3.0-or-later</a>
