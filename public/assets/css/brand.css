@@ -1,0 +1,825 @@
+/* ==========================================================================
+   BOARDTAPE.ORG/BRAND: BRAND & PRESS KIT LAYOUT & SPECIMENS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. BRAND HERO SPLIT
+   -------------------------------------------------------------------------- */
+
+.brand-hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: stretch;
+}
+
+.brand-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-block: var(--space-4);
+  padding-right: clamp(1.5rem, 4vw, 4rem);
+}
+
+.brand-hero__manifest {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: var(--rule-heavy) solid var(--rule-strong-color);
+  padding-block: var(--space-4);
+  padding-left: clamp(1.25rem, 3.2vw, 3rem);
+}
+
+.manifest-rows {
+  display: grid;
+}
+
+.manifest-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.manifest-row:last-child {
+  border-bottom: 0;
+}
+
+.manifest-row__key {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.manifest-row__val {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.manifest-row__count {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rule-hairline-color);
+  background-color: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-size: 0.6875rem;
+}
+
+@media (max-width: 960px) {
+  .brand-hero__split {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-hero__copy {
+    padding-right: 0;
+    padding-bottom: var(--space-6);
+  }
+
+  .brand-hero__manifest {
+    border-left: 0;
+    border-top: var(--rule-heavy) solid var(--rule-strong-color);
+    padding-left: 0;
+    padding-block: var(--space-6);
+  }
+}
+
+@media (max-width: 540px) {
+  .manifest-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .manifest-row__key {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. ASSET GROUPS & DOWNLOAD CARDS
+   -------------------------------------------------------------------------- */
+
+.asset-group {
+  margin-top: var(--space-8);
+}
+
+.asset-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--rule-heavy) solid var(--rule-strong-color);
+}
+
+.asset-group__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-h3);
+}
+
+.asset-group__spec {
+  color: var(--ink-muted);
+}
+
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.asset-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-elevated);
+  border-left: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.asset-card:last-child {
+  border-right: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.asset-card__stage {
+  display: grid;
+  place-items: center;
+  min-height: 11.5rem;
+  padding: var(--space-6);
+  border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.asset-card__stage--light {
+  background-color: #DFE1D4;
+}
+
+.asset-card__stage--elevated {
+  background-color: #ECEEE4;
+}
+
+.asset-card__stage--dark {
+  background-color: #0C0E08;
+}
+
+.asset-card__stage--cobalt {
+  background-color: #154FC3;
+}
+
+.asset-card__stage--checker-light {
+  background-color: #ECEEE4;
+  background-image: conic-gradient(
+    #DFE1D4 90deg,
+    #ECEEE4 90deg 180deg,
+    #DFE1D4 180deg 270deg,
+    #ECEEE4 270deg
+  );
+  background-size: 16px 16px;
+}
+
+.asset-card__stage--checker-dark {
+  background-color: #0C0E08;
+  background-image: conic-gradient(
+    #171A11 90deg,
+    #0C0E08 90deg 180deg,
+    #171A11 180deg 270deg,
+    #0C0E08 270deg
+  );
+  background-size: 16px 16px;
+}
+
+.asset-card__img--mark {
+  width: 64px;
+  height: 80px;
+  image-rendering: pixelated;
+}
+
+.asset-card__img--lockup {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+.asset-card__img--tile {
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+}
+
+.asset-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex: 1;
+  padding: var(--space-4);
+}
+
+.asset-card__meta {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.asset-card__name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.asset-card__note {
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+
+.asset-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.asset-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.375rem;
+  padding: 0.5rem 0.875rem;
+  border: var(--rule-hairline) solid var(--rule-strong-color);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-stamp);
+  font-weight: 700;
+  letter-spacing: var(--track-stamp);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-snap),
+    border-color var(--dur-fast) var(--ease-snap),
+    color var(--dur-fast) var(--ease-snap);
+}
+
+.asset-dl-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 900px) {
+  .asset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-card {
+    border-right: var(--rule-hairline) solid var(--rule-hairline-color);
+  }
+
+  .asset-card + .asset-card {
+    border-top: var(--rule-hairline) solid var(--rule-hairline-color);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. HOME ASSISTANT & MUSIC ASSISTANT PACK (IN COBALT ROADMAP BAND)
+   -------------------------------------------------------------------------- */
+
+.ha-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.ha-bay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: var(--rule-heavy) solid var(--rule-cobalt-hairline);
+  background-color: var(--bg-cobalt-deep);
+}
+
+.ha-bay__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ha-bay__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.ha-bay__spec {
+  color: var(--ink-on-cobalt-muted);
+}
+
+.ha-bay__copy {
+  color: var(--ink-on-cobalt-muted);
+  font-size: 0.9375rem;
+  max-width: var(--measure-compact);
+}
+
+.ha-preview-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.ha-preview-chip {
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--rule-cobalt-hairline);
+}
+
+.ha-preview-chip--light {
+  background-color: #FFFFFF;
+  color: #12150B;
+}
+
+.ha-preview-chip--dark {
+  background-color: #11130D;
+  color: #E4E6DB;
+}
+
+.ha-preview-chip__icon {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+
+.ha-preview-chip__logo {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+.ha-preview-chip__label {
+  font-size: 0.6875rem;
+  opacity: 0.78;
+}
+
+.ha-file-list {
+  display: grid;
+}
+
+.ha-file-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-cobalt-hairline);
+}
+
+.ha-file-row + .ha-file-row {
+  border-top: 0;
+}
+
+.ha-file-row__name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.ha-file-row__dim {
+  font-size: 0.75rem;
+  color: var(--ink-on-cobalt-muted);
+}
+
+.ha-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.25rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--accent-ink);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-stamp);
+  font-weight: 700;
+  letter-spacing: var(--track-stamp);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-snap),
+    color var(--dur-fast) var(--ease-snap);
+}
+
+.ha-dl-btn:hover {
+  background-color: var(--accent-ink);
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .ha-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .ha-preview-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-file-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ha-file-row__dim {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. COLOR TOKENS & CLICK-TO-COPY SWATCHES
+   -------------------------------------------------------------------------- */
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.swatch-card {
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-heavy) solid var(--rule-strong-color);
+  background-color: var(--bg-elevated);
+}
+
+.swatch-card__chip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 6.5rem;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--rule-heavy) solid var(--rule-strong-color);
+}
+
+.swatch-card__chip--cobalt {
+  background-color: #154FC3;
+  color: #FFFFFF;
+}
+
+.swatch-card__chip--putty {
+  background-color: #DFE1D4;
+  color: #12150B;
+}
+
+.swatch-card__chip--subtle {
+  background-color: #C9CDBC;
+  color: #12150B;
+}
+
+.swatch-card__chip--elevated {
+  background-color: #ECEEE4;
+  color: #12150B;
+}
+
+.swatch-card__chip--hardware {
+  background-color: #0C0E08;
+  color: #E4E6DB;
+}
+
+.swatch-card__chip--ink {
+  background-color: #12150B;
+  color: #DFE1D4;
+}
+
+.swatch-card__chip--ink-secondary {
+  background-color: #42473B;
+  color: #ECEEE4;
+}
+
+.swatch-card__chip--ok {
+  background-color: #056426;
+  color: #FFFFFF;
+}
+
+.swatch-card__token {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.swatch-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1;
+  padding: var(--space-4);
+}
+
+.swatch-card__name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.swatch-card__role {
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  margin-top: 2px;
+}
+
+.swatch-card__copies {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.swatch-card__copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-hairline) solid var(--rule-hairline-color);
+  background-color: var(--bg-canvas);
+}
+
+.swatch-card__val {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.copy-btn--light {
+  min-height: 2.125rem;
+  padding: 0.5rem 0.75rem;
+  border: var(--rule-hairline) solid var(--rule-strong-color);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+}
+
+.copy-btn--light:hover {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-elevated);
+}
+
+.copy-btn--light[data-copied="true"] {
+  border-color: var(--status-ok);
+  background-color: var(--status-ok);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 1024px) {
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .swatch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY SPECIMENS & VISUAL GRAMMAR
+   -------------------------------------------------------------------------- */
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.type-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: var(--rule-heavy) solid var(--rule-strong-color);
+  background-color: var(--bg-elevated);
+}
+
+.type-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.type-card__role {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.type-card__license {
+  color: var(--ink-muted);
+}
+
+.type-card__sample-display {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--track-tight);
+  color: var(--ink-primary);
+}
+
+.type-card__sample-mono {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.type-card__alphabet {
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  word-break: break-word;
+}
+
+.type-card__alphabet--display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.type-card__alphabet--mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.type-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.type-card__meta {
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+
+.grammar-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--space-6);
+  border: var(--rule-heavy) solid var(--rule-strong-color);
+  background-color: var(--bg-canvas);
+}
+
+.grammar-cell {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.grammar-cell + .grammar-cell {
+  border-left: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.grammar-cell__k {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.grammar-cell__v {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.grammar-cell__note {
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+}
+
+.type-note {
+  margin-top: var(--space-6);
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  max-width: var(--measure-prose);
+}
+
+.type-note__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.type-note__link:hover {
+  color: var(--accent-hover);
+}
+
+@media (max-width: 900px) {
+  .type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grammar-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grammar-cell:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .grammar-cell:nth-child(n + 3) {
+    border-top: var(--rule-hairline) solid var(--rule-hairline-color);
+  }
+}
+
+@media (max-width: 540px) {
+  .grammar-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .grammar-cell + .grammar-cell {
+    border-left: 0;
+    border-top: var(--rule-hairline) solid var(--rule-hairline-color);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. USAGE RULES & PRESS BOILERPLATE (IN DARK HARDWARE BAND)
+   -------------------------------------------------------------------------- */
+
+.rules-list {
+  display: grid;
+  margin-top: var(--space-4);
+  border-top: var(--rule-hairline) solid var(--rule-hw-color);
+}
+
+.rules-item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-hairline) solid var(--rule-hw-color);
+}
+
+.rules-item__num {
+  color: var(--accent-on-hardware);
+  font-weight: 700;
+}
+
+.rules-item__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-on-hardware);
+}
+
+.rules-item__body {
+  margin-top: var(--space-1);
+  color: var(--ink-on-hw-muted);
+  font-size: 0.9375rem;
+  max-width: var(--measure-compact);
+}
+
+.press-row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: var(--rule-hairline) solid var(--rule-hw-color);
+}
+
+.press-row:last-child {
+  border-bottom: 0;
+}
+
+.press-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.press-row__label {
+  color: var(--accent-on-hardware);
+  font-weight: 700;
+}
+
+.press-row__text {
+  color: var(--ink-on-hardware);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}

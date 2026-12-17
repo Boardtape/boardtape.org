@@ -16,3 +16,6 @@
 
 /assets/js/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/brand/*
+  Cache-Control: public, max-age=3600, must-revalidate
