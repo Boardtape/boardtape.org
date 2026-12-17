@@ -1,0 +1,14 @@
+{
+  "name": "boardtape-org",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./public"
+  },
+  "previews": {}
+}

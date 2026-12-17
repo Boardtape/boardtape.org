@@ -35,3 +35,8 @@ Quick Start CLI snippets are intentionally deferred until Phase 1 ships. When re
 - This static website repository is licensed under the **MIT License** ([`LICENSE`](LICENSE)).
 - Self-hosted fonts in `public/assets/fonts/` (`Overused Grotesk` and `Commit Mono`) are distributed under the **SIL Open Font License 1.1** (`public/assets/fonts/OFL-ATTRIBUTION.txt`).
 - The **Boardtape** application (`Boardtape/boardtape`) is licensed under **`AGPL-3.0-or-later`**. The Boardtape name and `16×20` segmented pixel logomark remain project identity marks.
+- Downloadable marks, outlined lockups, Home Assistant / Music Assistant assets, and the brand kit bundle are published at [`public/brand/`](public/brand/index.html) (`https://boardtape.org/brand/`) and generated from `scripts/generate-brand-assets.py`:
+
+```sh
+python3 scripts/generate-brand-assets.py
+```
