@@ -73,7 +73,20 @@ def mark_svg_rects(indent: str = "  ") -> str:
     )
 
 
-def write_mark_svg(path: Path, color: str) -> None:
+def write_out_text(filename: str, content: str) -> Path:
+    """Write UTF-8 text to a basename-only file inside OUT_DIR."""
+    safe_name = Path(filename).name
+    if safe_name != filename or filename in ("", ".", ".."):
+        raise ValueError(f"Invalid output filename: {filename!r}")
+    out_root = OUT_DIR.resolve()
+    target = (out_root / safe_name).resolve()
+    if not target.is_relative_to(out_root):
+        raise ValueError(f"Output path escapes OUT_DIR: {target}")
+    target.write_text(content, encoding="utf-8")
+    return target
+
+
+def write_mark_svg(filename: str, color: str) -> Path:
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 20" '
         'width="512" height="640" shape-rendering="crispEdges">\n'
@@ -82,7 +95,7 @@ def write_mark_svg(path: Path, color: str) -> None:
         "  </g>\n"
         "</svg>\n"
     )
-    path.write_text(svg, encoding="utf-8")
+    return write_out_text(filename, svg)
 
 
 def draw_mark_pil(
@@ -108,7 +121,7 @@ def write_mark_png(path: Path, color: str, width: int = 512, height: int = 640) 
     img.save(path, format="PNG", optimize=True)
 
 
-def write_tile_svg(path: Path, bg_color: str, mark_color: str) -> None:
+def write_tile_svg(filename: str, bg_color: str, mark_color: str) -> Path:
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" '
         'width="1024" height="1024" shape-rendering="crispEdges">\n'
@@ -118,7 +131,7 @@ def write_tile_svg(path: Path, bg_color: str, mark_color: str) -> None:
         "  </g>\n"
         "</svg>\n"
     )
-    path.write_text(svg, encoding="utf-8")
+    return write_out_text(filename, svg)
 
 
 def write_tile_png(
@@ -223,11 +236,11 @@ def build_lockup_geometry(font: TTFont) -> dict[str, float | str]:
 
 
 def write_lockup_svg(
-    path: Path,
+    filename: str,
     geom: dict[str, float | str],
     mark_color: str,
     text_color: str,
-) -> None:
+) -> Path:
     total_w = geom["total_w"]
     total_h = geom["total_h"]
     mark_scale = geom["mark_scale"]
@@ -242,7 +255,7 @@ def write_lockup_svg(
         f'  <path fill="{text_color}" d="{path_d}"/>\n'
         "</svg>\n"
     )
-    path.write_text(svg, encoding="utf-8")
+    return write_out_text(filename, svg)
 
 
 def write_lockup_png(
@@ -309,7 +322,7 @@ def write_lockup_png(
     trimmed.save(path, format="PNG", optimize=True)
 
 
-def write_readme_txt(path: Path) -> None:
+def write_readme_txt(filename: str) -> Path:
     content = """BOARDTAPE BRAND & PRESS KIT
 https://boardtape.org/brand/
 Repository: https://github.com/Boardtape/boardtape
@@ -355,7 +368,7 @@ LICENSING & MARK USAGE
   If you fork or redistribute modified versions of Boardtape, use your own project
   name and icon so users are not confused about official releases.
 """
-    path.write_text(content, encoding="utf-8")
+    return write_out_text(filename, content)
 
 
 def main() -> None:
@@ -372,9 +385,8 @@ def main() -> None:
 
     # 1. Standalone transparent marks
     for variant in ("cobalt", "ink", "white"):
-        svg_path = OUT_DIR / f"boardtape-mark-{variant}.svg"
+        svg_path = write_mark_svg(f"boardtape-mark-{variant}.svg", COLORS[variant])
         png_path = OUT_DIR / f"boardtape-mark-{variant}.png"
-        write_mark_svg(svg_path, COLORS[variant])
         write_mark_png(png_path, COLORS[variant], width=512, height=640)
         marks.extend([svg_path, png_path])
 
@@ -385,9 +397,8 @@ def main() -> None:
         ("white", COLORS["white"], COLORS["white"]),
     ]
     for variant, mark_col, text_col in lockup_specs:
-        svg_path = OUT_DIR / f"boardtape-lockup-{variant}.svg"
+        svg_path = write_lockup_svg(f"boardtape-lockup-{variant}.svg", geom, mark_col, text_col)
         png_path = OUT_DIR / f"boardtape-lockup-{variant}.png"
-        write_lockup_svg(svg_path, geom, mark_col, text_col)
         write_lockup_png(png_path, font, ttf_bytes, geom, mark_col, text_col, target_height=256)
         lockups.extend([svg_path, png_path])
 
@@ -398,9 +409,8 @@ def main() -> None:
         ("putty", COLORS["putty"], COLORS["ink"]),
     ]
     for variant, bg_col, mark_col in tile_specs:
-        svg_path = OUT_DIR / f"boardtape-tile-{variant}.svg"
+        svg_path = write_tile_svg(f"boardtape-tile-{variant}.svg", bg_col, mark_col)
         png_path = OUT_DIR / f"boardtape-tile-{variant}.png"
-        write_tile_svg(svg_path, bg_col, mark_col)
         write_tile_png(png_path, bg_col, mark_col, size=1024, mode="RGB")
         tiles.extend([svg_path, png_path])
 
@@ -423,8 +433,7 @@ def main() -> None:
     ha_files.extend([icon_1x, icon_2x, logo_1x, logo_2x, dark_logo_1x, dark_logo_2x])
 
     # 5. README.txt and ZIP bundle
-    readme_txt = OUT_DIR / "README.txt"
-    write_readme_txt(readme_txt)
+    readme_txt = write_readme_txt("README.txt")
 
     zip_path = OUT_DIR / "boardtape-brand-kit.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -447,22 +456,28 @@ def main() -> None:
         if "lockup" in svg_file.name:
             texts = root.findall(".//{http://www.w3.org/2000/svg}text")
             paths = root.findall(".//{http://www.w3.org/2000/svg}path")
-            assert len(texts) == 0, f"Unexpected <text> in {svg_file}"
-            assert len(paths) >= 1, f"Missing <path> in {svg_file}"
+            if len(texts) != 0:
+                raise RuntimeError(f"Unexpected <text> in {svg_file}")
+            if len(paths) < 1:
+                raise RuntimeError(f"Missing <path> in {svg_file}")
 
     for png_file in sorted(list(OUT_DIR.glob("*.png")) + list(HA_DIR.glob("*.png"))):
         with Image.open(png_file) as im:
             print(f"{png_file.relative_to(OUT_DIR)}: {im.mode} {im.size}")
             if "mark-" in png_file.name or "lockup-" in png_file.name or "logo" in png_file.name:
-                assert im.mode == "RGBA", f"Expected RGBA for {png_file}"
+                if im.mode != "RGBA":
+                    raise RuntimeError(f"Expected RGBA for {png_file}")
                 alpha_min, alpha_max = im.getchannel("A").getextrema()
-                assert alpha_min == 0 and alpha_max == 255, f"Bad alpha extrema for {png_file}: {(alpha_min, alpha_max)}"
+                if not (alpha_min == 0 and alpha_max == 255):
+                    raise RuntimeError(f"Bad alpha extrema for {png_file}: {(alpha_min, alpha_max)}")
             if png_file.parent == HA_DIR:
-                assert im.getbbox() == (0, 0, im.width, im.height), f"Not tightly trimmed: {png_file}"
+                if im.getbbox() != (0, 0, im.width, im.height):
+                    raise RuntimeError(f"Not tightly trimmed: {png_file}")
 
     with zipfile.ZipFile(zip_path, "r") as zf:
         bad = zf.testzip()
-        assert bad is None, f"ZIP corrupt at {bad}"
+        if bad is not None:
+            raise RuntimeError(f"ZIP corrupt at {bad}")
         print(f"ZIP OK ({zip_path.stat().st_size} bytes, {len(zf.namelist())} entries)")
 
 

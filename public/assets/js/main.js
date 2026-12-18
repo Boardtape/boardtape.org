@@ -581,9 +581,82 @@
     syncPlayState();
   }
 
-  initParallax();
-  initTapeSpecimen();
-  initCopyButtons();
-  initTimecodeRail();
-  initCassetteDeck();
+  /* ------------------------------------------------------------------------
+     6. REUSABLE FILTER BARS (COMPATIBILITY MATRIX & CHANGELOG)
+     ------------------------------------------------------------------------ */
+  function initFilterBars() {
+    const bars = Array.from(document.querySelectorAll("[data-filter-bar]"));
+    if (bars.length === 0) return;
+
+    for (const bar of bars) {
+      const targetSelector = bar.dataset.filterTarget || "";
+      const target = targetSelector ? document.querySelector(targetSelector) : null;
+      if (!target) continue;
+
+      const buttons = Array.from(bar.querySelectorAll("[data-filter]"));
+      const items = Array.from(target.querySelectorAll("[data-filter-item]"));
+      const countEl = bar.querySelector("[data-filter-count]");
+      const section = bar.closest("section") || document;
+      const emptyEl = section.querySelector("[data-filter-empty]");
+
+      if (buttons.length === 0) continue;
+
+      const applyFilter = (activeBtn) => {
+        const filter = (activeBtn.dataset.filter || "all").toLowerCase();
+        let visibleCount = 0;
+
+        for (const btn of buttons) {
+          btn.setAttribute("aria-pressed", btn === activeBtn ? "true" : "false");
+        }
+
+        for (const item of items) {
+          const rawTags = item.dataset.filterTags || "";
+          const tags = rawTags.toLowerCase().split(/\s+/).filter(Boolean);
+          const match = filter === "all" || tags.includes(filter);
+          item.hidden = !match;
+          if (match) visibleCount += 1;
+        }
+
+        if (countEl) {
+          countEl.textContent =
+            filter === "all" ? `${items.length} shown` : `${visibleCount} of ${items.length} shown`;
+        }
+
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+
+        announce(`Showing ${visibleCount} of ${items.length} entries for ${activeBtn.textContent.trim()}.`);
+      };
+
+      bar.addEventListener("click", (event) => {
+        const btn = event.target instanceof Element ? event.target.closest("[data-filter]") : null;
+        if (!btn || !bar.contains(btn)) return;
+        applyFilter(btn);
+      });
+    }
+  }
+
+  function initAll() {
+    for (const init of [
+      initParallax,
+      initTapeSpecimen,
+      initCopyButtons,
+      initTimecodeRail,
+      initCassetteDeck,
+      initFilterBars,
+    ]) {
+      try {
+        init();
+      } catch (err) {
+        console.error("[boardtape]", err);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll, { once: true });
+  } else {
+    initAll();
+  }
 })();

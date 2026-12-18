@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare · Boardtape</title>
+  <meta name="description"
+    content="How Boardtape fits alongside yt-dlp scripts, Beets, Lidarr, Tube Archivist, Audiobookshelf, Music Assistant, Navidrome, Jellyfin, and Plex in a self-hosted music stack.">
+  <link rel="canonical" href="https://boardtape.org/compare/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boardtape">
+  <meta property="og:title" content="Compare · Boardtape">
+  <meta property="og:description"
+    content="How Boardtape fits alongside yt-dlp scripts, Beets, Lidarr, Tube Archivist, Audiobookshelf, Music Assistant, Navidrome, Jellyfin, and Plex in a self-hosted music stack.">
+  <meta property="og:url" content="https://boardtape.org/compare/">
+  <meta property="og:image" content="https://boardtape.org/assets/img/og-card-tape.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare · Boardtape">
+  <meta name="twitter:description"
+    content="How Boardtape fits alongside yt-dlp scripts, Beets, Lidarr, Tube Archivist, Audiobookshelf, Music Assistant, Navidrome, Jellyfin, and Plex in a self-hosted music stack.">
+  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-tape.png">
+  <meta name="theme-color" content="#DFE1D4">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="Boardtape Changelog"
+    href="https://boardtape.org/changelog/feed.xml">
+
+  <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=2">
+  <script src="/assets/js/main.js?v=2" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Full-Bleed Utility Header -->
+  <header class="site-header">
+    <div class="site-header__grid">
+      <a class="brand-cell" href="/">
+        <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+        <span class="brand-name">Boardtape</span>
+        <span class="brand-tag">STACK COMPARISON</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/compatibility/">Compatibility</a></li>
+          <li><a class="site-nav__link" href="/compare/" aria-current="page">Compare</a></li>
+          <li><a class="site-nav__link" href="/changelog/">Changelog</a></li>
+          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+              rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg></a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+          stroke-width="1.75" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="main">
+      <!-- 0. Overview Hero -->
+      <section id="overview" class="band band--hero hero" aria-labelledby="compare-hero-title">
+        <svg class="hero__watermark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+          aria-hidden="true" data-parallax="0.08">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+
+        <div class="band-inner">
+          <div class="subpage-hero__split">
+            <div class="subpage-hero__copy">
+              <div class="hero__headline-group">
+                <h1 id="compare-hero-title" class="hero__title">How Boardtape fits your stack.</h1>
+                <p class="hero__lead">
+                  Boardtape is not another music server or a general-purpose video mirror. It is a dedicated archiving
+                  pipeline for long-form DJ sets, concerts, and radio sessions that feeds the players you already run.
+                </p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary" href="#matrix">
+                    <span>View Comparison Matrix</span>
+                  </a>
+                  <a class="btn btn--secondary" href="/compatibility/">
+                    <span>Check Player Compatibility</span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="hero__meta-strip" aria-label="Positioning summary">
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Complementary to
+                  Players</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Long-Form First</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Readable Files on
+                  Disk</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>AGPL-3.0-or-later
+                </li>
+              </ul>
+            </div>
+
+            <div class="subpage-hero__aside">
+              <div class="specimen" aria-label="Where Boardtape sits in a homelab stack">
+                <div class="specimen__topbar stamp">
+                  <span class="specimen__badge">
+                    <span class="specimen__led" aria-hidden="true"></span>
+                    Where Boardtape Sits
+                  </span>
+                  <span>Upstream -> Library -> Player</span>
+                </div>
+
+                <div class="manifest-rows">
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">01 // Upstream</span>
+                    <span class="manifest-row__val">NAS folders, YouTube, 1001tracklists</span>
+                    <span class="manifest-row__count stamp">Ingest</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">02 // Boardtape</span>
+                    <span class="manifest-row__val">Chapters, .cue, tags, artwork, atomic write</span>
+                    <span class="manifest-row__count stamp">Publish</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">03 // Player</span>
+                    <span class="manifest-row__val">Music Assistant, Navidrome, Jellyfin, Plex</span>
+                    <span class="manifest-row__count stamp">Playback</span>
+                  </div>
+                </div>
+
+                <div class="specimen__readout">
+                  <div>
+                    <span class="readout-cell__key stamp">Studio Albums</span>
+                    <span class="readout-cell__val mono">Keep Beets / Lidarr</span>
+                  </div>
+                  <div>
+                    <span class="readout-cell__key stamp">Live Performances</span>
+                    <span class="readout-cell__val mono">Route Through Boardtape</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Side-by-Side Comparison Matrix -->
+      <section id="matrix" class="band band--subtle" aria-labelledby="matrix-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="matrix-title" class="band-header__title">Side-by-side capability matrix.</h2>
+            <p class="band-header__summary">
+              Self-hosted music stacks work best when each tool handles the media model it was built for. Here is how
+              Boardtape compares with adjacent archivers, taggers, and download scripts.
+            </p>
+          </div>
+
+          <div class="table-scroll" role="region" aria-labelledby="matrix-title" tabindex="0">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="stamp">Capability</th>
+                  <th scope="col" class="stamp">Boardtape</th>
+                  <th scope="col" class="stamp">yt-dlp + Cron</th>
+                  <th scope="col" class="stamp">Beets / Lidarr</th>
+                  <th scope="col" class="stamp">Tube Archivist</th>
+                  <th scope="col" class="stamp">Audiobookshelf</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Primary unit</th>
+                  <td>Continuous DJ sets, concerts &amp; radio sessions</td>
+                  <td>Single URL or playlist file</td>
+                  <td>Studio albums &amp; discrete tracks</td>
+                  <td>YouTube channels &amp; video playlists</td>
+                  <td>Audiobooks &amp; podcast episodes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tracklist &amp; CUE planning</th>
+                  <td>1001tracklists bookmarklet, YT chapters/desc, CUE, JSON, CSV, <code>w/</code> merge</td>
+                  <td>Manual timestamp flags or custom scripts</td>
+                  <td>Discography databases (MusicBrainz / Discogs)</td>
+                  <td>Raw YouTube description text</td>
+                  <td>Chapter lookup from book/podcast feeds</td>
+                </tr>
+                <tr>
+                  <th scope="row">Embedded chapters + <code>.cue</code></th>
+                  <td>Yes — embedded MP4 chapters + matching <code>.cue</code> sidecar + cover art</td>
+                  <td>Basic chapters if embedded by flag; no <code>.cue</code></td>
+                  <td>Track tags only; splits or expects per-track files</td>
+                  <td>Video container chapters only</td>
+                  <td>Reads chapters; does not generate CUE sidecars</td>
+                </tr>
+                <tr>
+                  <th scope="row">Local library adoption</th>
+                  <td><code>import-dir</code> (adopt/copy/move, dry run, reads <code>.info.json</code>)</td>
+                  <td>Download archive ID list only</td>
+                  <td>Strong for studio album folders</td>
+                  <td>YouTube-only ingest</td>
+                  <td>Scans existing audiobook/podcast directories</td>
+                </tr>
+                <tr>
+                  <th scope="row">Music server output</th>
+                  <td>Writes clean <code>/library</code> + Music Assistant / webhook rescan</td>
+                  <td>DIY folder output; no player rescan</td>
+                  <td>Writes album tree; optional player plugins</td>
+                  <td>Serves its own video web UI</td>
+                  <td>Serves its own book/podcast UI &amp; apps</td>
+                </tr>
+                <tr>
+                  <th scope="row">Extensibility</th>
+                  <td><code>boardtape-sdk</code> (0.x unstable; 1.0 planned in Phase 3)</td>
+                  <td>Shell glue &amp; yt-dlp extractors</td>
+                  <td>Python plugin ecosystem (Beets)</td>
+                  <td>Fixed YouTube architecture</td>
+                  <td>Built-in metadata providers</td>
+                </tr>
+                <tr>
+                  <th scope="row">Best used for</th>
+                  <td>Building a durable, chaptered live performance library on your NAS</td>
+                  <td>Quick one-off CLI grabs</td>
+                  <td>Curating studio releases &amp; discographies</td>
+                  <td>Full video archiving of YouTube creators</td>
+                  <td>Tracking reading/listening progress on books</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Detailed Tool Breakdown -->
+      <section id="tools" class="band band--workflow" aria-labelledby="tools-title">
+        <div class="workflow__dot-plane" aria-hidden="true" data-parallax="0.06"></div>
+
+        <div class="band-inner">
+          <div class="arch-split">
+            <div class="arch-split__aside">
+              <div class="arch-split__sticky">
+                <h2 id="tools-title" class="arch-split__title">Why not just use what already exists?</h2>
+                <p class="arch-split__copy">
+                  Every tool in this list is great at its actual job. Boardtape exists for the gap between raw download
+                  scripts, album-oriented taggers, and full video mirrors.
+                </p>
+                <div class="arch-split__license">
+                  <p class="arch-split__license-head stamp">Design Principle // Zero Overlap</p>
+                  <p>
+                    Boardtape does not replace Music Assistant, Navidrome, Jellyfin, Plex, or Beets. It prepares the
+                    long-form recordings they struggle to index on their own.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-rows">
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">VS YT-DLP SCRIPTS</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">From brittle shell scripts to an inspectable pipeline</h3>
+                  <p class="arch-row__body">
+                    <code>yt-dlp</code> is an indispensable building block, and a cron script works fine for ten files.
+                    It breaks down when you want to adopt an existing NAS folder without re-downloading via
+                    <code>.info.json</code>, merge co-played <code>w/</code> rows from 1001tracklists, fix a mistimed
+                    track in a table UI, render a <code>.cue</code> sidecar, write atomically, and trigger a Music
+                    Assistant rescan.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">VS BEETS &amp; LIDARR</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Studio albums vs. continuous live broadcasts</h3>
+                  <p class="arch-row__body">
+                    Beets and Lidarr excel at matching commercial studio releases against MusicBrainz where every song
+                    is
+                    a separate file. A two-hour radio show, festival stream, or club mix rarely exists in MusicBrainz as
+                    an album—chopping it into 35 MP3s ruins transitions. Keep Beets/Lidarr for albums and run Boardtape
+                    for sets.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">VS TUBE ARCHIVIST</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Audio-first archiving vs. full video channel mirrors</h3>
+                  <p class="arch-row__body">
+                    Tube Archivist is built to mirror entire YouTube video channels with its own Elastic-backed web
+                    player. Boardtape is audio-first, runs on SQLite without heavy search clusters, adopts local
+                    <code>.m4a</code>/<code>.mp3</code>/<code>.flac</code> archives via <code>import-dir</code>, and
+                    outputs standard audio files your music players already understand.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">VS AUDIOBOOKSHELF</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Book/podcast resume state vs. setlist-indexed archives</h3>
+                  <p class="arch-row__body">
+                    Audiobookshelf handles long chaptered audio wonderfully for books and podcasts. It does not model DJ
+                    tracklists, 1001tracklists imports, <code>REM SKIPPED</code> CUE preservation, normalized music
+                    library trees, or Music Assistant / Navidrome playback.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">COMPLEMENTARY</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Designed to feed your existing players</h3>
+                  <p class="arch-row__body">
+                    Boardtape's job ends at a clean <code>/library</code> directory and a rescan notification. Whether
+                    you listen through Music Assistant in Home Assistant, Jellyfin, Plex, Navidrome + Symfonium, or
+                    foobar2000 over SMB, your player remains the source of truth for playback.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Recommended Homelab Topologies -->
+      <section id="stack" class="band band--hardware" data-theme-surface="dark" aria-labelledby="stack-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="stack-title" class="band-header__title">Three common homelab pairings.</h2>
+            <p class="band-header__summary">
+              Boardtape mounts your <code>/library</code> folder and notifies downstream servers once new recordings are
+              atomically published.
+            </p>
+          </div>
+
+          <div class="topology-grid">
+            <article class="topology-bay">
+              <span class="topology-bay__k stamp">01 // Smart Home Audio</span>
+              <h3 class="topology-bay__title">Home Assistant + Music Assistant</h3>
+              <p class="topology-bay__body">
+                Run Boardtape alongside Music Assistant on the same Docker host or NAS. When a subscribed radio session
+                or
+                set finishes publishing, Boardtape tells Music Assistant to rescan and can fire a Home Assistant
+                webhook.
+              </p>
+              <p class="topology-bay__io mono">BOARDTAPE -> /LIBRARY -> MUSIC ASSISTANT</p>
+            </article>
+
+            <article class="topology-bay">
+              <span class="topology-bay__k stamp">02 // Subsonic Mobile</span>
+              <h3 class="topology-bay__title">Navidrome + Symfonium</h3>
+              <p class="topology-bay__body">
+                Keep Beets managing studio albums and Boardtape managing long-form mixes into a shared music tree.
+                Boardtape triggers a webhook rescan while Symfonium handles chapter scrubbing on mobile.
+              </p>
+              <p class="topology-bay__io mono">BOARDTAPE -> WEBHOOK -> NAVIDROME -> SYMFONIUM</p>
+            </article>
+
+            <article class="topology-bay">
+              <span class="topology-bay__k stamp">03 // Purist Desktop Archive</span>
+              <h3 class="topology-bay__title">NAS + foobar2000 / VLC</h3>
+              <p class="topology-bay__body">
+                Point <code>import-dir</code> at existing <code>.flac</code> or <code>.m4a</code> soundboard recordings
+                in copy mode. Browse clean directories over SMB with matching <code>.cue</code> sidecars and embedded
+                artwork.
+              </p>
+              <p class="topology-bay__io mono">IMPORT-DIR -> /LIBRARY + .CUE -> SMB SHARE</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Desktop Margin Timecode Rail (>= 1200px) -->
+    <nav class="timecode-rail" aria-label="Section timeline">
+      <div class="timecode-rail__track">
+        <a href="#overview" class="timecode-tick is-active" data-section="overview" aria-current="location"
+          aria-label="Overview (00:00)" title="Overview">00:00</a>
+        <a href="#matrix" class="timecode-tick" data-section="matrix" aria-label="Comparison Matrix (01:00)"
+          title="Matrix">01:00</a>
+        <a href="#tools" class="timecode-tick" data-section="tools" aria-label="Tool Breakdown (02:00)"
+          title="Tools">02:00</a>
+        <a href="#stack" class="timecode-tick" data-section="stack" aria-label="Homelab Stack (03:00)"
+          title="Stack">03:00</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Bleed Colophon & Footer -->
+  <footer class="site-footer">
+    <div class="band-inner">
+      <div class="footer-sitemap">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+              aria-hidden="true">
+              <rect x="0" y="0" width="12" height="1" />
+              <rect x="0" y="1" width="14" height="1" />
+              <rect x="0" y="2" width="15" height="2" />
+              <rect x="0" y="4" width="5" height="2" />
+              <rect x="11" y="4" width="5" height="2" />
+              <rect x="0" y="7" width="5" height="1" />
+              <rect x="10" y="7" width="5" height="1" />
+              <rect x="0" y="8" width="14" height="1" />
+              <rect x="0" y="9" width="2" height="1" />
+              <rect x="12" y="9" width="2" height="1" />
+              <rect x="0" y="10" width="14" height="1" />
+              <rect x="0" y="11" width="15" height="1" />
+              <rect x="0" y="12" width="5" height="1" />
+              <rect x="11" y="12" width="5" height="1" />
+              <rect x="0" y="14" width="5" height="2" />
+              <rect x="11" y="14" width="5" height="2" />
+              <rect x="0" y="16" width="16" height="1" />
+              <rect x="0" y="17" width="15" height="1" />
+              <rect x="0" y="18" width="3" height="1" />
+              <rect x="6" y="18" width="2" height="1" />
+              <rect x="11" y="18" width="3" height="1" />
+              <rect x="0" y="19" width="13" height="1" />
+            </svg>
+            <div class="footer-brand__text">
+              <span class="footer-brand__name">Boardtape</span>
+            </div>
+          </div>
+          <p class="footer-brand__desc">
+            Self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
+          </p>
+        </div>
+
+        <nav class="footer-col footer-col--first" aria-label="Product links">
+          <p class="footer-col__heading stamp">Product</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/">Overview</a></li>
+            <li><a class="footer-col__link" href="/compatibility/">Compatibility</a></li>
+            <li><a class="footer-col__link" href="/compare/" aria-current="page">Compare</a></li>
+            <li><a class="footer-col__link" href="/changelog/">Changelog</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resource links">
+          <p class="footer-col__heading stamp">Resources</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+                rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="/brand/">Brand &amp; Press Kit</a></li>
+            <li><a class="footer-col__link" href="/changelog/feed.xml">Atom Feed</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project links">
+          <p class="footer-col__heading stamp">Project</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                rel="noopener noreferrer"><span>Issues</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/releases" target="_blank"
+                rel="noopener noreferrer"><span>Releases</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/blob/main/LICENSE"
+                target="_blank" rel="noopener noreferrer"><span>AGPL-3.0-or-later</span><svg class="icon icon-arrow"
+                  width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75"
+                  aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-meta">0.1.0a1 Pre-Release · AGPL-3.0-or-later</p>
+        <p class="footer-colophon">
+          Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
+            rel="noopener noreferrer">Andrew Egenes</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>
