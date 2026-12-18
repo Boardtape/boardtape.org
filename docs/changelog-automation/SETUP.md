@@ -1,23 +1,25 @@
 # Automated Changelog Sync Setup (`Boardtape/boardtape` -> `boardtape.org`)
 
-`Boardtape/boardtape/CHANGELOG.md` is the **single source of truth**. Whenever `CHANGELOG.md` changes on `main` or a release is published, `boardtape.org` fetches the live file, extracts each release's intro summary + `### Highlights` (omitting granular developer bullets and un-highlighted `[Unreleased]` churn), updates `data/changelog.json`, regenerates `public/changelog/index.html` and `public/changelog/feed.xml`, and deploys via Cloudflare Pages.
+`Boardtape/boardtape/CHANGELOG.md` is the **single source of truth**. Whenever `CHANGELOG.md` changes on `main` or a release is published—plus on a daily scheduled safety run—`boardtape.org` fetches the public `raw.githubusercontent.com/Boardtape/boardtape/main/CHANGELOG.md` file (no token needed in `boardtape.org`), updates `data/changelog.json`, regenerates `public/changelog/index.html` and `public/changelog/feed.xml`, and opens or updates a pull request from `changelog/sync` against `main`.
 
 ## Architecture
 
 ```
 Boardtape/boardtape (push to main touching CHANGELOG.md, or release published)
   └─ .github/workflows/notify-changelog.yml
-       └─ POST repository_dispatch -> Boardtape/boardtape.org
-            └─ .github/workflows/changelog-sync.yml
+       └─ POST repository_dispatch -> Boardtape/boardtape.org (default branch only)
+            └─ .github/workflows/changelog-sync.yml (+ daily 04:17 UTC cron + workflow_dispatch)
                  └─ python3 scripts/generate-changelog.py --sync-url
-                      ├─ fetches raw CHANGELOG.md from main
-                      ├─ updates data/changelog.json
-                      ├─ regenerates public/changelog/index.html
-                      └─ regenerates public/changelog/feed.xml
-                           └─ pushes to main -> Cloudflare Pages deploys
+                      ├─ runs unittest, --check, and Atom XML parse before pushing
+                      ├─ resets & force-pushes fixed branch changelog/sync
+                      └─ opens PR if none open (or updates existing PR) -> squash merge -> Cloudflare Pages deploys
 ```
 
-## Setup Steps
+The authoritative core-repo dispatcher workflow and PR convention live solely in `Boardtape/boardtape`:
+- [`Boardtape/boardtape/.github/workflows/notify-changelog.yml`](https://github.com/Boardtape/boardtape/blob/main/.github/workflows/notify-changelog.yml)
+- [`Boardtape/boardtape/CLAUDE.md`](https://github.com/Boardtape/boardtape/blob/main/CLAUDE.md)
+
+## Setup Checklist
 
 ### 1. Create a Fine-Grained Personal Access Token (PAT)
 In GitHub (`Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens`):
@@ -30,28 +32,28 @@ In `Boardtape/boardtape` (`Settings -> Secrets and variables -> Actions -> New r
 - **Name**: `BOARDTAPE_ORG_DISPATCH_TOKEN`
 - **Value**: the fine-grained PAT from Step 1.
 
-### 3. Install the Dispatcher Workflow & `CLAUDE.md` Convention
-In `Boardtape/boardtape`:
-1. Copy [`notify-boardtape-org.yml`](notify-boardtape-org.yml) to `.github/workflows/notify-changelog.yml`.
-2. Add the section in [`CLAUDE-SNIPPET.md`](CLAUDE-SNIPPET.md) to `CLAUDE.md`.
+*(No token or secret is needed in `Boardtape/boardtape.org` because `Boardtape/boardtape` is public.)*
 
-### 4. Choose Direct-Push vs. PR Review Mode on `boardtape.org`
-By default, [`changelog-sync.yml`](../../.github/workflows/changelog-sync.yml) commits and pushes directly to `main` so Cloudflare Pages publishes automatically.
+### 3. Allow GitHub Actions to Open PRs on `Boardtape/boardtape.org`
+`main` is protected by a ruleset that requires a pull request (squash only, no bypass). In `Boardtape/boardtape.org` (`Settings -> Actions -> General -> Workflow permissions`), enable:
+- **Allow GitHub Actions to create and approve pull requests**
 
-If you prefer to review automated changelog updates in a PR before publishing:
-- Set repository variable `CHANGELOG_OPEN_PR=true` in `Boardtape/boardtape.org` (`Settings -> Secrets and variables -> Actions -> Variables`).
+Because PRs opened using `GITHUB_TOKEN` do **not** trigger [`validate-changelog.yml`](../../.github/workflows/validate-changelog.yml), [`changelog-sync.yml`](../../.github/workflows/changelog-sync.yml) runs the full `unittest` suite, `--check`, and Atom XML parse itself before pushing `changelog/sync`.
 
-## How Filtering & `[Unreleased]` Gating Work
+## Contract Rules
 
-- **Versioned releases (`## [0.1.0a1] - 2026-12-05`)**: Always published to `boardtape.org/changelog/` with their intro summary, optional `### Highlights` bullets, category badges (`Added`, `Changed`, `Fixed`, `Security`, `Removed`), and a direct link to `CHANGELOG.md#<heading-anchor>`.
-- **`## [Unreleased]`**: Omitted during routine commits on `main` **unless** it contains a `### Highlights` subsection, keeping day-to-day churn off the marketing site.
-- **`### Internal` / `### Chore` / `### Maintenance`**: Always ignored by the website generator.
+- **`repository_dispatch` events**: Both `boardtape-changelog-updated` and `boardtape-release-published` trigger a full refetch of `CHANGELOG.md` and full rebuild; `client_payload` is never used to build page content, and `repository_dispatch` runs only on the default branch (`main`).
+- **Fixed sync PR branch**: [`changelog-sync.yml`](../../.github/workflows/changelog-sync.yml) uses a `changelog-sync` concurrency group (`cancel-in-progress: false`), resets `changelog/sync`, force-pushes with `GH_TOKEN` (`persist-credentials: false` on checkout), and creates a PR only if one is not already open.
+- **Daily fallback**: `schedule` (`17 4 * * *` UTC) catches any missed dispatch (for example, if Boardtape's release workflow creates a release without dispatching).
+- **PEP 440 versions & pre-releases**: Versions containing `a`, `b`, `rc`, or `dev` segments (e.g. `0.1.0a1`, `0.2.0rc1`) are automatically tagged as `Pre-release`.
+- **Highlights-only**: Only intro paragraphs and `### Highlights` bullets are shown on `boardtape.org/changelog/`. `### Internal`, `### Added`, `### Changed`, `### Fixed`, `### Removed`, `### Security`, and `### Known limitations` stay on GitHub and are linked via `https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#<anchor>` (plus per-tag `https://github.com/Boardtape/boardtape/releases/tag/v<version>`).
+- **`## [Unreleased]` gating**: Skipped unless `### Highlights` is present, in which case it appears labelled `Preview`.
+- **Relative links & safety**: Relative Markdown links (e.g. `docs/adr/0006-open-interface-decisions.md`) rewrite to `https://github.com/Boardtape/boardtape/blob/main/<path>`, link reference definitions (`[0.1.0a1]: https://...`) are ignored, and raw HTML is escaped.
 
-## One-Click Manual Sync & Local Commands
-
-Run **Sync Changelog** (`workflow_dispatch`) from the Actions tab in `Boardtape/boardtape.org` anytime to pull the latest live `main/CHANGELOG.md`, or run locally:
+## Running Locally & Tests
 
 ```sh
+python3 -m unittest discover -s tests -v
 python3 scripts/generate-changelog.py --sync-url
 python3 scripts/generate-changelog.py --check
 ```

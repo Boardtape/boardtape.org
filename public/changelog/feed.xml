@@ -12,12 +12,11 @@
   </author>
   <entry>
     <id>https://boardtape.org/changelog/#release-0.1.0a1</id>
-    <title>v0.1.0a1 — Boardtape 0.1.0a1</title>
+    <title>v0.1.0a1 (Pre-release) — Boardtape 0.1.0a1</title>
     <updated>2026-12-05T00:00:00Z</updated>
     <link rel="alternate" type="text/html" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a1---2026-12-05" />
-    <category term="Added" />
-    <category term="Security" />
+    <category term="Pre-release" />
     <summary>The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet. It contains the uv workspace, the plugin SDK's 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.</summary>
-    <content type="html">&lt;p&gt;The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet. It contains the uv workspace, the plugin SDK&amp;#x27;s 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a1---2026-12-05"&gt;Read full technical notes in CHANGELOG.md&lt;/a&gt;&lt;/p&gt;</content>
+    <content type="html">&lt;p&gt;The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet.&lt;/p&gt;&lt;p&gt;It contains the uv workspace, the plugin SDK&amp;#x27;s 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.&lt;/p&gt;&lt;p&gt;&lt;a href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a1---2026-12-05"&gt;Read full technical notes in CHANGELOG.md&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
 </feed>

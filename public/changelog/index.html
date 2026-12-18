@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/styles.css?v=2">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=3">
   <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 
@@ -154,7 +154,7 @@
 
               <ul class="hero__meta-strip" aria-label="Changelog telemetry">
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · 0.1.0a1</li>
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Phase 0</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Pre-release</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Atom 1.0 Feed</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Synced from CHANGELOG.md</li>
               </ul>
@@ -173,7 +173,7 @@
                 <div class="manifest-rows">
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">01 // Version</span>
-                    <span class="manifest-row__val">0.1.0a1 (Phase 0)</span>
+                    <span class="manifest-row__val">0.1.0a1 (Pre-release)</span>
                     <span class="manifest-row__count stamp">Latest</span>
                   </div>
                   <div class="manifest-row">
@@ -218,8 +218,8 @@
           <div class="band-header">
             <h2 id="entries-title" class="band-header__title">Shipped milestones &amp; releases.</h2>
             <p class="band-header__summary">
-              Distilled from <code>Boardtape/boardtape/CHANGELOG.md</code>. Each entry shows user-facing
-              <code>### Highlights</code> and links directly to the full technical release notes on GitHub.
+              Distilled from <code>Boardtape/boardtape/CHANGELOG.md</code>. Each entry renders the release intro and
+              <code>### Highlights</code> (when present) and links straight to the full technical notes on GitHub.
             </p>
           </div>
 
@@ -227,32 +227,29 @@
             <div class="filter-bar__controls" role="group" aria-label="Filter changelog entries">
               <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="filter-btn" data-filter="release" aria-pressed="false">Releases</button>
-              <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">In Progress</button>
-              <button type="button" class="filter-btn" data-filter="added" aria-pressed="false">Added</button>
-              <button type="button" class="filter-btn" data-filter="changed" aria-pressed="false">Changed</button>
-              <button type="button" class="filter-btn" data-filter="fixed" aria-pressed="false">Fixed</button>
-              <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security</button>
+              <button type="button" class="filter-btn" data-filter="prerelease" aria-pressed="false">Pre-releases</button>
+              <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">Preview</button>
             </div>
             <span class="filter-bar__meta stamp" data-filter-count>1 shown</span>
           </div>
 
           <div id="changelog-list" class="changelog-list">
-            <article id="release-0.1.0a1" class="changelog-entry" data-filter-item data-filter-tags="release added security">
+            <article id="release-0.1.0a1" class="changelog-entry" data-filter-item data-filter-tags="release prerelease">
               <div class="changelog-entry__rail">
                 <time class="changelog-entry__date mono" datetime="2026-12-05">2026-12-05</time>
                 <span class="changelog-entry__version stamp">v0.1.0a1</span>
-                <span class="changelog-entry__phase stamp">Phase 0</span>
-                <span class="changelog-entry__kind stamp">Release</span>
+                <span class="changelog-entry__kind stamp">Pre-release</span>
               </div>
               <div class="changelog-entry__body">
                 <div class="changelog-entry__meta">
-                  <span class="changelog-tag changelog-tag--Added stamp">Added</span><span class="changelog-tag changelog-tag--Security stamp">Security</span>
+                  <span class="changelog-tag changelog-tag--Pre-release stamp">Pre-release</span>
                 </div>
                 <h3 class="changelog-entry__title">Boardtape 0.1.0a1</h3>
-                <p class="changelog-entry__summary">The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet. It contains the uv workspace, the plugin SDK&#x27;s 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.</p>
+                <p class="changelog-entry__summary">The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet.</p>
+                <p class="changelog-entry__summary">It contains the uv workspace, the plugin SDK&#x27;s 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.</p>
                 <div class="changelog-entry__links">
                   <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a1---2026-12-05" target="_blank" rel="noopener noreferrer"><span>Full Changelog (CHANGELOG.md)</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
-                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/releases" target="_blank" rel="noopener noreferrer"><span>GitHub Releases</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
+                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/releases/tag/v0.1.0a1" target="_blank" rel="noopener noreferrer"><span>GitHub Release</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
                 </div>
               </div>
             </article>
@@ -274,11 +271,11 @@
             <div class="hardware-status">
               <h2 id="automation-title" class="hardware-status__title">Single source of truth from CHANGELOG.md.</h2>
               <p class="hardware-status__copy">
-                When <code>CHANGELOG.md</code> is updated on <code>main</code> or a release is published in
-                <code>Boardtape/boardtape</code>, GitHub Actions dispatches a sync event to this repository.
-                <code>scripts/generate-changelog.py</code> extracts release summaries and <code>### Highlights</code>
-                (filtering out granular developer plumbing and un-highlighted <code>[Unreleased]</code> churn), rebuilds
-                this page and the Atom feed, and triggers a fresh Cloudflare Pages deploy.
+                When <code>CHANGELOG.md</code> changes on <code>main</code> or a release publishes in
+                <code>Boardtape/boardtape</code>—plus on a daily scheduled safety check—this workflow fetches live
+                <code>main/CHANGELOG.md</code>, extracts release intros and <code>### Highlights</code> (omitting
+                <code>### Internal</code>, granular developer notes, and un-highlighted <code>[Unreleased]</code> churn),
+                and rebuilds this static page and Atom feed.
               </p>
               <div class="hardware-status__links">
                 <a class="btn btn--hardware" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md" target="_blank"
@@ -327,8 +324,9 @@
                 <div class="bay-readout">
                   <span class="bay-readout__label stamp">Highlights vs. Technical Notes</span>
                   <p class="bay-readout__note">
-                    Versioned sections and <code>[Unreleased]</code> blocks with <code>### Highlights</code> publish
-                    here automatically; detailed migrations, ADRs, and CI changes remain in <code>CHANGELOG.md</code>.
+                    Versioned sections (including PEP 440 pre-releases) and <code>[Unreleased]</code> blocks with
+                    <code>### Highlights</code> publish here automatically; detailed migrations, ADRs, and
+                    <code>### Internal</code> notes remain in <code>CHANGELOG.md</code>.
                   </p>
                 </div>
 
@@ -343,11 +341,11 @@
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Sync Triggers</span>
-                    <span class="bay-spec__v mono">push (CHANGELOG.md) + release + manual</span>
+                    <span class="bay-spec__v mono">dispatch + daily cron + manual</span>
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Validation</span>
-                    <span class="bay-spec__v mono">--check + Atom XML parse</span>
+                    <span class="bay-spec__v mono">unittest + --check + Atom XML</span>
                   </div>
                 </div>
               </div>

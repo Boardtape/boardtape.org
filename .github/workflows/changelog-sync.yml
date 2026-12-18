@@ -1,40 +1,48 @@
 name: Sync Changelog
 
+# Note: repository_dispatch only triggers workflows on the default branch (main).
+# Both repository_dispatch event types are treated identically: refetch live
+# Boardtape/boardtape/main/CHANGELOG.md (public repo, no token needed) and rebuild
+# the entire changelog page and Atom feed without reading client_payload.
 on:
   repository_dispatch:
     types:
       - boardtape-changelog-updated
       - boardtape-release-published
   workflow_dispatch:
-    inputs:
-      open_pr:
-        description: Open a pull request instead of pushing directly to main
-        required: false
-        default: false
-        type: boolean
+  schedule:
+    - cron: "17 4 * * *"
+
+concurrency:
+  group: changelog-sync
+  cancel-in-progress: false
 
 permissions: {}
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
     steps:
       - name: Check out boardtape.org
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Fetch Boardtape/boardtape CHANGELOG.md and regenerate outputs
+      - name: Fetch Boardtape/boardtape CHANGELOG.md, regenerate, and validate
         run: |
           python3 scripts/generate-changelog.py --sync-url
+          python3 -m unittest discover -s tests -v
           python3 scripts/generate-changelog.py --check
+          python3 -c 'import xml.etree.ElementTree as ET; ET.parse("public/changelog/feed.xml")'
 
       - name: Check for generated changes
         id: diff
@@ -45,29 +53,36 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit and push directly to main
-        if: steps.diff.outputs.changed == 'true' && vars.CHANGELOG_OPEN_PR != 'true' && inputs.open_pr != true
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
-          git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
-          git push
-
-      - name: Open pull request with changelog update
-        if: steps.diff.outputs.changed == 'true' && (vars.CHANGELOG_OPEN_PR == 'true' || inputs.open_pr == true)
+      - name: Force-push changelog/sync and open or update PR
+        if: steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH_NAME: changelog/sync-${{ github.run_id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH_NAME"
+          git checkout -B changelog/sync
           git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
           git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
-          git push origin "$BRANCH_NAME"
-          gh pr create \
-            --title "chore(changelog): sync highlights from Boardtape/boardtape" \
-            --body "Automated changelog sync generated from \`Boardtape/boardtape/CHANGELOG.md\` via \`scripts/generate-changelog.py --sync-url\`." \
-            --base main \
-            --head "$BRANCH_NAME"
+          gh auth setup-git
+          needs_push=true
+          if git ls-remote --exit-code --heads origin changelog/sync >/dev/null 2>&1; then
+            git fetch --depth=1 origin changelog/sync
+            if [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'origin/changelog/sync^{tree}')" ]; then
+              needs_push=false
+            fi
+          fi
+          if [ "$needs_push" = "true" ]; then
+            git push --force origin changelog/sync
+          else
+            echo "origin/changelog/sync already has the same tree; skipping push."
+          fi
+          pr_num=$(gh pr list --base main --head changelog/sync --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr_num" ]; then
+            gh pr create \
+              --title "chore(changelog): sync highlights from Boardtape/boardtape" \
+              --body "Automated changelog sync generated from Boardtape/boardtape/CHANGELOG.md via scripts/generate-changelog.py --sync-url. Validated in-workflow with unittest, --check, and Atom XML parsing." \
+              --base main \
+              --head changelog/sync
+          else
+            echo "Updated existing open PR #${pr_num} on changelog/sync."
+          fi

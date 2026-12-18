@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import urllib.request
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
@@ -22,11 +22,24 @@ OUT_HTML = OUT_DIR / "index.html"
 OUT_FEED = OUT_DIR / "feed.xml"
 
 DEFAULT_CHANGELOG_URL = "https://raw.githubusercontent.com/Boardtape/boardtape/main/CHANGELOG.md"
+REPO_BLOB_BASE = "https://github.com/Boardtape/boardtape/blob/main/"
 REPO_CHANGELOG_BLOB = "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md"
-RELEASES_URL = "https://github.com/Boardtape/boardtape/releases"
+RELEASE_TAG_BASE = "https://github.com/Boardtape/boardtape/releases/tag/v"
 
-ALLOWED_CATEGORIES = ("Added", "Changed", "Fixed", "Security", "Removed")
-IGNORED_SUBSECTIONS = {"internal", "chore", "maintenance", "known limitations"}
+LINK_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*\S+")
+PEP440_RE = re.compile(
+    r"^(?:\d+!)?\d+(?:\.\d+)*"
+    r"(?P<pre>[._-]?(?:a|alpha|b|beta|c|rc)\d*)?"
+    r"(?:[._-]?(?:post|rev|r)\d+|-\d+)?"
+    r"(?P<dev>[._-]?dev\d*)?$",
+    re.IGNORECASE,
+)
+INLINE_TOKEN_RE = re.compile(
+    r"`([^`]+)`"
+    r"|\[([^\]]+)\]\(([^)]+)\)"
+    r"|\*\*([^*]+)\*\*"
+    r"|\*([^*\n]+)\*"
+)
 
 BRAND_MARK_RECTS = """          <rect x="0" y="0" width="12" height="1" />
           <rect x="0" y="1" width="14" height="1" />
@@ -89,18 +102,25 @@ def validate_https_url(url: str | None) -> str | None:
     if not url:
         return None
     cleaned = url.strip()
-    if not cleaned:
+    if not cleaned or any(ch.isspace() for ch in cleaned):
         return None
     parsed = urlparse(cleaned)
     if parsed.scheme != "https" or not parsed.netloc:
         return None
-    if any(ch.isspace() for ch in cleaned):
-        return None
     return cleaned
 
 
+def is_pep440_prerelease(version: str) -> bool:
+    """Return True if a PEP 440 version string has a pre-release (a/b/rc) or dev segment."""
+    clean = version.strip().lstrip("v").split("+", 1)[0]
+    match = PEP440_RE.match(clean)
+    if match:
+        return bool(match.group("pre") or match.group("dev"))
+    return bool(re.search(r"(?:^|[0-9._-])(?:a|alpha|b|beta|rc|dev)\d*", clean, re.IGNORECASE))
+
+
 def normalize_date(date_str: str | None) -> str:
-    """Normalize an ISO date or timestamp string to YYYY-MM-DD."""
+    """Normalize an ISO YYYY-MM-DD date string; return empty string if missing/invalid."""
     if date_str:
         candidate = date_str.strip()[:10]
         try:
@@ -108,57 +128,113 @@ def normalize_date(date_str: str | None) -> str:
             return candidate
         except ValueError:
             pass
-    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    return ""
 
 
 def github_heading_anchor(heading_text: str) -> str:
     """Compute a GitHub Markdown heading slug matching github.com anchor links."""
     slug = heading_text.strip().lower()
     slug = re.sub(r"[^a-z0-9\s-]", "", slug)
-    slug = slug.replace(" ", "-")
-    return slug
+    return slug.replace(" ", "-")
 
 
-def strip_markdown_links(text: str) -> str:
-    """Replace [label](url) links with plain label text so repo-relative URLs do not leak."""
-    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+def resolve_markdown_link(target: str) -> str | None:
+    """Resolve an https:// URL or rewrite a safe repo-relative path to Boardtape/boardtape blob/main."""
+    cleaned = target.strip()
+    if cleaned.startswith("<") and cleaned.endswith(">") and len(cleaned) >= 2:
+        cleaned = cleaned[1:-1].strip()
+    if not cleaned or any(ch.isspace() for ch in cleaned):
+        return None
+    if cleaned.startswith("https://"):
+        return validate_https_url(cleaned)
+    if cleaned.startswith("//") or cleaned.startswith("#"):
+        return None
+    head = cleaned.split("/", 1)[0]
+    if ":" in head:
+        return None
+
+    path_part, sep, frag = cleaned.partition("#")
+    while path_part.startswith("./"):
+        path_part = path_part[2:]
+    path_part = path_part.lstrip("/")
+    if not path_part:
+        return None
+    posix = PurePosixPath(path_part)
+    if ".." in posix.parts:
+        return None
+    normalized_path = posix.as_posix()
+    if not normalized_path or normalized_path == ".":
+        return None
+    return f"{REPO_BLOB_BASE}{normalized_path}" + (f"#{frag}" if sep and frag else "")
 
 
-def format_rich_inline(text: str) -> str:
-    """Escape HTML safely while rendering `code` and **bold** inline spans."""
-    parts = re.split(r"`([^`]+)`", text)
+def rewrite_relative_links_in_markdown(text: str) -> str:
+    """Rewrite repo-relative Markdown links to GitHub blob URLs and drop unsafe link targets."""
+    def _repl(match: re.Match[str]) -> str:
+        label = match.group(1)
+        target = match.group(2)
+        resolved = resolve_markdown_link(target)
+        if not resolved:
+            return label
+        return f"[{label}]({resolved})"
+
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _repl, text)
+
+
+def _format_emphasis_only(text: str) -> str:
+    """Escape HTML and format `code`, **bold**, and *italic* without raw HTML."""
     out: list[str] = []
-    for idx, part in enumerate(parts):
-        if idx % 2 == 1:
-            out.append(f"<code>{html.escape(part, quote=True)}</code>")
-        else:
-            bold_parts = re.split(r"\*\*([^*]+)\*\*", part)
-            for b_idx, b_part in enumerate(bold_parts):
-                escaped = html.escape(b_part, quote=True)
-                if b_idx % 2 == 1:
-                    out.append(f"<strong>{escaped}</strong>")
-                else:
-                    out.append(escaped)
+    pos = 0
+    for match in re.finditer(r"`([^`]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*", text):
+        if match.start() > pos:
+            out.append(html.escape(text[pos:match.start()], quote=True))
+        if match.group(1) is not None:
+            out.append(f"<code>{html.escape(match.group(1), quote=True)}</code>")
+        elif match.group(2) is not None:
+            out.append(f"<strong>{html.escape(match.group(2), quote=True)}</strong>")
+        elif match.group(3) is not None:
+            out.append(f"<em>{html.escape(match.group(3), quote=True)}</em>")
+        pos = match.end()
+    if pos < len(text):
+        out.append(html.escape(text[pos:], quote=True))
     return "".join(out)
 
 
-def infer_phase_from_version(version: str) -> str:
-    """Map Boardtape version strings to roadmap phase labels."""
-    clean = version.strip().lstrip("v").lower()
-    if clean == "unreleased":
-        return "In Progress"
-    if clean.startswith("0.1.0a"):
-        return "Phase 0"
-    if clean.startswith("0.1."):
-        return "Phase 1"
-    if clean.startswith("0.2."):
-        return "Phase 2"
-    if clean.startswith("0.3.") or clean.startswith("1."):
-        return "Phase 3"
-    return ""
+def format_rich_inline(text: str) -> str:
+    """Safely render inline Markdown (`code`, **bold**, *italic*, [links](url)) with raw HTML disabled."""
+    out: list[str] = []
+    pos = 0
+    for match in INLINE_TOKEN_RE.finditer(text):
+        if match.start() > pos:
+            out.append(html.escape(text[pos:match.start()], quote=True))
+
+        if match.group(1) is not None:
+            out.append(f"<code>{html.escape(match.group(1), quote=True)}</code>")
+        elif match.group(2) is not None and match.group(3) is not None:
+            label = match.group(2)
+            resolved = resolve_markdown_link(match.group(3))
+            label_html = _format_emphasis_only(label)
+            if resolved:
+                out.append(
+                    f'<a class="changelog-inline-link" href="{html.escape(resolved, quote=True)}" '
+                    'target="_blank" rel="noopener noreferrer">'
+                    f"{label_html}</a>"
+                )
+            else:
+                out.append(label_html)
+        elif match.group(4) is not None:
+            out.append(f"<strong>{html.escape(match.group(4), quote=True)}</strong>")
+        elif match.group(5) is not None:
+            out.append(f"<em>{html.escape(match.group(5), quote=True)}</em>")
+
+        pos = match.end()
+
+    if pos < len(text):
+        out.append(html.escape(text[pos:], quote=True))
+    return "".join(out)
 
 
-def parse_changelog_markdown(md_text: str, sync_date: str | None = None) -> list[dict[str, Any]]:
+def parse_changelog_markdown(md_text: str) -> list[dict[str, Any]]:
     """Parse Keep a Changelog Markdown into Highlights-only entries for boardtape.org."""
     normalized = md_text.replace("\r\n", "\n").replace("\r", "\n")
     lines = normalized.split("\n")
@@ -174,6 +250,8 @@ def parse_changelog_markdown(md_text: str, sync_date: str | None = None) -> list
     current_lines: list[str] = []
 
     for line in lines:
+        if LINK_DEF_RE.match(line):
+            continue
         m = heading_re.match(line.strip())
         if m:
             if current_ver is not None:
@@ -194,83 +272,81 @@ def parse_changelog_markdown(md_text: str, sync_date: str | None = None) -> list
         current_para: list[str] = []
         subsection: str | None = None
         highlights: list[str] = []
-        categories: list[str] = []
 
         for raw in sec_lines:
             sub_match = sub_re.match(raw.strip())
             if sub_match:
                 if current_para and subsection is None:
-                    intro_paragraphs.append(" ".join(current_para))
+                    intro_paragraphs.append(rewrite_relative_links_in_markdown(" ".join(current_para)))
                     current_para = []
                 subsection = sub_match.group(1).strip()
-                sub_lower = subsection.lower()
-                if sub_lower not in IGNORED_SUBSECTIONS and sub_lower != "highlights":
-                    cat_title = subsection.title()
-                    if cat_title in ALLOWED_CATEGORIES and cat_title not in categories:
-                        categories.append(cat_title)
                 continue
 
             if subsection is None:
                 stripped = raw.strip()
                 if not stripped:
                     if current_para:
-                        intro_paragraphs.append(" ".join(current_para))
+                        intro_paragraphs.append(rewrite_relative_links_in_markdown(" ".join(current_para)))
                         current_para = []
                 else:
                     current_para.append(stripped)
             elif subsection.lower() == "highlights":
-                # Only capture top-level bullets under ### Highlights (exclude indented sub-bullets)
                 if not raw.startswith((" ", "\t")):
                     b_match = bullet_re.match(raw.strip())
                     if b_match:
-                        cleaned_bullet = strip_markdown_links(b_match.group(1).strip())
+                        cleaned_bullet = rewrite_relative_links_in_markdown(b_match.group(1).strip())
                         if cleaned_bullet:
                             highlights.append(cleaned_bullet)
 
         if current_para and subsection is None:
-            intro_paragraphs.append(" ".join(current_para))
+            intro_paragraphs.append(rewrite_relative_links_in_markdown(" ".join(current_para)))
 
-        intro_text = strip_markdown_links(" ".join(intro_paragraphs).strip())
         anchor = github_heading_anchor(raw_heading)
         changelog_url = f"{REPO_CHANGELOG_BLOB}#{anchor}" if anchor else REPO_CHANGELOG_BLOB
 
         if ver.lower() == "unreleased":
             if not highlights:
                 continue
+            paragraphs = intro_paragraphs or [
+                "Preview of highlights currently landing on main ahead of the next release."
+            ]
             entries.append(
                 normalize_entry(
                     {
                         "id": "unreleased",
-                        "date": normalize_date(sync_date),
+                        "date": "",
                         "kind": "unreleased",
                         "version": "Unreleased",
-                        "phase": "In Progress",
-                        "title": "In Progress (Unreleased)",
-                        "summary": intro_text or "Highlights currently landing on main ahead of the next release.",
-                        "categories": categories or ["Added"],
+                        "prerelease": False,
+                        "preview": True,
+                        "title": "Unreleased Preview",
+                        "summary_paragraphs": paragraphs,
+                        "summary": " ".join(paragraphs),
                         "highlights": highlights,
                         "changelog_url": changelog_url,
-                        "release_url": RELEASES_URL,
                     }
                 )
             )
             continue
 
         clean_ver = ver.lstrip("v")
+        prerelease = is_pep440_prerelease(clean_ver)
+        paragraphs = intro_paragraphs or [f"Boardtape {clean_ver} release."]
         entries.append(
             normalize_entry(
                 {
                     "id": f"release-{clean_ver}",
-                    "date": normalize_date(date_str or sync_date),
+                    "date": normalize_date(date_str),
                     "kind": "release",
                     "version": clean_ver,
-                    "phase": infer_phase_from_version(clean_ver),
+                    "prerelease": prerelease,
+                    "preview": False,
                     "title": f"Boardtape {clean_ver}",
-                    "summary": intro_text or f"Boardtape {clean_ver} release.",
-                    "categories": categories or ["Changed"],
+                    "summary_paragraphs": paragraphs,
+                    "summary": " ".join(paragraphs),
                     "highlights": highlights,
                     "changelog_url": changelog_url,
-                    "release_url": RELEASES_URL,
+                    "release_url": f"{RELEASE_TAG_BASE}{clean_ver}",
                 }
             )
         )
@@ -288,10 +364,16 @@ def normalize_entry(raw: dict[str, Any]) -> dict[str, Any]:
     if kind not in {"release", "unreleased"}:
         kind = "release"
 
-    categories_raw = raw.get("categories") or ["Changed"]
-    categories = [
-        cat for cat in (str(c).strip().title() for c in categories_raw) if cat in ALLOWED_CATEGORIES
-    ] or ["Changed"]
+    version = str(raw.get("version") or "").strip()
+    prerelease = bool(raw.get("prerelease", is_pep440_prerelease(version) if kind == "release" else False))
+    preview = bool(raw.get("preview", kind == "unreleased"))
+
+    raw_paragraphs = raw.get("summary_paragraphs")
+    if isinstance(raw_paragraphs, list) and raw_paragraphs:
+        paragraphs = [str(p).strip() for p in raw_paragraphs if str(p).strip()]
+    else:
+        single = str(raw.get("summary") or "").strip()
+        paragraphs = [single] if single else []
 
     highlights = [str(item).strip() for item in (raw.get("highlights") or []) if str(item).strip()]
 
@@ -299,11 +381,12 @@ def normalize_entry(raw: dict[str, Any]) -> dict[str, Any]:
         "id": entry_id,
         "date": normalize_date(raw.get("date")),
         "kind": kind,
-        "version": str(raw.get("version") or "").strip(),
-        "phase": str(raw.get("phase") or "").strip(),
+        "version": version,
+        "prerelease": prerelease,
+        "preview": preview,
         "title": str(raw.get("title") or "").strip() or entry_id,
-        "summary": str(raw.get("summary") or "").strip(),
-        "categories": categories,
+        "summary_paragraphs": paragraphs,
+        "summary": " ".join(paragraphs),
         "highlights": highlights,
     }
 
@@ -316,7 +399,7 @@ def normalize_entry(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def sort_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Sort changelog entries newest-first, keeping Unreleased at the top when present."""
+    """Sort changelog entries newest-first, keeping Unreleased preview at the top."""
     return sorted(
         entries,
         key=lambda e: (
@@ -331,10 +414,37 @@ def sort_entries(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def render_entry_html(entry: dict[str, Any]) -> str:
     """Render one changelog entry article block."""
-    filter_tokens = [entry["kind"]] + [cat.lower() for cat in entry["categories"]]
-    tags_attr = html.escape(" ".join(dict.fromkeys(filter_tokens)), quote=True)
+    if entry["kind"] == "unreleased":
+        filter_tokens = ["unreleased", "preview"]
+        status_label = "Preview"
+        status_class = "Preview"
+        kind_label = "Preview on main"
+        date_block = '<span class="changelog-entry__date mono">In Progress</span>'
+    elif entry["prerelease"]:
+        filter_tokens = ["release", "prerelease"]
+        status_label = "Pre-release"
+        status_class = "Pre-release"
+        kind_label = "Pre-release"
+        d = html.escape(entry["date"] or "Undated", quote=True)
+        date_block = (
+            f'<time class="changelog-entry__date mono" datetime="{d}">{d}</time>'
+            if entry["date"]
+            else '<span class="changelog-entry__date mono">Undated</span>'
+        )
+    else:
+        filter_tokens = ["release"]
+        status_label = "Release"
+        status_class = "Release"
+        kind_label = "Release"
+        d = html.escape(entry["date"] or "Undated", quote=True)
+        date_block = (
+            f'<time class="changelog-entry__date mono" datetime="{d}">{d}</time>'
+            if entry["date"]
+            else '<span class="changelog-entry__date mono">Undated</span>'
+        )
+
+    tags_attr = html.escape(" ".join(filter_tokens), quote=True)
     entry_id_attr = html.escape(entry["id"], quote=True)
-    date_escaped = html.escape(entry["date"], quote=True)
 
     rail_badges: list[str] = []
     if entry["kind"] == "unreleased":
@@ -343,18 +453,11 @@ def render_entry_html(entry: dict[str, Any]) -> str:
         rail_badges.append(
             f'<span class="changelog-entry__version stamp">v{html.escape(entry["version"], quote=True)}</span>'
         )
-    if entry.get("phase"):
-        rail_badges.append(
-            f'<span class="changelog-entry__phase stamp">{html.escape(entry["phase"], quote=True)}</span>'
-        )
-
-    kind_label = "Next Release" if entry["kind"] == "unreleased" else "Release"
     rail_badges.append(f'<span class="changelog-entry__kind stamp">{html.escape(kind_label, quote=True)}</span>')
 
-    category_chips = "".join(
-        f'<span class="changelog-tag changelog-tag--{html.escape(cat, quote=True)} stamp">'
-        f"{html.escape(cat, quote=True)}</span>"
-        for cat in entry["categories"]
+    summary_html = "\n".join(
+        f'                <p class="changelog-entry__summary">{format_rich_inline(para)}</p>'
+        for para in entry["summary_paragraphs"]
     )
 
     highlights_html = ""
@@ -371,7 +474,7 @@ def render_entry_html(entry: dict[str, Any]) -> str:
 
     link_defs = (
         ("changelog_url", "Full Changelog (CHANGELOG.md)"),
-        ("release_url", "GitHub Releases"),
+        ("release_url", "GitHub Release"),
     )
     links_parts: list[str] = []
     for key, label in link_defs:
@@ -396,15 +499,15 @@ def render_entry_html(entry: dict[str, Any]) -> str:
 
     return f"""            <article id="{entry_id_attr}" class="changelog-entry" data-filter-item data-filter-tags="{tags_attr}">
               <div class="changelog-entry__rail">
-                <time class="changelog-entry__date mono" datetime="{date_escaped}">{date_escaped}</time>
+                {date_block}
                 {'\n                '.join(rail_badges)}
               </div>
               <div class="changelog-entry__body">
                 <div class="changelog-entry__meta">
-                  {category_chips}
+                  <span class="changelog-tag changelog-tag--{html.escape(status_class, quote=True)} stamp">{html.escape(status_label, quote=True)}</span>
                 </div>
                 <h3 class="changelog-entry__title">{format_rich_inline(entry["title"])}</h3>
-                <p class="changelog-entry__summary">{format_rich_inline(entry["summary"])}</p>{highlights_html}{links_html}
+{summary_html}{highlights_html}{links_html}
               </div>
             </article>"""
 
@@ -414,8 +517,8 @@ def render_html(data: dict[str, Any]) -> str:
     entries = sort_entries([normalize_entry(e) for e in data.get("entries", [])])
     latest_release = next((e for e in entries if e["kind"] == "release" and e.get("version")), None)
     latest_version = latest_release["version"] if latest_release else "0.1.0a1"
-    latest_phase = latest_release["phase"] if latest_release and latest_release.get("phase") else "Phase 0"
-    latest_date = entries[0]["date"] if entries else "2026-12-05"
+    latest_status = "Pre-release" if (latest_release and latest_release["prerelease"]) else "Release"
+    latest_date = next((e["date"] for e in entries if e.get("date")), "2026-12-05")
     entry_count = len(entries)
     count_label = f"{entry_count} {'entry' if entry_count == 1 else 'entries'}"
 
@@ -459,7 +562,7 @@ def render_html(data: dict[str, Any]) -> str:
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
   <link rel="stylesheet" href="/assets/css/styles.css?v=2">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=2">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=3">
   <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 
@@ -535,7 +638,7 @@ def render_html(data: dict[str, Any]) -> str:
 
               <ul class="hero__meta-strip" aria-label="Changelog telemetry">
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · {html.escape(latest_version, quote=True)}</li>
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>{html.escape(latest_phase, quote=True)}</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>{html.escape(latest_status, quote=True)}</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Atom 1.0 Feed</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Synced from CHANGELOG.md</li>
               </ul>
@@ -554,7 +657,7 @@ def render_html(data: dict[str, Any]) -> str:
                 <div class="manifest-rows">
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">01 // Version</span>
-                    <span class="manifest-row__val">{html.escape(latest_version, quote=True)} ({html.escape(latest_phase, quote=True)})</span>
+                    <span class="manifest-row__val">{html.escape(latest_version, quote=True)} ({html.escape(latest_status, quote=True)})</span>
                     <span class="manifest-row__count stamp">Latest</span>
                   </div>
                   <div class="manifest-row">
@@ -599,8 +702,8 @@ def render_html(data: dict[str, Any]) -> str:
           <div class="band-header">
             <h2 id="entries-title" class="band-header__title">Shipped milestones &amp; releases.</h2>
             <p class="band-header__summary">
-              Distilled from <code>Boardtape/boardtape/CHANGELOG.md</code>. Each entry shows user-facing
-              <code>### Highlights</code> and links directly to the full technical release notes on GitHub.
+              Distilled from <code>Boardtape/boardtape/CHANGELOG.md</code>. Each entry renders the release intro and
+              <code>### Highlights</code> (when present) and links straight to the full technical notes on GitHub.
             </p>
           </div>
 
@@ -608,11 +711,8 @@ def render_html(data: dict[str, Any]) -> str:
             <div class="filter-bar__controls" role="group" aria-label="Filter changelog entries">
               <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="filter-btn" data-filter="release" aria-pressed="false">Releases</button>
-              <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">In Progress</button>
-              <button type="button" class="filter-btn" data-filter="added" aria-pressed="false">Added</button>
-              <button type="button" class="filter-btn" data-filter="changed" aria-pressed="false">Changed</button>
-              <button type="button" class="filter-btn" data-filter="fixed" aria-pressed="false">Fixed</button>
-              <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Security</button>
+              <button type="button" class="filter-btn" data-filter="prerelease" aria-pressed="false">Pre-releases</button>
+              <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">Preview</button>
             </div>
             <span class="filter-bar__meta stamp" data-filter-count>{entry_count} shown</span>
           </div>
@@ -637,11 +737,11 @@ def render_html(data: dict[str, Any]) -> str:
             <div class="hardware-status">
               <h2 id="automation-title" class="hardware-status__title">Single source of truth from CHANGELOG.md.</h2>
               <p class="hardware-status__copy">
-                When <code>CHANGELOG.md</code> is updated on <code>main</code> or a release is published in
-                <code>Boardtape/boardtape</code>, GitHub Actions dispatches a sync event to this repository.
-                <code>scripts/generate-changelog.py</code> extracts release summaries and <code>### Highlights</code>
-                (filtering out granular developer plumbing and un-highlighted <code>[Unreleased]</code> churn), rebuilds
-                this page and the Atom feed, and triggers a fresh Cloudflare Pages deploy.
+                When <code>CHANGELOG.md</code> changes on <code>main</code> or a release publishes in
+                <code>Boardtape/boardtape</code>—plus on a daily scheduled safety check—this workflow fetches live
+                <code>main/CHANGELOG.md</code>, extracts release intros and <code>### Highlights</code> (omitting
+                <code>### Internal</code>, granular developer notes, and un-highlighted <code>[Unreleased]</code> churn),
+                and rebuilds this static page and Atom feed.
               </p>
               <div class="hardware-status__links">
                 <a class="btn btn--hardware" href="{html.escape(REPO_CHANGELOG_BLOB, quote=True)}" target="_blank"
@@ -690,8 +790,9 @@ def render_html(data: dict[str, Any]) -> str:
                 <div class="bay-readout">
                   <span class="bay-readout__label stamp">Highlights vs. Technical Notes</span>
                   <p class="bay-readout__note">
-                    Versioned sections and <code>[Unreleased]</code> blocks with <code>### Highlights</code> publish
-                    here automatically; detailed migrations, ADRs, and CI changes remain in <code>CHANGELOG.md</code>.
+                    Versioned sections (including PEP 440 pre-releases) and <code>[Unreleased]</code> blocks with
+                    <code>### Highlights</code> publish here automatically; detailed migrations, ADRs, and
+                    <code>### Internal</code> notes remain in <code>CHANGELOG.md</code>.
                   </p>
                 </div>
 
@@ -706,11 +807,11 @@ def render_html(data: dict[str, Any]) -> str:
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Sync Triggers</span>
-                    <span class="bay-spec__v mono">push (CHANGELOG.md) + release + manual</span>
+                    <span class="bay-spec__v mono">dispatch + daily cron + manual</span>
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Validation</span>
-                    <span class="bay-spec__v mono">--check + Atom XML parse</span>
+                    <span class="bay-spec__v mono">unittest + --check + Atom XML</span>
                   </div>
                 </div>
               </div>
@@ -821,13 +922,13 @@ def render_html(data: dict[str, Any]) -> str:
 
 
 def render_atom_feed(data: dict[str, Any]) -> str:
-    """Render an Atom 1.0 XML feed from data/changelog.json."""
+    """Render a deterministic Atom 1.0 XML feed from data/changelog.json."""
     entries = sort_entries([normalize_entry(e) for e in data.get("entries", [])])
     site_url = validate_https_url(data.get("site_url")) or "https://boardtape.org"
     feed_url = f"{site_url.rstrip('/')}/changelog/feed.xml"
     changelog_url = f"{site_url.rstrip('/')}/changelog/"
-    updated_date = entries[0]["date"] if entries else "2026-12-05"
-    feed_updated = f"{updated_date}T00:00:00Z"
+    newest_release_date = next((e["date"] for e in entries if e.get("date")), "2026-12-05")
+    feed_updated = f"{newest_release_date}T00:00:00Z"
 
     entry_xml_blocks: list[str] = []
     for entry in entries:
@@ -837,15 +938,20 @@ def render_atom_feed(data: dict[str, Any]) -> str:
             or entry.get("release_url")
             or f"{changelog_url}#{entry['id']}"
         )
-        title_prefix = (
-            "Unreleased — "
-            if entry["kind"] == "unreleased"
-            else (f"v{entry['version']} — " if entry.get("version") else "")
-        )
-        full_title = f"{title_prefix}{entry['title']}"
-        updated = f"{entry['date']}T00:00:00Z"
+        if entry["kind"] == "unreleased":
+            full_title = f"Preview — {entry['title']}"
+            term = "Preview"
+        elif entry["prerelease"]:
+            full_title = f"v{entry['version']} (Pre-release) — {entry['title']}"
+            term = "Pre-release"
+        else:
+            full_title = f"v{entry['version']} — {entry['title']}"
+            term = "Release"
 
-        body_parts = [f"<p>{format_rich_inline(entry['summary'])}</p>"]
+        entry_date = entry["date"] or newest_release_date
+        updated = f"{entry_date}T00:00:00Z"
+
+        body_parts = [f"<p>{format_rich_inline(para)}</p>" for para in entry["summary_paragraphs"]]
         if entry["highlights"]:
             li_items = "".join(f"<li>{format_rich_inline(item)}</li>" for item in entry["highlights"])
             body_parts.append(f"<ul>{li_items}</ul>")
@@ -854,17 +960,13 @@ def render_atom_feed(data: dict[str, Any]) -> str:
             body_parts.append(f'<p><a href="{escaped_url}">Read full technical notes in CHANGELOG.md</a></p>')
         content_html = "".join(body_parts)
 
-        category_tags = "\n".join(
-            f'    <category term="{xml_escape(cat)}" />' for cat in entry["categories"]
-        )
-
         entry_xml_blocks.append(
             f"""  <entry>
     <id>{xml_escape(entry_id)}</id>
     <title>{xml_escape(full_title)}</title>
     <updated>{xml_escape(updated)}</updated>
     <link rel="alternate" type="text/html" href="{xml_escape(alt_url)}" />
-{category_tags}
+    <category term="{xml_escape(term)}" />
     <summary>{xml_escape(entry['summary'])}</summary>
     <content type="html">{xml_escape(content_html)}</content>
   </entry>"""
@@ -889,7 +991,7 @@ def render_atom_feed(data: dict[str, Any]) -> str:
 
 
 def fetch_remote_changelog(url: str) -> str:
-    """Fetch CHANGELOG.md strictly from the Boardtape/boardtape raw GitHub origin."""
+    """Fetch CHANGELOG.md strictly from the public Boardtape/boardtape raw GitHub origin."""
     valid = validate_https_url(url)
     if not valid or not valid.startswith("https://raw.githubusercontent.com/Boardtape/boardtape/"):
         raise ValueError(f"Refusing untrusted changelog URL: {url!r}")
