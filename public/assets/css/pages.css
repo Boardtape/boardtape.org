@@ -523,15 +523,6 @@
   font-weight: 700;
 }
 
-.changelog-entry__phase {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border: var(--rule-hairline) solid var(--rule-strong-color);
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-weight: 700;
-}
-
 .changelog-entry__kind {
   color: var(--ink-muted);
 }
@@ -558,17 +549,17 @@
   font-weight: 700;
 }
 
-.changelog-tag--Added {
+.changelog-tag--Release {
   border-color: var(--status-ok);
   color: var(--status-ok);
 }
 
-.changelog-tag--Changed {
+.changelog-tag--Preview {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.changelog-tag--Fixed {
+.changelog-tag--Pre-release {
   border-color: var(--rule-strong-color);
   color: var(--ink-primary);
 }
@@ -608,6 +599,17 @@
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--ink-primary);
+}
+
+.changelog-inline-link {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.changelog-inline-link:hover {
+  color: var(--accent);
 }
 
 .changelog-entry__links {

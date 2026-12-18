@@ -9,16 +9,17 @@
       "date": "2026-12-05",
       "kind": "release",
       "version": "0.1.0a1",
-      "phase": "Phase 0",
+      "prerelease": true,
+      "preview": false,
       "title": "Boardtape 0.1.0a1",
-      "summary": "The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet. It contains the uv workspace, the plugin SDK's 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.",
-      "categories": [
-        "Added",
-        "Security"
+      "summary_paragraphs": [
+        "The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet.",
+        "It contains the uv workspace, the plugin SDK's 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation."
       ],
+      "summary": "The first pre-release: a Phase 0 bootstrap that claims the package names on PyPI and the image name on GHCR. It is not usable yet. It contains the uv workspace, the plugin SDK's 0.x scaffolding, a server shell with a health endpoint and a placeholder UI, the empty migration baseline, the core modules ported from the prototype, the image and the Compose setup, and the CI and release automation.",
       "highlights": [],
       "changelog_url": "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a1---2026-12-05",
-      "release_url": "https://github.com/Boardtape/boardtape/releases"
+      "release_url": "https://github.com/Boardtape/boardtape/releases/tag/v0.1.0a1"
     }
   ]
 }
