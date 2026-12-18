@@ -3,12 +3,14 @@ name: Validate Changelog
 on:
   push:
     paths:
+      - .github/workflows/**
       - data/changelog.json
       - scripts/generate-changelog.py
       - public/changelog/**
       - tests/**
   pull_request:
     paths:
+      - .github/workflows/**
       - data/changelog.json
       - scripts/generate-changelog.py
       - public/changelog/**
@@ -32,6 +34,14 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+
+      - name: Lint GitHub Actions workflows (actionlint 1.7.12)
+        run: |
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" -o "$RUNNER_TEMP/actionlint.tar.gz"
+          printf '%s  %s\n' "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8" "$RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/actionlint"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP/actionlint" actionlint
+          "$RUNNER_TEMP/actionlint/actionlint" -no-color
 
       - name: Run changelog parser unit tests
         run: python3 -m unittest discover -s tests -v

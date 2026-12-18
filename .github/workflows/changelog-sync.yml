@@ -64,14 +64,23 @@ jobs:
           git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
           git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
           gh auth setup-git
-          git push --force origin changelog/sync
+          needs_push=true
+          if git ls-remote --exit-code --heads origin changelog/sync >/dev/null 2>&1; then
+            git fetch --depth=1 origin changelog/sync
+            if [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'origin/changelog/sync^{tree}')" ]; then
+              needs_push=false
+            fi
+          fi
+          if [ "$needs_push" = "true" ]; then
+            git push --force origin changelog/sync
+          else
+            echo "origin/changelog/sync already has the same tree; skipping push."
+          fi
           pr_num=$(gh pr list --base main --head changelog/sync --state open --json number --jq '.[0].number // empty')
           if [ -z "$pr_num" ]; then
             gh pr create \
               --title "chore(changelog): sync highlights from Boardtape/boardtape" \
-              --body "Automated changelog sync generated from \`Boardtape/boardtape/CHANGELOG.md\` via \`scripts/generate-changelog.py --sync-url\`.
-
-Validated in-workflow with \`unittest\`, \`--check\`, and Atom XML parsing (PRs created by \`GITHUB_TOKEN\` do not trigger \`validate-changelog.yml\`)." \
+              --body "Automated changelog sync generated from Boardtape/boardtape/CHANGELOG.md via scripts/generate-changelog.py --sync-url. Validated in-workflow with unittest, --check, and Atom XML parsing." \
               --base main \
               --head changelog/sync
           else
