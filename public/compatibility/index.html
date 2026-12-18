@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility · Boardtape</title>
+  <meta name="description"
+    content="Player, server, container, tracklist, and source compatibility matrix for Boardtape: Music Assistant, Navidrome, Jellyfin, Plex, Symfonium, foobar2000, VLC, and Home Assistant.">
+  <link rel="canonical" href="https://boardtape.org/compatibility/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boardtape">
+  <meta property="og:title" content="Compatibility · Boardtape">
+  <meta property="og:description"
+    content="Player, server, container, tracklist, and source compatibility matrix for Boardtape: Music Assistant, Navidrome, Jellyfin, Plex, Symfonium, foobar2000, VLC, and Home Assistant.">
+  <meta property="og:url" content="https://boardtape.org/compatibility/">
+  <meta property="og:image" content="https://boardtape.org/assets/img/og-card-tape.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compatibility · Boardtape">
+  <meta name="twitter:description"
+    content="Player, server, container, tracklist, and source compatibility matrix for Boardtape: Music Assistant, Navidrome, Jellyfin, Plex, Symfonium, foobar2000, VLC, and Home Assistant.">
+  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-tape.png">
+  <meta name="theme-color" content="#DFE1D4">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="Boardtape Changelog"
+    href="https://boardtape.org/changelog/feed.xml">
+
+  <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=2">
+  <script src="/assets/js/main.js?v=2" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Full-Bleed Utility Header -->
+  <header class="site-header">
+    <div class="site-header__grid">
+      <a class="brand-cell" href="/">
+        <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+        <span class="brand-name">Boardtape</span>
+        <span class="brand-tag">COMPATIBILITY MATRIX</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/compatibility/" aria-current="page">Compatibility</a></li>
+          <li><a class="site-nav__link" href="/compare/">Compare</a></li>
+          <li><a class="site-nav__link" href="/changelog/">Changelog</a></li>
+          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+              rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg></a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+          stroke-width="1.75" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="main">
+      <!-- 0. Overview Hero -->
+      <section id="overview" class="band band--hero hero" aria-labelledby="compat-hero-title">
+        <svg class="hero__watermark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+          aria-hidden="true" data-parallax="0.08">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+
+        <div class="band-inner">
+          <div class="subpage-hero__split">
+            <div class="subpage-hero__copy">
+              <div class="hero__headline-group">
+                <h1 id="compat-hero-title" class="hero__title">Players, formats, and sources.</h1>
+                <p class="hero__lead">
+                  How Boardtape's embedded chapters, <code>.cue</code> sidecars, normalized tags, cover artwork, and
+                  rescan hooks work across self-hosted music servers, desktop players, and container targets.
+                </p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary" href="#players">
+                    <span>Browse Player Matrix</span>
+                  </a>
+                  <a class="btn btn--secondary" href="/compare/">
+                    <span>Compare With Other Tools</span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="hero__meta-strip" aria-label="Compatibility summary">
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Phase 0 · 0.1.0a1</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>MP4/M4A Chapters</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>.CUE Sidecars</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Music Assistant + Webhooks</li>
+              </ul>
+            </div>
+
+            <div class="subpage-hero__aside">
+              <div class="specimen" aria-label="Compatibility matrix overview">
+                <div class="specimen__topbar stamp">
+                  <span class="specimen__badge">
+                    <span class="specimen__led" aria-hidden="true"></span>
+                    Compatibility Overview
+                  </span>
+                  <span>Phase 0 -> Phase 3</span>
+                </div>
+
+                <div class="manifest-rows">
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">01 // Players</span>
+                    <span class="manifest-row__val">Music servers, clients &amp; HA</span>
+                    <span class="manifest-row__count stamp">8 tracked</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">02 // Containers</span>
+                    <span class="manifest-row__val">.m4a, .mp3, .flac + .cue</span>
+                    <span class="manifest-row__count stamp">4 outputs</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">03 // Tracklists</span>
+                    <span class="manifest-row__val">1001TL, YT, CUE, JSON, CSV</span>
+                    <span class="manifest-row__count stamp">5 parsers</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">04 // Targets</span>
+                    <span class="manifest-row__val">linux/amd64 + linux/arm64</span>
+                    <span class="manifest-row__count stamp">Docker</span>
+                  </div>
+                </div>
+
+                <div class="specimen__readout">
+                  <div>
+                    <span class="readout-cell__key stamp">Primary Target</span>
+                    <span class="readout-cell__val mono">Music Assistant + /library</span>
+                  </div>
+                  <div>
+                    <span class="readout-cell__key stamp">Fallback Format</span>
+                    <span class="readout-cell__val mono">Sidecar .CUE + Atomic Rename</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Players & Media Servers -->
+      <section id="players" class="band band--subtle" aria-labelledby="players-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="players-title" class="band-header__title">Players &amp; media servers.</h2>
+            <p class="band-header__summary">
+              Media servers vary in how they read long-form files. Boardtape pairs embedded chapters with a portable
+              <code>.cue</code> sidecar and normalized tags so your archive stays navigable in both modern servers and
+              classic desktop players.
+            </p>
+          </div>
+
+          <div class="filter-bar" data-filter-bar data-filter-target="#players-table-body">
+            <div class="filter-bar__controls" role="group" aria-label="Filter players by role">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-filter="server" aria-pressed="false">Servers</button>
+              <button type="button" class="filter-btn" data-filter="client" aria-pressed="false">Clients</button>
+              <button type="button" class="filter-btn" data-filter="hook" aria-pressed="false">Rescan Hook</button>
+            </div>
+            <span class="filter-bar__meta stamp" data-filter-count>8 shown</span>
+          </div>
+
+          <div class="table-scroll" role="region" aria-labelledby="players-title" tabindex="0">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="stamp">Player / Server</th>
+                  <th scope="col" class="stamp">Role</th>
+                  <th scope="col" class="stamp">MP4 / M4A Chapters</th>
+                  <th scope="col" class="stamp">MP3 CHAP</th>
+                  <th scope="col" class="stamp">.CUE Sidecar</th>
+                  <th scope="col" class="stamp">Rescan Hook</th>
+                  <th scope="col" class="stamp">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="players-table-body">
+                <tr data-filter-item data-filter-tags="server hook">
+                  <th scope="row">
+                    Music Assistant
+                    <span class="spec-table__sub">Primary Integration</span>
+                  </th>
+                  <td>Server</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Optional</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Native API (P1)</span></td>
+                  <td>Primary Phase 1 target. Boardtape triggers a library rescan when a recording is published.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="server hook">
+                  <th scope="row">
+                    Navidrome
+                    <span class="spec-table__sub">Subsonic / OpenSubsonic</span>
+                  </th>
+                  <td>Server</td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via Client</span></td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via Client</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Not Indexed</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td>Indexes normalized tags and cover art; pair with Symfonium or Tempo for chapter scrubbing.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="server hook">
+                  <th scope="row">
+                    Jellyfin
+                    <span class="spec-table__sub">Self-Hosted Media</span>
+                  </th>
+                  <td>Server</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Ignored</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td>Reads M4A/M4B chapter markers cleanly; atomic rename publishing avoids half-written scans.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="server client hook">
+                  <th scope="row">
+                    Plex / Plexamp
+                    <span class="spec-table__sub">Media Server + Client</span>
+                  </th>
+                  <td>Server + Client</td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Limited</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Ignored</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td>Tags and artwork import reliably; chapter navigation is strongest in Plex-backed audiobook clients.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="client">
+                  <th scope="row">
+                    Symfonium
+                    <span class="spec-table__sub">Android Client</span>
+                  </th>
+                  <td>Client</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Via Server</span></td>
+                  <td>Consistent embedded chapter playback over Navidrome, Jellyfin, and Plex backends.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="client">
+                  <th scope="row">
+                    foobar2000
+                    <span class="spec-table__sub">Desktop Archivist</span>
+                  </th>
+                  <td>Client</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Native</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Folder Watch</span></td>
+                  <td>Reference desktop player for <code>.cue</code> sidecars, embedded chapters, and lossless <code>.flac</code> archives.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="client">
+                  <th scope="row">
+                    VLC
+                    <span class="spec-table__sub">Cross-Platform</span>
+                  </th>
+                  <td>Client</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Local / SMB</span></td>
+                  <td>Reads both embedded chapter atoms and <code>.cue</code> sidecar track indices directly from disk.</td>
+                </tr>
+                <tr data-filter-item data-filter-tags="server hook">
+                  <th scope="row">
+                    Home Assistant
+                    <span class="spec-table__sub">Smart Home Hub</span>
+                  </th>
+                  <td>Automation</td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via MA</span></td>
+                  <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via MA</span></td>
+                  <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>N/A</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td>Receives generic publish webhooks for dashboards, alerts, and Music Assistant automations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="spec-note">
+            Observed different chapter or CUE behavior in a player you run? Report test findings or request a dedicated
+            player integration in
+            <a class="spec-note__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+              rel="noopener noreferrer">
+              <span>GitHub Issues</span>
+              <svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg>
+            </a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Containers, Metadata & Tracklist Formats -->
+      <section id="formats" class="band band--workflow" aria-labelledby="formats-title">
+        <div class="workflow__dot-plane" aria-hidden="true" data-parallax="0.06"></div>
+
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="formats-title" class="band-header__title">Containers, metadata, and tracklists.</h2>
+            <p class="band-header__summary">
+              Boardtape keeps your audio inspectable on disk without a proprietary database wrapper. Phase 0 already
+              ships the core chapter planner, CUE renderer, MP4 chapter embedder, tagging, and tracklist parser.
+            </p>
+          </div>
+
+          <div class="table-scroll" role="region" aria-labelledby="formats-title" tabindex="0">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="stamp">Artifact / Format</th>
+                  <th scope="col" class="stamp">Direction</th>
+                  <th scope="col" class="stamp">Status</th>
+                  <th scope="col" class="stamp">Capabilities &amp; Guarantees</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <code>.m4a</code> (MP4 Audio)
+                    <span class="spec-table__sub">AAC / ALAC</span>
+                  </th>
+                  <td>In + Out</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>0.1.0a1 Core</span></td>
+                  <td>Primary long-form container with embedded MP4 chapters, normalized tags, cover artwork, and matching <code>.cue</code> sidecar.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>.mp3</code>
+                    <span class="spec-table__sub">MPEG Audio</span>
+                  </th>
+                  <td>In + Out</td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Core + Planned</span></td>
+                  <td>Ingested via <code>import-dir</code> with ID3 tags, cover art, and <code>.cue</code> sidecar. ID3v2 <code>CHAP</code> chapter frames are planned.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>.flac</code>
+                    <span class="spec-table__sub">Lossless</span>
+                  </th>
+                  <td>In + Out</td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Phase 1</span></td>
+                  <td>Ingested from existing local libraries via <code>import-dir</code>, tagged with Vorbis comments, cover artwork, and <code>.cue</code> sidecar.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>.cue</code> Sidecar
+                    <span class="spec-table__sub">CUE Sheet</span>
+                  </th>
+                  <td>In + Out</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>0.1.0a1 Core</span></td>
+                  <td>Named after the recording. Merges <code>w/</code> co-played rows into one chapter and preserves unparsable rows as <code>REM SKIPPED</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <code>.info.json</code>
+                    <span class="spec-table__sub">yt-dlp Metadata</span>
+                  </th>
+                  <td>In (import-dir)</td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Phase 1</span></td>
+                  <td>Read alongside existing audio during <code>import-dir</code> so archived sets are adopted without re-downloading source files.</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    Tracklists
+                    <span class="spec-table__sub">1001TL · YT · JSON · CSV</span>
+                  </th>
+                  <td>In</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Core + Phase 1</span></td>
+                  <td>Client-side 1001tracklists bookmarklet (no server scraping), YouTube chapters and description timestamps, CUE, JSON, and CSV.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sources & Plugin Roadmap -->
+      <section id="sources" class="band band--roadmap" data-theme-surface="accent" aria-labelledby="sources-title">
+        <div class="roadmap__grid-plane" aria-hidden="true" data-parallax="0.05"></div>
+
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="sources-title" class="band-header__title">Ingest sources &amp; plugin roadmap.</h2>
+            <p class="band-header__summary">
+              Boardtape separates core archiving from pluggable sources, setlist providers, storage drivers, and player
+              integrations via <code>boardtape-sdk</code> (currently <code>0.x</code> unstable).
+            </p>
+          </div>
+
+          <div class="source-grid">
+            <article class="source-bay">
+              <div class="source-bay__head">
+                <span class="source-bay__tag stamp">Phase 0 – Phase 1</span>
+                <span class="source-bay__status stamp">Homelab Parity</span>
+              </div>
+              <h3 class="source-bay__title">Core local &amp; YouTube ingest</h3>
+              <ul class="source-bay__list">
+                <li><strong><code>import-dir</code>:</strong> Adopt, copy, or move existing <code>.m4a</code>, <code>.mp3</code>, and <code>.flac</code> libraries with <code>--dry-run</code> first.</li>
+                <li><strong>YouTube Source:</strong> Playlists, channels, and single URLs, cookie-free by default and strictly without DRM circumvention.</li>
+                <li><strong>Bookmarklet:</strong> Client-side 1001tracklists extractor sending parsed setlists straight to your Ingest screen.</li>
+                <li><strong>Chapter Auto-Sources:</strong> YouTube chapters and description timestamps parsed automatically.</li>
+              </ul>
+              <p class="source-bay__io mono">FIRST SOURCE + BOOKMARKLET + IMPORT-DIR</p>
+            </article>
+
+            <article class="source-bay">
+              <div class="source-bay__head">
+                <span class="source-bay__tag stamp">Phase 2 · v0.2+</span>
+                <span class="source-bay__status stamp">Live Music &amp; Cloud</span>
+              </div>
+              <h3 class="source-bay__title">Enrichment &amp; remote storage</h3>
+              <ul class="source-bay__list">
+                <li><strong>Browser &amp; Mobile:</strong> Dedicated browser extension and iOS Shortcut for one-tap capture.</li>
+                <li><strong>Setlist Enrichment:</strong> Setlist.fm and MusicBrainz metadata matching for concert recordings.</li>
+                <li><strong>Storage &amp; Auth:</strong> S3-compatible storage driver, multi-replica PostgreSQL, and OIDC single sign-on.</li>
+                <li><strong>Playback &amp; Workers:</strong> In-browser waveform chapter scrubbing and remote worker execution.</li>
+              </ul>
+              <p class="source-bay__io mono">SETLIST.FM · MUSICBRAINZ · S3 · OIDC</p>
+            </article>
+
+            <article class="source-bay">
+              <div class="source-bay__head">
+                <span class="source-bay__tag stamp">Phase 3</span>
+                <span class="source-bay__status stamp">SDK 1.0 Ecosystem</span>
+              </div>
+              <h3 class="source-bay__title">Additional sources &amp; split renditions</h3>
+              <ul class="source-bay__list">
+                <li><strong><code>boardtape-sdk</code> 1.0:</strong> Stabilized plugin boundary for AGPL-compatible sources, setlists, storage, and players.</li>
+                <li><strong>Radio &amp; Mix Platforms:</strong> SoundCloud, Mixcloud, and Internet Archive source plugins.</li>
+                <li><strong>Owned Purchases &amp; Feeds:</strong> Bandcamp purchases you own and RSS/podcast sources.</li>
+                <li><strong>Renditions:</strong> Optional split per-track renditions alongside full continuous recordings.</li>
+              </ul>
+              <p class="source-bay__io mono">SOUNDCLOUD · MIXCLOUD · ARCHIVE.ORG · BANDCAMP</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Homelab Runtime & Filesystem Guarantees -->
+      <section id="runtime" class="band band--hardware" data-theme-surface="dark" aria-labelledby="runtime-title">
+        <div class="band-inner">
+          <div class="hardware-split">
+            <div class="hardware-status">
+              <h2 id="runtime-title" class="hardware-status__title">Homelab runtime &amp; filesystem safety.</h2>
+              <p class="hardware-status__copy">
+                Built to run quietly on a single home server, NAS, or 64-bit Raspberry Pi without external message
+                brokers or cloud accounts. Your original files stay intact while published outputs appear only through
+                atomic renames.
+              </p>
+              <div class="hardware-status__links">
+                <a class="btn btn--hardware" href="/#status">
+                  <span>Check Current Status</span>
+                </a>
+                <a class="btn btn--hardware-ghost" href="/changelog/">
+                  <span>View Build Log</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="bay-panel">
+              <div class="bay-panel__header stamp">
+                <span class="bay-panel__status">
+                  <span class="bay-panel__led" aria-hidden="true"></span>
+                  <span>Runtime Specification</span>
+                </span>
+                <span class="bay-panel__phase">SINGLE-HOST DOCKER</span>
+              </div>
+
+              <div class="bay-panel__body">
+                <div class="bay-spec-grid">
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Architectures</span>
+                    <span class="bay-spec__v mono">linux/amd64 · linux/arm64 (Pi 64-bit)</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Volume Mounts</span>
+                    <span class="bay-spec__v mono">/data (DB &amp; state) · /library (published)</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Database</span>
+                    <span class="bay-spec__v mono">SQLite default · PostgreSQL supported</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Write Semantics</span>
+                    <span class="bay-spec__v mono">Copy mode default · Atomic rename only</span>
+                  </div>
+                </div>
+
+                <div class="bay-readout">
+                  <span class="bay-readout__label stamp">Idempotent Publishing</span>
+                  <p class="bay-readout__note">
+                    Unchanged files in <code>/library</code> are never rewritten, preserving modification timestamps for
+                    Music Assistant, Navidrome, Jellyfin, and Plex incremental library scans.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Desktop Margin Timecode Rail (>= 1200px) -->
+    <nav class="timecode-rail" aria-label="Section timeline">
+      <div class="timecode-rail__track">
+        <a href="#overview" class="timecode-tick is-active" data-section="overview" aria-current="location"
+          aria-label="Overview (00:00)" title="Overview">00:00</a>
+        <a href="#players" class="timecode-tick" data-section="players" aria-label="Players &amp; Servers (01:00)"
+          title="Players">01:00</a>
+        <a href="#formats" class="timecode-tick" data-section="formats" aria-label="Formats &amp; Metadata (02:00)"
+          title="Formats">02:00</a>
+        <a href="#sources" class="timecode-tick" data-section="sources" aria-label="Sources &amp; Plugins (03:00)"
+          title="Sources">03:00</a>
+        <a href="#runtime" class="timecode-tick" data-section="runtime" aria-label="Runtime Specs (04:00)"
+          title="Runtime">04:00</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Bleed Colophon & Footer -->
+  <footer class="site-footer">
+    <div class="band-inner">
+      <div class="footer-sitemap">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+              aria-hidden="true">
+              <rect x="0" y="0" width="12" height="1" />
+              <rect x="0" y="1" width="14" height="1" />
+              <rect x="0" y="2" width="15" height="2" />
+              <rect x="0" y="4" width="5" height="2" />
+              <rect x="11" y="4" width="5" height="2" />
+              <rect x="0" y="7" width="5" height="1" />
+              <rect x="10" y="7" width="5" height="1" />
+              <rect x="0" y="8" width="14" height="1" />
+              <rect x="0" y="9" width="2" height="1" />
+              <rect x="12" y="9" width="2" height="1" />
+              <rect x="0" y="10" width="14" height="1" />
+              <rect x="0" y="11" width="15" height="1" />
+              <rect x="0" y="12" width="5" height="1" />
+              <rect x="11" y="12" width="5" height="1" />
+              <rect x="0" y="14" width="5" height="2" />
+              <rect x="11" y="14" width="5" height="2" />
+              <rect x="0" y="16" width="16" height="1" />
+              <rect x="0" y="17" width="15" height="1" />
+              <rect x="0" y="18" width="3" height="1" />
+              <rect x="6" y="18" width="2" height="1" />
+              <rect x="11" y="18" width="3" height="1" />
+              <rect x="0" y="19" width="13" height="1" />
+            </svg>
+            <div class="footer-brand__text">
+              <span class="footer-brand__name">Boardtape</span>
+            </div>
+          </div>
+          <p class="footer-brand__desc">
+            Self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
+          </p>
+        </div>
+
+        <nav class="footer-col footer-col--first" aria-label="Product links">
+          <p class="footer-col__heading stamp">Product</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/">Overview</a></li>
+            <li><a class="footer-col__link" href="/compatibility/" aria-current="page">Compatibility</a></li>
+            <li><a class="footer-col__link" href="/compare/">Compare</a></li>
+            <li><a class="footer-col__link" href="/changelog/">Changelog</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resource links">
+          <p class="footer-col__heading stamp">Resources</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+                rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="/brand/">Brand &amp; Press Kit</a></li>
+            <li><a class="footer-col__link" href="/changelog/feed.xml">Atom Feed</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project links">
+          <p class="footer-col__heading stamp">Project</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                rel="noopener noreferrer"><span>Issues</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/releases" target="_blank"
+                rel="noopener noreferrer"><span>Releases</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/blob/main/LICENSE"
+                target="_blank" rel="noopener noreferrer"><span>AGPL-3.0-or-later</span><svg class="icon icon-arrow"
+                  width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75"
+                  aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-meta">0.1.0a1 Pre-Release · AGPL-3.0-or-later</p>
+        <p class="footer-colophon">
+          Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
+            rel="noopener noreferrer">Andrew Egenes</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>

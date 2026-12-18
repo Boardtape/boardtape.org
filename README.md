@@ -30,6 +30,20 @@ Security headers, strict CSP (`default-src 'self'`), and static asset caching ar
 
 Quick Start CLI snippets are intentionally deferred until Phase 1 ships. When ready, update the `#phase-1-quickstart` hardware bay panel in `public/index.html`. The copy-to-clipboard button behavior (`[data-copy]` in `public/assets/js/main.js`) is already wired and ready to reuse.
 
+## Pages & Automated Changelog
+
+- **Landing page:** [`public/index.html`](public/index.html) (`https://boardtape.org/`)
+- **Compatibility matrix:** [`public/compatibility/index.html`](public/compatibility/index.html) (`https://boardtape.org/compatibility/`)
+- **Stack comparison:** [`public/compare/index.html`](public/compare/index.html) (`https://boardtape.org/compare/`)
+- **Changelog & Atom feed:** [`public/changelog/index.html`](public/changelog/index.html) and [`public/changelog/feed.xml`](public/changelog/feed.xml), generated from [`data/changelog.json`](data/changelog.json):
+
+```sh
+python3 scripts/generate-changelog.py
+python3 scripts/generate-changelog.py --check
+```
+
+To sync merged PRs and releases automatically from `Boardtape/boardtape` (including PRs opened from Claude Code), follow [`docs/changelog-automation/SETUP.md`](docs/changelog-automation/SETUP.md).
+
 ## Licensing & Brand Identity
 
 - This static website repository is licensed under the **MIT License** ([`LICENSE`](LICENSE)).

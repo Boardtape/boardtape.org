@@ -27,15 +27,17 @@
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="Boardtape Changelog"
+    href="https://boardtape.org/changelog/feed.xml">
 
   <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
   <link rel="stylesheet" href="/assets/css/brand.css">
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 
 <body>
@@ -75,12 +77,14 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="#marks">Marks</a></li>
-          <li><a class="site-nav__link" href="#ecosystem">HA &amp; MA</a></li>
-          <li><a class="site-nav__link" href="#colors">Colors</a></li>
-          <li><a class="site-nav__link" href="#typography">Type</a></li>
-          <li><a class="site-nav__link" href="#copy">Copy</a></li>
-          <li><a class="site-nav__link" href="/">Home</a></li>
+          <li><a class="site-nav__link" href="/compatibility/">Compatibility</a></li>
+          <li><a class="site-nav__link" href="/compare/">Compare</a></li>
+          <li><a class="site-nav__link" href="/changelog/">Changelog</a></li>
+          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+              rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg></a></li>
         </ul>
       </nav>
 
@@ -972,49 +976,96 @@
   <!-- Full-Bleed Colophon & Footer -->
   <footer class="site-footer">
     <div class="band-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
-            aria-hidden="true">
-            <rect x="0" y="0" width="12" height="1" />
-            <rect x="0" y="1" width="14" height="1" />
-            <rect x="0" y="2" width="15" height="2" />
-            <rect x="0" y="4" width="5" height="2" />
-            <rect x="11" y="4" width="5" height="2" />
-            <rect x="0" y="7" width="5" height="1" />
-            <rect x="10" y="7" width="5" height="1" />
-            <rect x="0" y="8" width="14" height="1" />
-            <rect x="0" y="9" width="2" height="1" />
-            <rect x="12" y="9" width="2" height="1" />
-            <rect x="0" y="10" width="14" height="1" />
-            <rect x="0" y="11" width="15" height="1" />
-            <rect x="0" y="12" width="5" height="1" />
-            <rect x="11" y="12" width="5" height="1" />
-            <rect x="0" y="14" width="5" height="2" />
-            <rect x="11" y="14" width="5" height="2" />
-            <rect x="0" y="16" width="16" height="1" />
-            <rect x="0" y="17" width="15" height="1" />
-            <rect x="0" y="18" width="3" height="1" />
-            <rect x="6" y="18" width="2" height="1" />
-            <rect x="11" y="18" width="3" height="1" />
-            <rect x="0" y="19" width="13" height="1" />
-          </svg>
-          <div class="footer-brand__text">
-            <span class="footer-brand__name">Boardtape</span>
+      <div class="footer-sitemap">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+              aria-hidden="true">
+              <rect x="0" y="0" width="12" height="1" />
+              <rect x="0" y="1" width="14" height="1" />
+              <rect x="0" y="2" width="15" height="2" />
+              <rect x="0" y="4" width="5" height="2" />
+              <rect x="11" y="4" width="5" height="2" />
+              <rect x="0" y="7" width="5" height="1" />
+              <rect x="10" y="7" width="5" height="1" />
+              <rect x="0" y="8" width="14" height="1" />
+              <rect x="0" y="9" width="2" height="1" />
+              <rect x="12" y="9" width="2" height="1" />
+              <rect x="0" y="10" width="14" height="1" />
+              <rect x="0" y="11" width="15" height="1" />
+              <rect x="0" y="12" width="5" height="1" />
+              <rect x="11" y="12" width="5" height="1" />
+              <rect x="0" y="14" width="5" height="2" />
+              <rect x="11" y="14" width="5" height="2" />
+              <rect x="0" y="16" width="16" height="1" />
+              <rect x="0" y="17" width="15" height="1" />
+              <rect x="0" y="18" width="3" height="1" />
+              <rect x="6" y="18" width="2" height="1" />
+              <rect x="11" y="18" width="3" height="1" />
+              <rect x="0" y="19" width="13" height="1" />
+            </svg>
+            <div class="footer-brand__text">
+              <span class="footer-brand__name">Boardtape</span>
+            </div>
           </div>
+          <p class="footer-brand__desc">
+            Self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
+          </p>
         </div>
 
-        <nav class="footer-links" aria-label="Footer links">
-          <a href="/">Home</a>
-          <a href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/Boardtape/boardtape#readme" target="_blank" rel="noopener noreferrer">README</a>
-          <a href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
-            rel="noopener noreferrer">Docs</a>
-          <a href="https://github.com/Boardtape/boardtape/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href="https://github.com/Boardtape/boardtape/blob/main/LICENSE" target="_blank"
-            rel="noopener noreferrer">AGPL-3.0-or-later</a>
+        <nav class="footer-col footer-col--first" aria-label="Product links">
+          <p class="footer-col__heading stamp">Product</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/">Overview</a></li>
+            <li><a class="footer-col__link" href="/compatibility/">Compatibility</a></li>
+            <li><a class="footer-col__link" href="/compare/">Compare</a></li>
+            <li><a class="footer-col__link" href="/changelog/">Changelog</a></li>
+          </ul>
         </nav>
 
+        <nav class="footer-col" aria-label="Resource links">
+          <p class="footer-col__heading stamp">Resources</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+                rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="/brand/" aria-current="page">Brand &amp; Press Kit</a></li>
+            <li><a class="footer-col__link" href="/changelog/feed.xml">Atom Feed</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project links">
+          <p class="footer-col__heading stamp">Project</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                rel="noopener noreferrer"><span>Issues</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/releases" target="_blank"
+                rel="noopener noreferrer"><span>Releases</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/blob/main/LICENSE"
+                target="_blank" rel="noopener noreferrer"><span>AGPL-3.0-or-later</span><svg class="icon icon-arrow"
+                  width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75"
+                  aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-meta">0.1.0a1 Pre-Release · AGPL-3.0-or-later</p>
         <p class="footer-colophon">
           Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
             rel="noopener noreferrer">Andrew Egenes</a>

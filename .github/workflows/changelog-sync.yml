@@ -1,0 +1,73 @@
+name: Sync Changelog
+
+on:
+  repository_dispatch:
+    types:
+      - boardtape-changelog-updated
+      - boardtape-release-published
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: Open a pull request instead of pushing directly to main
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out boardtape.org
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Boardtape/boardtape CHANGELOG.md and regenerate outputs
+        run: |
+          python3 scripts/generate-changelog.py --sync-url
+          python3 scripts/generate-changelog.py --check
+
+      - name: Check for generated changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain -- data/changelog.json public/changelog/)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push directly to main
+        if: steps.diff.outputs.changed == 'true' && vars.CHANGELOG_OPEN_PR != 'true' && inputs.open_pr != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
+          git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
+          git push
+
+      - name: Open pull request with changelog update
+        if: steps.diff.outputs.changed == 'true' && (vars.CHANGELOG_OPEN_PR == 'true' || inputs.open_pr == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: changelog/sync-${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH_NAME"
+          git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
+          git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
+          git push origin "$BRANCH_NAME"
+          gh pr create \
+            --title "chore(changelog): sync highlights from Boardtape/boardtape" \
+            --body "Automated changelog sync generated from \`Boardtape/boardtape/CHANGELOG.md\` via \`scripts/generate-changelog.py --sync-url\`." \
+            --base main \
+            --head "$BRANCH_NAME"
