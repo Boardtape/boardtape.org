@@ -203,6 +203,48 @@ Bootstrap pre-release.
         self.assertIn("https://github.com/Boardtape/boardtape/blob/main/docs/a.md", html_1)
         ET.fromstring(xml_1)
 
+    def test_sync_release_markers_prerelease_and_stable(self) -> None:
+        template = (
+            "<li><!-- release:label -->stale<!-- /release:label --></li>\n"
+            "<span>Latest · <!-- release:version -->stale<!-- /release:version --></span>"
+        )
+        rc_data = {"entries": [self.by_id["release-0.2.0rc1"], self.by_id["release-0.1.0a1"]]}
+        rendered_rc = gen.sync_release_markers(template, rc_data, require_markers=True)
+        self.assertIn("<!-- release:label -->Pre-release 0.2.0rc1<!-- /release:label -->", rendered_rc)
+        self.assertIn("<!-- release:version -->0.2.0rc1<!-- /release:version -->", rendered_rc)
+
+        stable_with_unreleased = {
+            "entries": [self.by_id["unreleased"], self.by_id["release-1.0.0"], self.by_id["release-0.2.0rc1"]]
+        }
+        rendered_stable = gen.sync_release_markers(template, stable_with_unreleased, require_markers=True)
+        self.assertIn("<!-- release:label -->Release 1.0.0<!-- /release:label -->", rendered_stable)
+        self.assertIn("<!-- release:version -->1.0.0<!-- /release:version -->", rendered_stable)
+
+    def test_sync_release_markers_escapes_html_and_requires_markers(self) -> None:
+        template = (
+            "<!-- release:label -->old<!-- /release:label --> "
+            "<!-- release:version -->old<!-- /release:version -->"
+        )
+        xss_data = {
+            "entries": [
+                {
+                    "id": "release-bad",
+                    "date": "2026-12-19",
+                    "kind": "release",
+                    "version": "<script>1</script>",
+                    "prerelease": False,
+                    "title": "Bad",
+                }
+            ]
+        }
+        rendered = gen.sync_release_markers(template, xss_data, require_markers=True)
+        self.assertNotIn("<script>1</script>", rendered)
+        self.assertIn("<!-- release:version -->&lt;script&gt;1&lt;/script&gt;<!-- /release:version -->", rendered)
+        self.assertIn("<!-- release:label -->Release &lt;script&gt;1&lt;/script&gt;<!-- /release:label -->", rendered)
+
+        with self.assertRaises(ValueError):
+            gen.sync_release_markers("<html><body>No markers</body></html>", xss_data, require_markers=True)
+
 
 if __name__ == "__main__":
     unittest.main()

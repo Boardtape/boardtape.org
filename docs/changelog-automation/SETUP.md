@@ -1,6 +1,6 @@
 # Automated Changelog Sync Setup (`Boardtape/boardtape` -> `boardtape.org`)
 
-`Boardtape/boardtape/CHANGELOG.md` is the **single source of truth**. Whenever `CHANGELOG.md` changes on `main` or a release is published—plus on a daily scheduled safety run—`boardtape.org` fetches the public `raw.githubusercontent.com/Boardtape/boardtape/main/CHANGELOG.md` file (no token needed in `boardtape.org`), updates `data/changelog.json`, regenerates `public/changelog/index.html` and `public/changelog/feed.xml`, and opens or updates a pull request from `changelog/sync` against `main`.
+`Boardtape/boardtape/CHANGELOG.md` is the **single source of truth**. Whenever `CHANGELOG.md` changes on `main` or a release is published—plus on a daily scheduled safety run—`boardtape.org` fetches the public `raw.githubusercontent.com/Boardtape/boardtape/main/CHANGELOG.md` file (no token needed in `boardtape.org`), updates `data/changelog.json`, regenerates `public/changelog/index.html` and `public/changelog/feed.xml`, syncs `<!-- release:* -->` markers in `public/index.html`, and opens or updates a pull request from `changelog/sync` against `main`.
 
 ## Architecture
 
@@ -48,6 +48,7 @@ Because PRs opened using `GITHUB_TOKEN` do **not** trigger [`validate-changelog.
 - **PEP 440 versions & pre-releases**: Versions containing `a`, `b`, `rc`, or `dev` segments (e.g. `0.1.0a1`, `0.2.0rc1`) are automatically tagged as `Pre-release`.
 - **Highlights-only**: Only intro paragraphs and `### Highlights` bullets are shown on `boardtape.org/changelog/`. `### Internal`, `### Added`, `### Changed`, `### Fixed`, `### Removed`, `### Security`, and `### Known limitations` stay on GitHub and are linked via `https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#<anchor>` (plus per-tag `https://github.com/Boardtape/boardtape/releases/tag/v<version>`).
 - **`## [Unreleased]` gating**: Skipped unless `### Highlights` is present, in which case it appears labelled `Preview`.
+- **Homepage release markers**: `scripts/generate-changelog.py` also updates `<!-- release:version -->...<!-- /release:version -->` and `<!-- release:label -->...<!-- /release:label -->` markers in `public/index.html` (and verifies them under `--check`). `Unreleased` preview entries are ignored when choosing the latest release marker.
 - **Relative links & safety**: Relative Markdown links (e.g. `docs/adr/0006-open-interface-decisions.md`) rewrite to `https://github.com/Boardtape/boardtape/blob/main/<path>`, link reference definitions (`[0.1.0a1]: https://...`) are ignored, and raw HTML is escaped.
 
 ## Running Locally & Tests
