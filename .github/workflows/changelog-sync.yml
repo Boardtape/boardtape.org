@@ -47,7 +47,7 @@ jobs:
       - name: Check for generated changes
         id: diff
         run: |
-          if [ -n "$(git status --porcelain -- data/changelog.json public/changelog/)" ]; then
+          if [ -n "$(git status --porcelain -- data/changelog.json public/changelog/ public/index.html)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -61,7 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B changelog/sync
-          git add data/changelog.json public/changelog/index.html public/changelog/feed.xml
+          git add data/changelog.json public/changelog/index.html public/changelog/feed.xml public/index.html
           git commit -m "chore(changelog): sync highlights from Boardtape/boardtape"
           gh auth setup-git
           needs_push=true

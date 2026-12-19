@@ -20,11 +20,17 @@ DATA_PATH = ROOT / "data" / "changelog.json"
 OUT_DIR = ROOT / "public" / "changelog"
 OUT_HTML = OUT_DIR / "index.html"
 OUT_FEED = OUT_DIR / "feed.xml"
+SITE_INDEX_HTML = ROOT / "public" / "index.html"
 
 DEFAULT_CHANGELOG_URL = "https://raw.githubusercontent.com/Boardtape/boardtape/main/CHANGELOG.md"
 REPO_BLOB_BASE = "https://github.com/Boardtape/boardtape/blob/main/"
 REPO_CHANGELOG_BLOB = "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md"
 RELEASE_TAG_BASE = "https://github.com/Boardtape/boardtape/releases/tag/v"
+
+RELEASE_MARKER_RE = re.compile(
+    r"(<!--\s*release:(version|label)\s*-->)(.*?)(<!--\s*/release:\2\s*-->)",
+    re.DOTALL,
+)
 
 LINK_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*\S+")
 PEP440_RE = re.compile(
@@ -512,12 +518,38 @@ def render_entry_html(entry: dict[str, Any]) -> str:
             </article>"""
 
 
+def get_latest_release_info(data: dict[str, Any]) -> tuple[str, str, bool]:
+    """Return (version, status, is_prerelease) for the newest release entry."""
+    entries = sort_entries([normalize_entry(e) for e in data.get("entries", [])])
+    latest_release = next((e for e in entries if e["kind"] == "release" and e.get("version")), None)
+    if not latest_release:
+        return ("0.1.0a1", "Pre-release", True)
+    is_prerelease = bool(latest_release["prerelease"])
+    status = "Pre-release" if is_prerelease else "Release"
+    return (latest_release["version"], status, is_prerelease)
+
+
+def sync_release_markers(html_text: str, data: dict[str, Any], *, require_markers: bool = False) -> str:
+    """Replace <!-- release:version --> and <!-- release:label --> marker contents."""
+    version, _, is_prerelease = get_latest_release_info(data)
+    values = {
+        "version": html.escape(version, quote=True),
+        "label": html.escape(f"Pre-release {version}" if is_prerelease else f"Release {version}", quote=True),
+    }
+
+    def _replace(match: re.Match[str]) -> str:
+        return f"{match.group(1)}{values[match.group(2)]}{match.group(4)}"
+
+    updated, count = RELEASE_MARKER_RE.subn(_replace, html_text)
+    if require_markers and count == 0:
+        raise ValueError("No <!-- release:* --> markers found in target HTML.")
+    return updated
+
+
 def render_html(data: dict[str, Any]) -> str:
     """Render the full /changelog/index.html static page."""
     entries = sort_entries([normalize_entry(e) for e in data.get("entries", [])])
-    latest_release = next((e for e in entries if e["kind"] == "release" and e.get("version")), None)
-    latest_version = latest_release["version"] if latest_release else "0.1.0a1"
-    latest_status = "Pre-release" if (latest_release and latest_release["prerelease"]) else "Release"
+    latest_version, latest_status, _ = get_latest_release_info(data)
     latest_date = next((e["date"] for e in entries if e.get("date")), "2026-12-05")
     entry_count = len(entries)
     count_label = f"{entry_count} {'entry' if entry_count == 1 else 'entries'}"
@@ -905,7 +937,7 @@ def render_html(data: dict[str, Any]) -> str:
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-meta">0.1.0a1 Pre-Release · AGPL-3.0-or-later</p>
+        <p class="footer-meta">Open Source · AGPL-3.0-or-later</p>
         <p class="footer-colophon">
           Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
             rel="noopener noreferrer">Andrew Egenes</a>
@@ -1018,19 +1050,25 @@ def save_data(data: dict[str, Any], path: Path = DATA_PATH) -> None:
 
 
 def write_outputs(data: dict[str, Any]) -> None:
-    """Write rendered changelog HTML and Atom XML files."""
+    """Write rendered changelog HTML, Atom XML, and synced homepage release markers."""
     out_dir = ensure_repo_path(OUT_DIR)
     out_html = ensure_repo_path(OUT_HTML)
     out_feed = ensure_repo_path(OUT_FEED)
+    index_path = ensure_repo_path(SITE_INDEX_HTML)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_html.write_text(render_html(data), encoding="utf-8")
     out_feed.write_text(render_atom_feed(data), encoding="utf-8")
+    index_html = index_path.read_text(encoding="utf-8")
+    updated_index = sync_release_markers(index_html, data, require_markers=True)
+    if updated_index != index_html:
+        index_path.write_text(updated_index, encoding="utf-8")
 
 
 def check_outputs(data: dict[str, Any]) -> int:
-    """Verify generated HTML and Atom XML match data/changelog.json."""
+    """Verify generated HTML, Atom XML, and homepage release markers match data/changelog.json."""
     out_html = ensure_repo_path(OUT_HTML)
     out_feed = ensure_repo_path(OUT_FEED)
+    index_path = ensure_repo_path(SITE_INDEX_HTML)
     expected_html = render_html(data)
     expected_feed = render_atom_feed(data)
 
@@ -1039,6 +1077,17 @@ def check_outputs(data: dict[str, Any]) -> int:
         mismatches.append(str(out_html.relative_to(ROOT)))
     if not out_feed.exists() or out_feed.read_text(encoding="utf-8") != expected_feed:
         mismatches.append(str(out_feed.relative_to(ROOT)))
+    if not index_path.exists():
+        mismatches.append(str(index_path.relative_to(ROOT)))
+    else:
+        current_index = index_path.read_text(encoding="utf-8")
+        try:
+            expected_index = sync_release_markers(current_index, data, require_markers=True)
+        except ValueError:
+            mismatches.append(str(index_path.relative_to(ROOT)))
+        else:
+            if current_index != expected_index:
+                mismatches.append(str(index_path.relative_to(ROOT)))
 
     if mismatches:
         print(
@@ -1105,7 +1154,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     write_outputs(data)
-    print(f"Generated {OUT_HTML.relative_to(ROOT)} and {OUT_FEED.relative_to(ROOT)}.")
+    print(
+        f"Generated {OUT_HTML.relative_to(ROOT)}, {OUT_FEED.relative_to(ROOT)}, "
+        f"and synced {SITE_INDEX_HTML.relative_to(ROOT)}."
+    )
     return 0
 
 
