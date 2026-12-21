@@ -5,11 +5,20 @@
   <subtitle>Release highlights and milestones for Boardtape.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://boardtape.org/changelog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://boardtape.org/changelog/" />
-  <updated>2026-12-19T00:00:00Z</updated>
+  <updated>2026-12-21T00:00:00Z</updated>
   <author>
     <name>Boardtape</name>
     <uri>https://boardtape.org</uri>
   </author>
+  <entry>
+    <id>https://boardtape.org/changelog/#release-0.1.0a3</id>
+    <title>v0.1.0a3 (Pre-release) — Boardtape 0.1.0a3</title>
+    <updated>2026-12-21T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a3---2026-12-21" />
+    <category term="Pre-release" />
+    <summary>Boardtape now gives your sets their tracklists: chapters with artist and title, from YouTube, from 1001tracklists or from a CUE file, and an editor to correct them. It also follows playlists and channels by itself, imports files you already have, and tells Music Assistant or another media server when something new is ready. It is still an alpha for trying out on a network you trust, not for real use.</summary>
+    <content type="html">&lt;p&gt;Boardtape now gives your sets their tracklists: chapters with artist and title, from YouTube, from 1001tracklists or from a CUE file, and an editor to correct them. It also follows playlists and channels by itself, imports files you already have, and tells Music Assistant or another media server when something new is ready. It is still an alpha for trying out on a network you trust, not for real use.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Get chapters and a &lt;code&gt;.cue&lt;/code&gt; file for a set from YouTube&amp;#x27;s own chapters or its description, from 1001tracklists with one click of the bookmarklet, or from a CUE file, and correct them in the new chapter editor.&lt;/li&gt;&lt;li&gt;Subscribe to a YouTube playlist or channel, and new recordings are added on the schedule you choose.&lt;/li&gt;&lt;li&gt;Music Assistant picks up a new set by itself, and Jellyfin, Plex, Navidrome or your own scripts can be told through a webhook. In this alpha, you set these up through the API.&lt;/li&gt;&lt;li&gt;Import &lt;code&gt;.m4a&lt;/code&gt; files that you downloaded earlier with yt-dlp; the originals are only read.&lt;/li&gt;&lt;li&gt;Edit a set&amp;#x27;s title, performer, date and cover, check and repair its published files, and delete it to a trash that keeps it for 30 days.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a3---2026-12-21"&gt;Read full technical notes in CHANGELOG.md&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>https://boardtape.org/changelog/#release-0.1.0a2</id>
     <title>v0.1.0a2 (Pre-release) — Boardtape 0.1.0a2</title>

@@ -5,6 +5,28 @@
   "site_url": "https://boardtape.org",
   "entries": [
     {
+      "id": "release-0.1.0a3",
+      "date": "2026-12-21",
+      "kind": "release",
+      "version": "0.1.0a3",
+      "prerelease": true,
+      "preview": false,
+      "title": "Boardtape 0.1.0a3",
+      "summary_paragraphs": [
+        "Boardtape now gives your sets their tracklists: chapters with artist and title, from YouTube, from 1001tracklists or from a CUE file, and an editor to correct them. It also follows playlists and channels by itself, imports files you already have, and tells Music Assistant or another media server when something new is ready. It is still an alpha for trying out on a network you trust, not for real use."
+      ],
+      "summary": "Boardtape now gives your sets their tracklists: chapters with artist and title, from YouTube, from 1001tracklists or from a CUE file, and an editor to correct them. It also follows playlists and channels by itself, imports files you already have, and tells Music Assistant or another media server when something new is ready. It is still an alpha for trying out on a network you trust, not for real use.",
+      "highlights": [
+        "Get chapters and a `.cue` file for a set from YouTube's own chapters or its description, from 1001tracklists with one click of the bookmarklet, or from a CUE file, and correct them in the new chapter editor.",
+        "Subscribe to a YouTube playlist or channel, and new recordings are added on the schedule you choose.",
+        "Music Assistant picks up a new set by itself, and Jellyfin, Plex, Navidrome or your own scripts can be told through a webhook. In this alpha, you set these up through the API.",
+        "Import `.m4a` files that you downloaded earlier with yt-dlp; the originals are only read.",
+        "Edit a set's title, performer, date and cover, check and repair its published files, and delete it to a trash that keeps it for 30 days."
+      ],
+      "changelog_url": "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a3---2026-12-21",
+      "release_url": "https://github.com/Boardtape/boardtape/releases/tag/v0.1.0a3"
+    },
+    {
       "id": "release-0.1.0a2",
       "date": "2026-12-19",
       "kind": "release",

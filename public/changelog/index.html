@@ -153,7 +153,7 @@
               </div>
 
               <ul class="hero__meta-strip" aria-label="Changelog telemetry">
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · 0.1.0a2</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · 0.1.0a3</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Pre-release</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Atom 1.0 Feed</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Synced from CHANGELOG.md</li>
@@ -167,19 +167,19 @@
                     <span class="specimen__led" aria-hidden="true"></span>
                     Build Telemetry
                   </span>
-                  <span>Updated 2026-12-19</span>
+                  <span>Updated 2026-12-21</span>
                 </div>
 
                 <div class="manifest-rows">
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">01 // Version</span>
-                    <span class="manifest-row__val">0.1.0a2 (Pre-release)</span>
+                    <span class="manifest-row__val">0.1.0a3 (Pre-release)</span>
                     <span class="manifest-row__count stamp">Latest</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">02 // Entries</span>
                     <span class="manifest-row__val">Synced release highlights</span>
-                    <span class="manifest-row__count stamp">2 entries</span>
+                    <span class="manifest-row__count stamp">3 entries</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">03 // Feed</span>
@@ -230,10 +230,35 @@
               <button type="button" class="filter-btn" data-filter="prerelease" aria-pressed="false">Pre-releases</button>
               <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">Preview</button>
             </div>
-            <span class="filter-bar__meta stamp" data-filter-count>2 shown</span>
+            <span class="filter-bar__meta stamp" data-filter-count>3 shown</span>
           </div>
 
           <div id="changelog-list" class="changelog-list">
+            <article id="release-0.1.0a3" class="changelog-entry" data-filter-item data-filter-tags="release prerelease">
+              <div class="changelog-entry__rail">
+                <time class="changelog-entry__date mono" datetime="2026-12-21">2026-12-21</time>
+                <span class="changelog-entry__version stamp">v0.1.0a3</span>
+                <span class="changelog-entry__kind stamp">Pre-release</span>
+              </div>
+              <div class="changelog-entry__body">
+                <div class="changelog-entry__meta">
+                  <span class="changelog-tag changelog-tag--Pre-release stamp">Pre-release</span>
+                </div>
+                <h3 class="changelog-entry__title">Boardtape 0.1.0a3</h3>
+                <p class="changelog-entry__summary">Boardtape now gives your sets their tracklists: chapters with artist and title, from YouTube, from 1001tracklists or from a CUE file, and an editor to correct them. It also follows playlists and channels by itself, imports files you already have, and tells Music Assistant or another media server when something new is ready. It is still an alpha for trying out on a network you trust, not for real use.</p>
+                <ul class="changelog-highlights">
+                  <li>Get chapters and a <code>.cue</code> file for a set from YouTube&#x27;s own chapters or its description, from 1001tracklists with one click of the bookmarklet, or from a CUE file, and correct them in the new chapter editor.</li>
+                  <li>Subscribe to a YouTube playlist or channel, and new recordings are added on the schedule you choose.</li>
+                  <li>Music Assistant picks up a new set by itself, and Jellyfin, Plex, Navidrome or your own scripts can be told through a webhook. In this alpha, you set these up through the API.</li>
+                  <li>Import <code>.m4a</code> files that you downloaded earlier with yt-dlp; the originals are only read.</li>
+                  <li>Edit a set&#x27;s title, performer, date and cover, check and repair its published files, and delete it to a trash that keeps it for 30 days.</li>
+                </ul>
+                <div class="changelog-entry__links">
+                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010a3---2026-12-21" target="_blank" rel="noopener noreferrer"><span>Full Changelog (CHANGELOG.md)</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
+                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/releases/tag/v0.1.0a3" target="_blank" rel="noopener noreferrer"><span>GitHub Release</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
+                </div>
+              </div>
+            </article>
             <article id="release-0.1.0a2" class="changelog-entry" data-filter-item data-filter-tags="release prerelease">
               <div class="changelog-entry__rail">
                 <time class="changelog-entry__date mono" datetime="2026-12-19">2026-12-19</time>
