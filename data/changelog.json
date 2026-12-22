@@ -5,6 +5,28 @@
   "site_url": "https://boardtape.org",
   "entries": [
     {
+      "id": "release-0.1.0b1",
+      "date": "2026-12-22",
+      "kind": "release",
+      "version": "0.1.0b1",
+      "prerelease": true,
+      "preview": false,
+      "title": "Boardtape 0.1.0b1",
+      "summary_paragraphs": [
+        "This beta brings the Settings screen, which sets up libraries, players, the YouTube source and plugins without the API, and Boardtape inside Home Assistant, beside Music Assistant. It is a beta for testing on a network you trust. Its database schema is the one later releases upgrade from, so a database from `0.1.0a2` or `0.1.0a3` is not kept."
+      ],
+      "summary": "This beta brings the Settings screen, which sets up libraries, players, the YouTube source and plugins without the API, and Boardtape inside Home Assistant, beside Music Assistant. It is a beta for testing on a network you trust. Its database schema is the one later releases upgrade from, so a database from `0.1.0a2` or `0.1.0a3` is not kept.",
+      "highlights": [
+        "Set up everything on the Settings screen: libraries and their layouts, players such as Music Assistant, the YouTube source with its cookies or a proxy, any plugin, the bookmarklet, your password and your API keys.",
+        "Run Boardtape inside Home Assistant: it finds Music Assistant, offers Home Assistant's media folder for its first library, looks like Home Assistant, and the bookmarklet works through it.",
+        "When YouTube changes faster than Boardtape, update yt-dlp from Settings without waiting for a new release.",
+        "See what is wrong, and what to do about it, in Settings' diagnostics report or with `boardtape doctor`.",
+        "Downloads check for free space before they start, emptied folders are tidied away, and the Archive can be sorted by the date a set was performed."
+      ],
+      "changelog_url": "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010b1---2026-12-22",
+      "release_url": "https://github.com/Boardtape/boardtape/releases/tag/v0.1.0b1"
+    },
+    {
       "id": "release-0.1.0a3",
       "date": "2026-12-21",
       "kind": "release",
