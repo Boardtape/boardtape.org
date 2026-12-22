@@ -3,3 +3,5 @@ Thumbs.db
 *.log
 .impeccable/
 .wrangler/
+__pycache__/
+*.py[cod]
