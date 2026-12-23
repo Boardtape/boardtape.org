@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BOARDTAPE.ORG: SUBPAGE LAYOUTS (/compatibility, /compare, /changelog)
+   BOARDTAPE.ORG: SUBPAGE LAYOUTS (/compatibility, /compare, /changelog, /privacy, /legal)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -678,4 +678,29 @@
     border-right: 0;
     border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
   }
+}
+
+/* --------------------------------------------------------------------------
+   6. LEGAL & PRIVACY PROSE / FOOTER HELPERS
+   -------------------------------------------------------------------------- */
+
+.arch-row__body + .arch-row__body {
+  margin-top: var(--space-3);
+}
+
+.inline-link {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inline-link:hover {
+  color: var(--accent);
+}
+
+.footer-colophon__link[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 700;
 }
