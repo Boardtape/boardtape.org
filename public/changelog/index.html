@@ -153,7 +153,7 @@
               </div>
 
               <ul class="hero__meta-strip" aria-label="Changelog telemetry">
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · 0.1.0b1</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Latest · 0.1.0rc1</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Pre-release</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Atom 1.0 Feed</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Synced from CHANGELOG.md</li>
@@ -167,19 +167,19 @@
                     <span class="specimen__led" aria-hidden="true"></span>
                     Build Telemetry
                   </span>
-                  <span>Updated 2026-12-22</span>
+                  <span>Updated 2026-12-23</span>
                 </div>
 
                 <div class="manifest-rows">
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">01 // Version</span>
-                    <span class="manifest-row__val">0.1.0b1 (Pre-release)</span>
+                    <span class="manifest-row__val">0.1.0rc1 (Pre-release)</span>
                     <span class="manifest-row__count stamp">Latest</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">02 // Entries</span>
                     <span class="manifest-row__val">Synced release highlights</span>
-                    <span class="manifest-row__count stamp">4 entries</span>
+                    <span class="manifest-row__count stamp">5 entries</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">03 // Feed</span>
@@ -230,10 +230,35 @@
               <button type="button" class="filter-btn" data-filter="prerelease" aria-pressed="false">Pre-releases</button>
               <button type="button" class="filter-btn" data-filter="unreleased" aria-pressed="false">Preview</button>
             </div>
-            <span class="filter-bar__meta stamp" data-filter-count>4 shown</span>
+            <span class="filter-bar__meta stamp" data-filter-count>5 shown</span>
           </div>
 
           <div id="changelog-list" class="changelog-list">
+            <article id="release-0.1.0rc1" class="changelog-entry" data-filter-item data-filter-tags="release prerelease">
+              <div class="changelog-entry__rail">
+                <time class="changelog-entry__date mono" datetime="2026-12-23">2026-12-23</time>
+                <span class="changelog-entry__version stamp">v0.1.0rc1</span>
+                <span class="changelog-entry__kind stamp">Pre-release</span>
+              </div>
+              <div class="changelog-entry__body">
+                <div class="changelog-entry__meta">
+                  <span class="changelog-tag changelog-tag--Pre-release stamp">Pre-release</span>
+                </div>
+                <h3 class="changelog-entry__title">Boardtape 0.1.0rc1</h3>
+                <p class="changelog-entry__summary">This release candidate is what <code>0.1.0</code> will be unless testing finds a problem. Since <code>0.1.0b1</code>, a set restored from a backup is downloaded again by itself when it next changes, the UI works alike in Chrome, Firefox and Safari on phones and desktops, and a recording larger than Boardtape&#x27;s memory is processed safely on a slow disk. It is for testing on a network you trust: please try it, and report what you find.</p>
+                <ul class="changelog-highlights">
+                  <li>After you restore a backup, Boardtape downloads a set&#x27;s audio again by itself the first time a change needs it, instead of asking you to choose <em>Download again</em>.</li>
+                  <li>The UI works alike in Chrome, Firefox and Safari, at desktop width and on a phone: links and buttons can be pressed across their whole target, and long titles no longer widen the page.</li>
+                  <li>A recording larger than the memory Boardtape is given is processed without running out of memory, even on a slow disk.</li>
+                  <li>The README covers every way to install Boardtape and what to do after, and a new troubleshooting page explains every error a job can end with.</li>
+                  <li>The image and the Home Assistant app now carry the licence notices of the libraries compiled into what they ship, and say what could not be established.</li>
+                </ul>
+                <div class="changelog-entry__links">
+                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010rc1---2026-12-23" target="_blank" rel="noopener noreferrer"><span>Full Changelog (CHANGELOG.md)</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
+                  <a class="changelog-entry__link" href="https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc1" target="_blank" rel="noopener noreferrer"><span>GitHub Release</span><svg class="icon icon-arrow" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg></a>
+                </div>
+              </div>
+            </article>
             <article id="release-0.1.0b1" class="changelog-entry" data-filter-item data-filter-tags="release prerelease">
               <div class="changelog-entry__rail">
                 <time class="changelog-entry__date mono" datetime="2026-12-22">2026-12-22</time>
