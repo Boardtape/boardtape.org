@@ -593,8 +593,8 @@ def render_html(data: dict[str, Any]) -> str:
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=3">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=6">
   <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 
@@ -709,18 +709,15 @@ def render_html(data: dict[str, Any]) -> str:
                   </div>
                 </div>
 
-                <div class="specimen__readout">
+                <div class="specimen__readout specimen__readout--action">
                   <div>
                     <span class="readout-cell__key stamp">Feed Endpoint</span>
                     <span class="readout-cell__val mono">https://boardtape.org/changelog/feed.xml</span>
                   </div>
-                  <div>
-                    <span class="readout-cell__key stamp">Copy URL</span>
-                    <button type="button" class="copy-btn copy-btn--light"
-                      data-copy="https://boardtape.org/changelog/feed.xml" aria-label="Copy Atom feed URL">
-                      <span class="copy-btn__text">Copy Feed URL</span>
-                    </button>
-                  </div>
+                  <button type="button" class="copy-btn copy-btn--light"
+                    data-copy="https://boardtape.org/changelog/feed.xml" aria-label="Copy Atom feed URL">
+                    <span class="copy-btn__text">Copy Feed URL</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -939,7 +936,8 @@ def render_html(data: dict[str, Any]) -> str:
       <div class="footer-bottom">
         <p class="footer-meta">Open Source · <a class="footer-colophon__link"
             href="https://github.com/Boardtape/boardtape/blob/main/LICENSE" target="_blank"
-            rel="noopener noreferrer">AGPL-3.0-or-later</a></p>
+            rel="noopener noreferrer">AGPL-3.0-or-later</a> · <a class="footer-colophon__link"
+            href="/privacy/">Privacy</a> · <a class="footer-colophon__link" href="/legal/">Legal</a></p>
         <p class="footer-colophon">
           Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
             rel="noopener noreferrer">Andrew Egenes</a>

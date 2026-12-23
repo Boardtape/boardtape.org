@@ -35,6 +35,8 @@ Quick Start CLI snippets are intentionally deferred until Phase 1 ships. When re
 - **Landing page:** [`public/index.html`](public/index.html) (`https://boardtape.org/`)
 - **Compatibility matrix:** [`public/compatibility/index.html`](public/compatibility/index.html) (`https://boardtape.org/compatibility/`)
 - **Stack comparison:** [`public/compare/index.html`](public/compare/index.html) (`https://boardtape.org/compare/`)
+- **Privacy notice:** [`public/privacy/index.html`](public/privacy/index.html) (`https://boardtape.org/privacy/`)
+- **Legal & notices:** [`public/legal/index.html`](public/legal/index.html) (`https://boardtape.org/legal/`)
 - **Changelog & Atom feed:** [`public/changelog/index.html`](public/changelog/index.html) and [`public/changelog/feed.xml`](public/changelog/feed.xml), generated from [`data/changelog.json`](data/changelog.json):
 
 ```sh
