@@ -35,7 +35,7 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
   <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 
@@ -310,87 +310,176 @@
             </p>
           </div>
 
-          <ol class="signal-bus">
-            <li class="signal-stage">
-              <div class="signal-stage__head">
-                <span class="signal-stage__step stamp">
-                  <span class="signal-stage__num">01</span>
-                  <span>Ingest</span>
-                </span>
-                <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
-                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M2 7H12M8 3L12 7L8 11" />
-                </svg>
-              </div>
-              <h3 class="signal-stage__title">Bring sources, local libraries, and tracklists</h3>
-              <p class="signal-stage__body">
-                Subscribe to YouTube playlists and channels or add single URLs (YouTube is the first source plugin; more
-                follow), point <code>import-dir</code> at an existing library on your NAS, and bring in tracklists from
-                1001tracklists with the bookmarklet.
-              </p>
-              <p class="signal-stage__io mono">IN: SOURCES + IMPORT-DIR + BOOKMARKLET</p>
-            </li>
+          <figure class="pipeline-diagram" aria-labelledby="pipeline-caption">
+            <figcaption id="pipeline-caption" class="sr-only">
+              Boardtape ingestion pipeline in three stages: inputs (YouTube URLs and subscriptions, local folders via
+              import-dir, or tracklists), durable processing (Download, Probe, Chapter Plan, Renditions, and atomic
+              Publish, with import-dir entering at Probe and new or edited tracklists re-entering at Chapter Plan), and
+              delivery (your library folder, Music Assistant, and webhooks).
+            </figcaption>
 
-            <li class="signal-stage">
-              <div class="signal-stage__head">
-                <span class="signal-stage__step stamp">
-                  <span class="signal-stage__num">02</span>
-                  <span>Structure</span>
-                </span>
-                <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
-                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M2 7H12M8 3L12 7L8 11" />
-                </svg>
-              </div>
-              <h3 class="signal-stage__title">Plan chapters and CUE markers</h3>
-              <p class="signal-stage__body">
-                Plan chapters from imported tracklists, YouTube chapters, and description timestamps: <code>w/</code>
-                rows
-                merge into one chapter and unusable rows are kept as <code>REM SKIPPED</code>. Plugins will be able to
-                add sources and setlist providers once <code>boardtape-sdk</code> settles.
-              </p>
-              <p class="signal-stage__io mono">OUT: CUE + CHAPTER PLAN</p>
-            </li>
+            <div class="pipeline-diagram__topbar stamp">
+              <span class="pipeline-diagram__badge">
+                <span class="pipeline-diagram__led" aria-hidden="true"></span>
+                <span>Pipeline // Ingest to Media Server</span>
+              </span>
+              <span>Durable Jobs · Atomic Publish</span>
+            </div>
 
-            <li class="signal-stage">
-              <div class="signal-stage__head">
-                <span class="signal-stage__step stamp">
-                  <span class="signal-stage__num">03</span>
-                  <span>Publish</span>
-                </span>
-                <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
-                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M2 7H12M8 3L12 7L8 11" />
-                </svg>
-              </div>
-              <h3 class="signal-stage__title">Write clean library files</h3>
-              <p class="signal-stage__body">
-                Boardtape publishes each recording into a library layout you choose, with embedded chapters, a
-                <code>.cue</code> sidecar, normalised tags and cover art. Files appear only by atomic rename, and
-                unchanged files are never rewritten.
-              </p>
-              <p class="signal-stage__io mono">OUT: LIBRARY FILES</p>
-            </li>
+            <div class="pipeline-grid">
+              <!-- Column 01: Drop It In -->
+              <section class="pipeline-col" aria-labelledby="pipe-col-1">
+                <div class="pipeline-col__head">
+                  <h3 id="pipe-col-1" class="pipeline-col__title stamp">01 // Drop It In</h3>
+                  <svg class="icon pipeline-col__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2 7H12M8 3L12 7L8 11" />
+                  </svg>
+                </div>
 
-            <li class="signal-stage">
-              <div class="signal-stage__head">
-                <span class="signal-stage__step stamp">
-                  <span class="signal-stage__num">04</span>
-                  <span>Refresh</span>
-                </span>
-                <svg class="icon signal-stage__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
-                  stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <rect x="3" y="3" width="8" height="8" fill="currentColor" stroke="none" />
+                <ul class="pipeline-list">
+                  <li class="pipeline-item">
+                    <strong class="pipeline-item__title">Paste a YouTube link or subscribe</strong>
+                    <span class="pipeline-item__desc">Playlists, channels, or single URLs, cookie-free by
+                      default.</span>
+                  </li>
+                  <li class="pipeline-item">
+                    <strong class="pipeline-item__title">Point at an existing folder</strong>
+                    <span class="pipeline-item__desc"><code>import-dir</code> scans existing local recordings; originals
+                      stay untouched.</span>
+                  </li>
+                  <li class="pipeline-item pipeline-item--accent">
+                    <strong class="pipeline-item__title">
+                      <span class="pipeline-item__dot" aria-hidden="true"></span>
+                      <span>Attach a tracklist anytime</span>
+                    </strong>
+                    <span class="pipeline-item__desc">1001tracklists bookmarklet, CUE/JSON file, or YouTube chapters
+                      &amp; description timestamps.</span>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- Column 02: Boardtape Builds The Archive -->
+              <section class="pipeline-col pipeline-col--core" aria-labelledby="pipe-col-2">
+                <div class="pipeline-col__head pipeline-col__head--accent">
+                  <h3 id="pipe-col-2" class="pipeline-col__title stamp">02 // Boardtape Builds The Archive</h3>
+                  <svg class="icon pipeline-col__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2 7H12M8 3L12 7L8 11" />
+                  </svg>
+                </div>
+
+                <div class="pipeline-col__body">
+                  <ol class="pipeline-steps" aria-label="Durable job sequence">
+                    <li class="pipeline-step">
+                      <span class="pipeline-step__num mono">01</span>
+                      <span class="pipeline-step__name">Download</span>
+                    </li>
+                    <li class="pipeline-step">
+                      <span class="pipeline-step__num mono">02</span>
+                      <span class="pipeline-step__name">Probe</span>
+                    </li>
+                    <li class="pipeline-step pipeline-step--accent">
+                      <span class="pipeline-step__num mono">03</span>
+                      <span class="pipeline-step__name">Chapter Plan</span>
+                    </li>
+                    <li class="pipeline-step">
+                      <span class="pipeline-step__num mono">04</span>
+                      <span class="pipeline-step__name">Renditions</span>
+                    </li>
+                    <li class="pipeline-step pipeline-step--ok">
+                      <span class="pipeline-step__num mono">05</span>
+                      <span class="pipeline-step__name">Publish</span>
+                    </li>
+                  </ol>
+
+                  <ul class="pipeline-shortcuts" aria-label="Entry shortcuts and republish paths">
+                    <li class="pipeline-shortcut">
+                      <span class="pipeline-shortcut__head stamp">
+                        <span>import-dir</span>
+                        <svg class="pipeline-shortcut__arrow" width="12" height="10" viewBox="0 0 12 10" fill="none"
+                          stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>02 Probe</span>
+                      </span>
+                      <span class="pipeline-shortcut__text">Skips download; original recordings are only ever
+                        read.</span>
+                    </li>
+                    <li class="pipeline-shortcut pipeline-shortcut--accent">
+                      <span class="pipeline-shortcut__head stamp">
+                        <span>Tracklist / edit</span>
+                        <svg class="pipeline-shortcut__arrow" width="12" height="10" viewBox="0 0 12 10" fill="none"
+                          stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>03 Chapter Plan</span>
+                      </span>
+                      <span class="pipeline-shortcut__text">Merges <code>w/</code> rows, keeps
+                        <code>REM SKIPPED</code>, and rewrites only changed files.</span>
+                    </li>
+                  </ul>
+
+                  <div class="pipeline-tape-wrap">
+                    <span class="pipeline-tape-label stamp">Console Tape // One Archived Recording</span>
+                    <div class="pipeline-tape" role="list" aria-label="Output components for one archived recording">
+                      <div class="pipeline-tape__cell" role="listitem">
+                        <span class="pipeline-tape__num mono">01 / .M4A</span>
+                        <strong class="pipeline-tape__val">Audio</strong>
+                      </div>
+                      <div class="pipeline-tape__cell pipeline-tape__cell--accent" role="listitem">
+                        <span class="pipeline-tape__num mono">02 / MP4</span>
+                        <strong class="pipeline-tape__val">Chapters</strong>
+                      </div>
+                      <div class="pipeline-tape__cell pipeline-tape__cell--accent" role="listitem">
+                        <span class="pipeline-tape__num mono">03 / .CUE</span>
+                        <strong class="pipeline-tape__val">Sidecar</strong>
+                      </div>
+                      <div class="pipeline-tape__cell" role="listitem">
+                        <span class="pipeline-tape__num mono">04 / COVER</span>
+                        <strong class="pipeline-tape__val">Tags &amp; Art</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Column 03: Ready To Play -->
+              <section class="pipeline-col" aria-labelledby="pipe-col-3">
+                <div class="pipeline-col__head">
+                  <h3 id="pipe-col-3" class="pipeline-col__title stamp pipeline-col__title--ok">03 // Ready To Play</h3>
+                  <span class="pipeline-col__led" aria-hidden="true"></span>
+                </div>
+
+                <ul class="pipeline-list">
+                  <li class="pipeline-item pipeline-item--ok">
+                    <strong class="pipeline-item__title">Your <code>/library</code> folder</strong>
+                    <span class="pipeline-item__desc">Clean folders in a layout you control; library marker checked
+                      before every write.</span>
+                  </li>
+                  <li class="pipeline-item">
+                    <strong class="pipeline-item__title">Music Assistant</strong>
+                    <span class="pipeline-item__desc">Instant scoped rescan of only the Boardtape library
+                      folder.</span>
+                  </li>
+                  <li class="pipeline-item">
+                    <strong class="pipeline-item__title">Jellyfin, Plex, Navidrome &amp; Home Assistant</strong>
+                    <span class="pipeline-item__desc">Signed JSON or templated webhook refresh; a notification failure
+                      never fails a publish.</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <div class="pipeline-diagram__footer mono">
+              <span class="pipeline-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 7.5L5.5 11L12 3.5" />
                 </svg>
-              </div>
-              <h3 class="signal-stage__title">Refresh your players</h3>
-              <p class="signal-stage__body">
-                Your media server reads the library folder. Boardtape tells Music Assistant to rescan, and can call a
-                webhook for Jellyfin, Plex, Navidrome or Home Assistant.
-              </p>
-              <p class="signal-stage__io mono">NOTIFY: MUSIC ASSISTANT + WEBHOOKS</p>
-            </li>
-          </ol>
+              </span>
+              <span>Atomic rename only · Unchanged files never rewritten · Each step retries independently</span>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -514,6 +603,324 @@
                 </div>
               </article>
             </div>
+          </div>
+
+          <div class="arch-diagram-wrap">
+            <div class="arch-diagram-wrap__head">
+              <h3 id="arch-diagram-title" class="arch-diagram-wrap__title">One small core. Four plug-in bays.</h3>
+              <p class="arch-diagram-wrap__desc">
+                First-party and third-party plugins register through the exact same <code>boardtape-sdk</code> entry
+                points. If a plugin fails to load, Boardtape quarantines it instead of taking the server down.
+              </p>
+            </div>
+
+            <figure class="arch-dock" aria-labelledby="arch-dock-caption">
+              <figcaption id="arch-dock-caption" class="sr-only">
+                Boardtape system and plugin architecture: a control surface (Web UI, REST API, and CLI) feeds the
+                durable core (Jobs and Scheduler, Probe, Chapter Planner, and Renditions). Sources and Setlists plugins
+                feed data inbound to the core; Storage and Players plugins receive output outbound from the core.
+              </figcaption>
+
+              <div class="arch-dock__topbar stamp">
+                <span class="arch-dock__badge">
+                  <span class="arch-dock__led" aria-hidden="true"></span>
+                  <span>Architecture // <span class="arch-nowrap">Core + 4 Plugin Sockets</span></span>
+                </span>
+                <span class="arch-dock__meta-pair">
+                  <span class="arch-nowrap">boardtape-sdk (Apache-2.0)</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="arch-nowrap">Core (AGPL-3.0+)</span>
+                </span>
+              </div>
+
+              <div class="arch-dock__body">
+                <!-- Layer 01: Control Surface -->
+                <div class="arch-dock__tier" aria-label="Control surface">
+                  <div class="arch-dock__tier-head">
+                    <span class="stamp">Layer 01 // Control Surface</span>
+                    <span class="mono arch-dock__tier-note">Standalone or Home Assistant sidebar</span>
+                  </div>
+                  <div class="arch-dock__controls">
+                    <div class="arch-dock__cell">
+                      <strong class="arch-dock__cell-title">Web UI</strong>
+                      <span class="arch-dock__cell-sub">Ingest · Activity · Archive · Settings</span>
+                    </div>
+                    <div class="arch-dock__cell">
+                      <strong class="arch-dock__cell-title">REST API</strong>
+                      <span class="arch-dock__cell-sub">OpenAPI 3.1 · API keys · live SSE activity</span>
+                    </div>
+                    <div class="arch-dock__cell">
+                      <strong class="arch-dock__cell-title">CLI</strong>
+                      <span class="arch-dock__cell-sub"><code>serve</code> · <code>migrate</code> ·
+                        <code>import-dir</code> · <span class="arch-nowrap">admin commands</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arch-dock__stem" aria-hidden="true">
+                  <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 0V21M3 16L8 21L13 16" />
+                  </svg>
+                </div>
+
+                <!-- Layer 02: Durable Core (Focal Cobalt Spine) -->
+                <div class="arch-dock__core" data-theme-surface="accent" aria-label="Boardtape durable core">
+                  <div class="arch-dock__core-head">
+                    <span class="stamp">Layer 02 // Durable Core</span>
+                    <span class="mono arch-dock__core-sub">Single-process · SQLite default (PostgreSQL supported)</span>
+                  </div>
+
+                  <ol class="arch-dock__core-flow" aria-label="Core processing chain">
+                    <li class="arch-dock__core-step">Jobs &amp; Scheduler</li>
+                    <li class="arch-dock__core-arrow" aria-hidden="true">
+                      <svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M1 6H12M8 2L12 6L8 10" />
+                      </svg>
+                    </li>
+                    <li class="arch-dock__core-step">Probe (ffprobe)</li>
+                    <li class="arch-dock__core-arrow" aria-hidden="true">
+                      <svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M1 6H12M8 2L12 6L8 10" />
+                      </svg>
+                    </li>
+                    <li class="arch-dock__core-step">Chapter Planner</li>
+                    <li class="arch-dock__core-arrow" aria-hidden="true">
+                      <svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M1 6H12M8 2L12 6L8 10" />
+                      </svg>
+                    </li>
+                    <li class="arch-dock__core-step">Renditions</li>
+                  </ol>
+
+                  <div class="arch-dock__core-meta mono">
+                    <span>1st- &amp; 3rd-party use same entry points</span>
+                    <span>Failed plugins quarantined (<code>/data/plugins</code>)</span>
+                  </div>
+                </div>
+
+                <!-- Directional Split Bus (Desktop) -->
+                <div class="arch-dock__bus-split" aria-hidden="true">
+                  <div class="arch-dock__bus-group arch-dock__bus-group--in">
+                    <span class="arch-dock__bus-label stamp">Inbound to Core</span>
+                    <div class="arch-dock__bus-stems">
+                      <div class="arch-dock__bus-stem">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M8 24V3M3 8L8 3L13 8" />
+                        </svg>
+                      </div>
+                      <div class="arch-dock__bus-stem">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M8 24V3M3 8L8 3L13 8" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-dock__bus-group arch-dock__bus-group--out">
+                    <span class="arch-dock__bus-label stamp">Outbound from Core</span>
+                    <div class="arch-dock__bus-stems">
+                      <div class="arch-dock__bus-stem">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M8 0V21M3 16L8 21L13 16" />
+                        </svg>
+                      </div>
+                      <div class="arch-dock__bus-stem">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M8 0V21M3 16L8 21L13 16" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Layer 03: Four Plugin Bays -->
+                <div class="arch-dock__bays">
+                  <!-- Sources -->
+                  <article class="arch-bay arch-bay--in">
+                    <svg class="arch-bay__pins" viewBox="0 0 200 8" preserveAspectRatio="none"
+                      shape-rendering="crispEdges" aria-hidden="true">
+                      <rect class="arch-pin--in" x="14" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="36" y="0" width="10" height="8" />
+                      <rect class="arch-pin--off" x="58" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="132" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="154" y="0" width="10" height="8" />
+                    </svg>
+                    <div class="arch-bay__body">
+                      <div class="arch-bay__head">
+                        <span class="arch-bay__dir arch-bay__dir--in stamp">
+                          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 11V2M2.5 5.5L6 2L9.5 5.5" />
+                          </svg>
+                          <span>Inbound</span>
+                        </span>
+                        <span class="arch-bay__ep mono">boardtape.sources</span>
+                      </div>
+                      <h4 class="arch-bay__title">Sources</h4>
+                      <div class="arch-bay__chips">
+                        <span class="arch-chip">YouTube</span>
+                        <span class="arch-chip arch-chip--sdk">+ SoundCloud</span>
+                        <span class="arch-chip arch-chip--sdk">+ Mixcloud</span>
+                        <span class="arch-chip arch-chip--sdk">+ Internet Archive</span>
+                        <span class="arch-chip arch-chip--sdk">+ RSS</span>
+                      </div>
+                      <p class="arch-bay__io mono">
+                        <span>Feeds</span>
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor"
+                          stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>Jobs &amp; Scheduler</span>
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Setlists -->
+                  <article class="arch-bay arch-bay--in">
+                    <svg class="arch-bay__pins" viewBox="0 0 200 8" preserveAspectRatio="none"
+                      shape-rendering="crispEdges" aria-hidden="true">
+                      <rect class="arch-pin--off" x="14" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="36" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="58" y="0" width="10" height="8" />
+                      <rect class="arch-pin--in" x="132" y="0" width="10" height="8" />
+                      <rect class="arch-pin--off" x="154" y="0" width="10" height="8" />
+                    </svg>
+                    <div class="arch-bay__body">
+                      <div class="arch-bay__head">
+                        <span class="arch-bay__dir arch-bay__dir--in stamp">
+                          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 11V2M2.5 5.5L6 2L9.5 5.5" />
+                          </svg>
+                          <span>Inbound</span>
+                        </span>
+                        <span class="arch-bay__ep mono">boardtape.setlists</span>
+                      </div>
+                      <h4 class="arch-bay__title">Setlists</h4>
+                      <div class="arch-bay__chips">
+                        <span class="arch-chip">1001tracklists</span>
+                        <span class="arch-chip">YouTube</span>
+                        <span class="arch-chip">Manual CUE</span>
+                        <span class="arch-chip arch-chip--sdk">+ Setlist.fm</span>
+                        <span class="arch-chip arch-chip--sdk">+ MusicBrainz</span>
+                      </div>
+                      <p class="arch-bay__io mono">
+                        <span>Feeds</span>
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor"
+                          stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>Chapter Planner</span>
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Storage -->
+                  <article class="arch-bay arch-bay--out">
+                    <svg class="arch-bay__pins" viewBox="0 0 200 8" preserveAspectRatio="none"
+                      shape-rendering="crispEdges" aria-hidden="true">
+                      <rect class="arch-pin--out" x="14" y="0" width="10" height="8" />
+                      <rect class="arch-pin--out" x="36" y="0" width="10" height="8" />
+                      <rect class="arch-pin--off" x="58" y="0" width="10" height="8" />
+                      <rect class="arch-pin--out" x="132" y="0" width="10" height="8" />
+                      <rect class="arch-pin--out" x="154" y="0" width="10" height="8" />
+                    </svg>
+                    <div class="arch-bay__body">
+                      <div class="arch-bay__head">
+                        <span class="arch-bay__dir arch-bay__dir--out stamp">
+                          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 1V10M2.5 6.5L6 10L9.5 6.5" />
+                          </svg>
+                          <span>Outbound</span>
+                        </span>
+                        <span class="arch-bay__ep mono">boardtape.storage</span>
+                      </div>
+                      <h4 class="arch-bay__title">Storage</h4>
+                      <div class="arch-bay__chips">
+                        <span class="arch-chip">local</span>
+                        <span class="arch-chip arch-chip--sdk">+ S3</span>
+                        <span class="arch-chip arch-chip--sdk">+ SMB</span>
+                      </div>
+                      <p class="arch-bay__io arch-bay__io--ok mono">
+                        <span class="arch-bay__led" aria-hidden="true"></span>
+                        <span>Atomic write</span>
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor"
+                          stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>Your /library</span>
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Players -->
+                  <article class="arch-bay arch-bay--out">
+                    <svg class="arch-bay__pins" viewBox="0 0 200 8" preserveAspectRatio="none"
+                      shape-rendering="crispEdges" aria-hidden="true">
+                      <rect class="arch-pin--out" x="14" y="0" width="10" height="8" />
+                      <rect class="arch-pin--off" x="36" y="0" width="10" height="8" />
+                      <rect class="arch-pin--out" x="58" y="0" width="10" height="8" />
+                      <rect class="arch-pin--out" x="132" y="0" width="10" height="8" />
+                      <rect class="arch-pin--off" x="154" y="0" width="10" height="8" />
+                    </svg>
+                    <div class="arch-bay__body">
+                      <div class="arch-bay__head">
+                        <span class="arch-bay__dir arch-bay__dir--out stamp">
+                          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M6 1V10M2.5 6.5L6 10L9.5 6.5" />
+                          </svg>
+                          <span>Outbound</span>
+                        </span>
+                        <span class="arch-bay__ep mono">boardtape.players</span>
+                      </div>
+                      <h4 class="arch-bay__title">Players</h4>
+                      <div class="arch-bay__chips">
+                        <span class="arch-chip">Music Assistant</span>
+                        <span class="arch-chip">Webhook</span>
+                        <span class="arch-chip arch-chip--sdk">+ Custom players</span>
+                      </div>
+                      <p class="arch-bay__note">Webhook covers Jellyfin, Plex, Navidrome &amp; Home Assistant.</p>
+                      <p class="arch-bay__io mono">
+                        <span>Notifies on publish</span>
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" stroke="currentColor"
+                          stroke-width="1.75" aria-hidden="true">
+                          <path d="M1 5H10M6.5 1.5L10 5L6.5 8.5" />
+                        </svg>
+                        <span>Media server</span>
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="arch-dock__legend mono">
+                <span class="arch-legend-item">
+                  <span class="arch-swatch arch-swatch--core" aria-hidden="true"></span>
+                  <span>Solid border = Core</span>
+                </span>
+                <span class="arch-legend-item">
+                  <span class="arch-swatch arch-swatch--socket" aria-hidden="true"></span>
+                  <span class="arch-swatch arch-swatch--socket-out" aria-hidden="true"></span>
+                  <span>Dashed socket = <span class="arch-nowrap"><code>boardtape-sdk</code> plugin</span></span>
+                </span>
+                <span class="arch-legend-item">
+                  <span class="arch-swatch arch-swatch--chip" aria-hidden="true"></span>
+                  <span>Solid chip = Built-in</span>
+                </span>
+                <span class="arch-legend-item">
+                  <span class="arch-swatch arch-swatch--sdk" aria-hidden="true"></span>
+                  <span>Dashed chip = Future / community</span>
+                </span>
+              </div>
+            </figure>
           </div>
         </div>
       </section>
@@ -739,7 +1146,105 @@
         </div>
       </section>
 
-      <!-- 7. Why the Name "Boardtape" -->
+      <!-- 7. Copyright & Legal FAQ -->
+      <section id="faq" class="band band--subtle" aria-labelledby="faq-title">
+        <div class="band-inner">
+          <div class="arch-split">
+            <div class="arch-split__aside">
+              <div class="arch-split__sticky">
+                <h2 id="faq-title" class="arch-split__title">Copyright &amp; responsible use FAQ.</h2>
+                <p class="arch-split__copy">
+                  Boardtape is a self-hosted archiving and library tool. Here is what "recordings you have the right to
+                  keep" means and how the software is designed around copyright and access boundaries.
+                </p>
+                <div class="arch-split__license">
+                  <p class="arch-split__license-head stamp">Note // Not Legal Advice</p>
+                  <p>
+                    This section explains how Boardtape is designed to be used. It is general information, not legal
+                    advice; copyright and private-copying rules vary by jurisdiction.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-rows">
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 01</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">What does "recordings you have the right to keep" mean?</h3>
+                  <p class="arch-row__body">
+                    It refers to recordings you recorded or uploaded yourself, sets published under Creative Commons or
+                    other open licenses, recordings where the artist, label, festival, or radio station explicitly
+                    permits downloads, and files you already own or legitimately purchased (for example, local
+                    recordings brought in via <code>import-dir</code>).
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 02</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does Boardtape circumvent DRM or paywalls?</h3>
+                  <p class="arch-row__body">
+                    No. Boardtape never circumvents DRM or technological protection measures. The planned YouTube source
+                    is cookie-free by default, so it does not use account credentials to access private, member-only, or
+                    paywalled streams.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 03</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">How do copyright and platform Terms of Service differ?</h3>
+                  <p class="arch-row__body">
+                    Even when a stream is unencrypted, a platform's Terms of Service may restrict downloading unless a
+                    download option or permission is provided. Copyright law and platform terms are separate: users are
+                    responsible for complying with both the copyright laws in their jurisdiction and the terms of any
+                    source they use.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 04</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does the Boardtape server scrape third-party sites?</h3>
+                  <p class="arch-row__body">
+                    No. The core focuses on chapter planning, CUE rendering, tagging, and local library management
+                    (<code>import-dir</code>). For 1001tracklists, a client-side bookmarklet extracts the tracklist in
+                    your browser and passes it to your instance's Ingest screen—your server never scrapes
+                    1001tracklists itself.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">FAQ 05</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Does Boardtape host or distribute any audio?</h3>
+                  <p class="arch-row__body">
+                    No. Boardtape is self-hosted software licensed under AGPL-3.0-or-later. It runs on your own
+                    hardware, includes no telemetry, and does not host, bundle, or distribute recordings.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Why the Name "Boardtape" -->
       <section id="name" class="band band--origin" aria-labelledby="origin-title">
         <div class="band-inner">
           <div class="origin-split">
@@ -891,104 +1396,6 @@
           </div>
         </div>
       </section>
-
-      <!-- 8. Copyright & Legal FAQ -->
-      <section id="faq" class="band band--subtle" aria-labelledby="faq-title">
-        <div class="band-inner">
-          <div class="arch-split">
-            <div class="arch-split__aside">
-              <div class="arch-split__sticky">
-                <h2 id="faq-title" class="arch-split__title">Copyright &amp; responsible use FAQ.</h2>
-                <p class="arch-split__copy">
-                  Boardtape is a self-hosted archiving and library tool. Here is what "recordings you have the right to
-                  keep" means and how the software is designed around copyright and access boundaries.
-                </p>
-                <div class="arch-split__license">
-                  <p class="arch-split__license-head stamp">Note // Not Legal Advice</p>
-                  <p>
-                    This section explains how Boardtape is designed to be used. It is general information, not legal
-                    advice; copyright and private-copying rules vary by jurisdiction.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-rows">
-              <article class="arch-row">
-                <div class="arch-row__key">
-                  <span class="arch-row__tag mono">FAQ 01</span>
-                </div>
-                <div>
-                  <h3 class="arch-row__title">What does "recordings you have the right to keep" mean?</h3>
-                  <p class="arch-row__body">
-                    It refers to recordings you recorded or uploaded yourself, sets published under Creative Commons or
-                    other open licenses, recordings where the artist, label, festival, or radio station explicitly
-                    permits downloads, and files you already own or legitimately purchased (for example, local
-                    recordings brought in via <code>import-dir</code>).
-                  </p>
-                </div>
-              </article>
-
-              <article class="arch-row">
-                <div class="arch-row__key">
-                  <span class="arch-row__tag mono">FAQ 02</span>
-                </div>
-                <div>
-                  <h3 class="arch-row__title">Does Boardtape circumvent DRM or paywalls?</h3>
-                  <p class="arch-row__body">
-                    No. Boardtape never circumvents DRM or technological protection measures. The planned YouTube source
-                    is cookie-free by default, so it does not use account credentials to access private, member-only, or
-                    paywalled streams.
-                  </p>
-                </div>
-              </article>
-
-              <article class="arch-row">
-                <div class="arch-row__key">
-                  <span class="arch-row__tag mono">FAQ 03</span>
-                </div>
-                <div>
-                  <h3 class="arch-row__title">How do copyright and platform Terms of Service differ?</h3>
-                  <p class="arch-row__body">
-                    Even when a stream is unencrypted, a platform's Terms of Service may restrict downloading unless a
-                    download option or permission is provided. Copyright law and platform terms are separate: users are
-                    responsible for complying with both the copyright laws in their jurisdiction and the terms of any
-                    source they use.
-                  </p>
-                </div>
-              </article>
-
-              <article class="arch-row">
-                <div class="arch-row__key">
-                  <span class="arch-row__tag mono">FAQ 04</span>
-                </div>
-                <div>
-                  <h3 class="arch-row__title">Does the Boardtape server scrape third-party sites?</h3>
-                  <p class="arch-row__body">
-                    No. The core focuses on chapter planning, CUE rendering, tagging, and local library management
-                    (<code>import-dir</code>). For 1001tracklists, a client-side bookmarklet extracts the tracklist in
-                    your browser and passes it to your instance's Ingest screen—your server never scrapes
-                    1001tracklists itself.
-                  </p>
-                </div>
-              </article>
-
-              <article class="arch-row">
-                <div class="arch-row__key">
-                  <span class="arch-row__tag mono">FAQ 05</span>
-                </div>
-                <div>
-                  <h3 class="arch-row__title">Does Boardtape host or distribute any audio?</h3>
-                  <p class="arch-row__body">
-                    No. Boardtape is self-hosted software licensed under AGPL-3.0-or-later. It runs on your own
-                    hardware, includes no telemetry, and does not host, bundle, or distribute recordings.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- Desktop Margin Timecode Rail (>= 1200px) -->
@@ -1006,9 +1413,9 @@
           title="Roadmap">02:00</a>
         <a href="#status" class="timecode-tick" data-section="status" aria-label="Status (02:30)"
           title="Status">02:30</a>
-        <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (03:00)"
-          title="Why Boardtape?">03:00</a>
-        <a href="#faq" class="timecode-tick" data-section="faq" aria-label="FAQ (03:30)" title="FAQ">03:30</a>
+        <a href="#faq" class="timecode-tick" data-section="faq" aria-label="FAQ (03:00)" title="FAQ">03:00</a>
+        <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (03:30)"
+          title="Why Boardtape?">03:30</a>
       </div>
     </nav>
   </div>
