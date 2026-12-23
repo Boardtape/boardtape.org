@@ -13,12 +13,12 @@
       "preview": false,
       "title": "Boardtape 0.1.0rc1",
       "summary_paragraphs": [
-        "This release candidate is what `0.1.0` will be unless testing finds a problem. Since `0.1.0b1`, a set restored from a backup is downloaded again by itself when it next changes, the UI works alike in Chrome, Firefox and Safari on phones and desktops, and a recording larger than Boardtape's memory is processed safely on a slow disk. It is for testing on a network you trust: please try it, and report what you find."
+        "This release candidate is what `0.1.0` will be unless testing finds a problem. Since `0.1.0b1`, a set restored from a backup is downloaded again by itself when it next changes, the UI works alike in Chromium, Firefox and WebKit, the engines of Chrome, Firefox and Safari, at desktop width and at a phone's width, and a recording larger than Boardtape's memory is processed safely on a slow disk. It is for testing on a network you trust: please try it, and report what you find."
       ],
-      "summary": "This release candidate is what `0.1.0` will be unless testing finds a problem. Since `0.1.0b1`, a set restored from a backup is downloaded again by itself when it next changes, the UI works alike in Chrome, Firefox and Safari on phones and desktops, and a recording larger than Boardtape's memory is processed safely on a slow disk. It is for testing on a network you trust: please try it, and report what you find.",
+      "summary": "This release candidate is what `0.1.0` will be unless testing finds a problem. Since `0.1.0b1`, a set restored from a backup is downloaded again by itself when it next changes, the UI works alike in Chromium, Firefox and WebKit, the engines of Chrome, Firefox and Safari, at desktop width and at a phone's width, and a recording larger than Boardtape's memory is processed safely on a slow disk. It is for testing on a network you trust: please try it, and report what you find.",
       "highlights": [
         "After you restore a backup, Boardtape downloads a set's audio again by itself the first time a change needs it, instead of asking you to choose *Download again*.",
-        "The UI works alike in Chrome, Firefox and Safari, at desktop width and on a phone: links and buttons can be pressed across their whole target, and long titles no longer widen the page.",
+        "The UI works alike in Chromium, Firefox and WebKit, the engines of Chrome, Firefox and Safari, at desktop width and at a phone's width (360 pixels): links and buttons can be pressed across their whole target, and long titles no longer widen the page.",
         "A recording larger than the memory Boardtape is given is processed without running out of memory, even on a slow disk.",
         "The README covers every way to install Boardtape and what to do after, and a new troubleshooting page explains every error a job can end with.",
         "The image and the Home Assistant app now carry the licence notices of the libraries compiled into what they ship, and say what could not be established."
