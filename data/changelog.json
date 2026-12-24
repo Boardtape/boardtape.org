@@ -5,6 +5,28 @@
   "site_url": "https://boardtape.org",
   "entries": [
     {
+      "id": "release-0.1.0rc2",
+      "date": "2026-12-24",
+      "kind": "release",
+      "version": "0.1.0rc2",
+      "prerelease": true,
+      "preview": false,
+      "title": "Boardtape 0.1.0rc2",
+      "summary_paragraphs": [
+        "This second release candidate fixes what the `0.1.0rc1` release checks found. Music Assistant now shows each set's cover, signing in works beside another Boardtape on the same host, Ingest asks before an import would give a set fewer chapters, and Boardtape is easier to see and read inside Home Assistant, in light and dark themes. It is for testing on a network you trust: please try it, and report what you find."
+      ],
+      "summary": "This second release candidate fixes what the `0.1.0rc1` release checks found. Music Assistant now shows each set's cover, signing in works beside another Boardtape on the same host, Ingest asks before an import would give a set fewer chapters, and Boardtape is easier to see and read inside Home Assistant, in light and dark themes. It is for testing on a network you trust: please try it, and report what you find.",
+      "highlights": [
+        "Music Assistant shows each set's cover: the `.m4a` now carries it, as well as the `.jpg` beside it.",
+        "Signing in works when another Boardtape is reached under the same host name, such as a Docker Compose install beside the Home Assistant app's own port.",
+        "Before an imported tracklist would give a set fewer chapters than it has, Ingest says so and lets you choose which tracklist to keep.",
+        "Tracklists read better: numbered chapter lines no longer put their numbers in the performer, and a set's page says how many of a tracklist's rows have a time.",
+        "Outlined buttons and their text are easier to see inside Home Assistant, in light and dark themes, and on a phone every table's caption spans its table again."
+      ],
+      "changelog_url": "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010rc2---2026-12-24",
+      "release_url": "https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc2"
+    },
+    {
       "id": "release-0.1.0rc1",
       "date": "2026-12-23",
       "kind": "release",
