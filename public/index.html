@@ -35,8 +35,8 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <script src="/assets/js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=9">
+  <script src="/assets/js/main.js?v=4" defer></script>
 </head>
 
 <body>
@@ -925,6 +925,263 @@
         </div>
       </section>
 
+      <!-- 4.5. Interface Showcase (Standalone Web UI & Home Assistant App) -->
+      <section id="interface" class="band band--interface" aria-labelledby="interface-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="interface-title" class="band-header__title">Two interfaces. One self-hosted core.</h2>
+            <p class="band-header__summary">
+              Boardtape ships with a lightweight standalone Web UI that matches the console-tape hardware aesthetic,
+              plus a native Home Assistant app over Ingress that matches Home Assistant's native theme right
+              beside Music Assistant.
+            </p>
+          </div>
+
+          <div class="ui-controls">
+            <div class="ui-mode-group" role="group" aria-label="Interface mode">
+              <button type="button" class="ui-mode-btn" data-ui-mode="standalone" aria-pressed="true">
+                <span>Standalone Web UI</span>
+                <span class="ui-mode-btn__count mono">06</span>
+              </button>
+              <button type="button" class="ui-mode-btn" data-ui-mode="home-assistant" aria-pressed="false">
+                <span>Home Assistant App</span>
+                <span class="ui-mode-btn__count mono">03</span>
+              </button>
+            </div>
+            <span class="ui-controls__meta stamp">16:10 · Real v0.1.0rc2 Captures</span>
+          </div>
+
+          <div class="ui-showcase">
+            <div class="ui-showcase__topbar stamp">
+              <span class="ui-showcase__badge">
+                <span class="ui-showcase__led" aria-hidden="true"></span>
+                <span id="ui-stage-badge">WEB UI // STANDALONE · ARCHIVE</span>
+              </span>
+              <div class="ui-showcase__tools">
+                <span id="ui-stage-counter" class="ui-showcase__counter mono">01 / 06</span>
+                <button type="button" class="ui-zoom-btn" data-ui-zoom>
+                  <svg class="icon" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                    stroke-width="1.75" aria-hidden="true">
+                    <path d="M7.5 1.5H10.5V4.5M10.5 1.5L6.5 5.5M4.5 10.5H1.5V7.5M1.5 10.5L5.5 6.5" />
+                  </svg>
+                  <span>Inspect Full Size</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ui-tabs">
+              <div class="ui-screen-strip" data-ui-strip="standalone" role="group"
+                aria-label="Standalone Web UI screens">
+                <button type="button" class="ui-screen-btn" aria-pressed="true" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900" data-url="http://boardtape.local:8080/archive"
+                  data-badge="WEB UI // STANDALONE · ARCHIVE" data-title="Archive"
+                  data-caption="Browse, search, and filter published live performances with durations, dates, and library state."
+                  data-alt="Boardtape standalone Web UI showing the Archive table with five published live sets, durations, dates, and library status."
+                  data-png="/assets/img/screenshots/standalone-archive.png"
+                  data-webp="/assets/img/screenshots/standalone-archive.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-archive-1440.webp">Archive</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900"
+                  data-url="http://boardtape.local:8080/archive/late-night-tape/chapters"
+                  data-badge="WEB UI // STANDALONE · CHAPTER EDITOR" data-title="Chapter Editor"
+                  data-caption="Edit tracklist rows, timestamps, artists, and titles with a live preview of the resulting chapter plan."
+                  data-alt="Boardtape standalone Web UI showing the table-based chapter editor for Late Night Tape Broadcast, Vol. 04 with 12 timecoded rows and live chapter plan preview."
+                  data-png="/assets/img/screenshots/standalone-chapter-editor.png"
+                  data-webp="/assets/img/screenshots/standalone-chapter-editor.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-chapter-editor-1440.webp">Chapter Editor</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900" data-url="http://boardtape.local:8080/ingest"
+                  data-badge="WEB UI // STANDALONE · INGEST" data-title="Ingest"
+                  data-caption="Paste a recording, playlist, or channel URL to preview metadata and artwork before adding it to your library."
+                  data-alt="Boardtape standalone Web UI showing the Ingest screen with a YouTube URL and a ready preview card with artwork and Add to Live sets button."
+                  data-png="/assets/img/screenshots/standalone-ingest.png"
+                  data-webp="/assets/img/screenshots/standalone-ingest.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-ingest-1440.webp">Ingest</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900" data-url="http://boardtape.local:8080/activity"
+                  data-badge="WEB UI // STANDALONE · ACTIVITY" data-title="Activity"
+                  data-caption="Follow live pipeline jobs across download, probe, chapter planning, file rendering, publish, and player notification."
+                  data-alt="Boardtape standalone Web UI showing the Activity screen with live downloading progress bar and completed pipeline jobs."
+                  data-png="/assets/img/screenshots/standalone-activity.png"
+                  data-webp="/assets/img/screenshots/standalone-activity.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-activity-1440.webp">Activity</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900"
+                  data-url="http://boardtape.local:8080/archive/late-night-tape#publication"
+                  data-badge="WEB UI // STANDALONE · PUBLISHED FILES" data-title="Published Files"
+                  data-caption="Inspect the exact .m4a, .cue, and cover .jpg files on disk alongside Music Assistant and webhook delivery logs."
+                  data-alt="Boardtape standalone Web UI showing published CUE sheet, cover image, and M4A audio files along with delivered Music Assistant and webhook notifications."
+                  data-png="/assets/img/screenshots/standalone-set-files.png"
+                  data-webp="/assets/img/screenshots/standalone-set-files.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-set-files-1440.webp">Published Files</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="standalone"
+                  data-frame="standalone" data-env="BROWSER · 1440×900"
+                  data-url="http://boardtape.local:8080/settings/sources"
+                  data-badge="WEB UI // STANDALONE · YOUTUBE SOURCE" data-title="YouTube Source"
+                  data-caption="Check extractor component health and update yt-dlp directly from Settings without waiting for a new release."
+                  data-alt="Boardtape standalone Web UI showing YouTube source diagnostics for yt-dlp, Deno, and PO-token sidecar with an Update yt-dlp now button."
+                  data-png="/assets/img/screenshots/standalone-settings-sources.png"
+                  data-webp="/assets/img/screenshots/standalone-settings-sources.webp"
+                  data-webp-1440="/assets/img/screenshots/standalone-settings-sources-1440.webp">YouTube Source</button>
+              </div>
+
+              <div class="ui-screen-strip" data-ui-strip="home-assistant" role="group"
+                aria-label="Home Assistant app screens" hidden>
+                <button type="button" class="ui-screen-btn" aria-pressed="true" data-mode="home-assistant"
+                  data-frame="ha-light" data-env="HA INGRESS"
+                  data-url="http://homeassistant.local:8123/boardtape"
+                  data-badge="HOME ASSISTANT // INGRESS · ARCHIVE" data-title="Archive (Home Assistant)"
+                  data-caption="Runs inside Home Assistant via Ingress with native styling and automatic Home Assistant authentication."
+                  data-alt="Boardtape running inside Home Assistant in light theme showing the Archive list of published live performances and Signed in through Home Assistant header."
+                  data-png="/assets/img/screenshots/ha-archive-light.png"
+                  data-webp="/assets/img/screenshots/ha-archive-light.webp"
+                  data-webp-1440="/assets/img/screenshots/ha-archive-light-1440.webp">Archive</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="home-assistant"
+                  data-frame="ha-light" data-env="HA INGRESS"
+                  data-url="http://homeassistant.local:8123/boardtape/settings/players"
+                  data-badge="HOME ASSISTANT // INGRESS · PLAYERS" data-title="Players (Home Assistant)"
+                  data-caption="Rescans Music Assistant automatically on publish and sends optional webhooks to Jellyfin, Plex, or Navidrome."
+                  data-alt="Boardtape inside Home Assistant showing the Players settings table with Music Assistant and Automation webhook ready."
+                  data-png="/assets/img/screenshots/ha-settings-light.png"
+                  data-webp="/assets/img/screenshots/ha-settings-light.webp"
+                  data-webp-1440="/assets/img/screenshots/ha-settings-light-1440.webp">Players</button>
+                <button type="button" class="ui-screen-btn" aria-pressed="false" data-mode="home-assistant"
+                  data-frame="ha-light" data-env="HA INGRESS"
+                  data-url="http://homeassistant.local:8123/boardtape/settings/libraries"
+                  data-badge="HOME ASSISTANT // INGRESS · LIBRARIES" data-title="Libraries (Home Assistant)"
+                  data-caption="Publishes sets directly into Home Assistant's /media/boardtape folder with customizable folder layouts."
+                  data-alt="Boardtape inside Home Assistant showing the Libraries settings pointing to /media/boardtape with a customizable folder layout."
+                  data-png="/assets/img/screenshots/ha-settings-libraries-light.png"
+                  data-webp="/assets/img/screenshots/ha-settings-libraries-light.webp"
+                  data-webp-1440="/assets/img/screenshots/ha-settings-libraries-light-1440.webp">Libraries</button>
+              </div>
+            </div>
+
+            <div class="ui-stage" data-theme-surface="dark">
+              <div id="ui-window" class="ui-window" data-ui-frame="standalone">
+                <div class="ui-window__bar" aria-hidden="true">
+                  <div class="ui-window__dots">
+                    <span class="ui-window__dot"></span>
+                    <span class="ui-window__dot"></span>
+                    <span class="ui-window__dot"></span>
+                  </div>
+                  <div class="ui-window__url mono">
+                    <span id="ui-window-url">http://boardtape.local:8080/archive</span>
+                  </div>
+                  <span id="ui-window-env" class="ui-window__env stamp">BROWSER · 1440×900</span>
+                </div>
+
+                <div class="ui-window__workspace">
+                  <aside id="ui-ha-sidebar" class="ui-ha-sidebar" aria-hidden="true" hidden>
+                    <div class="ui-ha-sidebar__brand">
+                      <svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M8 1.5L1.5 7.2H3.5V14.5H12.5V7.2H14.5L8 1.5ZM7 13V9.5H9V13H7Z" />
+                      </svg>
+                      <span>Home Assistant</span>
+                    </div>
+                    <ul class="ui-ha-sidebar__nav">
+                      <li class="ui-ha-sidebar__item">Overview</li>
+                      <li class="ui-ha-sidebar__item">Music Assistant</li>
+                      <li class="ui-ha-sidebar__item ui-ha-sidebar__item--active">
+                        <svg class="ui-ha-sidebar__mark" width="10" height="12" viewBox="0 0 16 20"
+                          shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                          <rect x="0" y="0" width="12" height="1" />
+                          <rect x="0" y="1" width="14" height="1" />
+                          <rect x="0" y="2" width="15" height="2" />
+                          <rect x="0" y="4" width="5" height="2" />
+                          <rect x="11" y="4" width="5" height="2" />
+                          <rect x="0" y="7" width="5" height="1" />
+                          <rect x="10" y="7" width="5" height="1" />
+                          <rect x="0" y="8" width="14" height="1" />
+                          <rect x="0" y="9" width="2" height="1" />
+                          <rect x="12" y="9" width="2" height="1" />
+                          <rect x="0" y="10" width="14" height="1" />
+                          <rect x="0" y="11" width="15" height="1" />
+                          <rect x="0" y="12" width="5" height="1" />
+                          <rect x="11" y="12" width="5" height="1" />
+                          <rect x="0" y="14" width="5" height="2" />
+                          <rect x="11" y="14" width="5" height="2" />
+                          <rect x="0" y="16" width="16" height="1" />
+                          <rect x="0" y="17" width="15" height="1" />
+                          <rect x="0" y="18" width="3" height="1" />
+                          <rect x="6" y="18" width="2" height="1" />
+                          <rect x="11" y="18" width="3" height="1" />
+                          <rect x="0" y="19" width="13" height="1" />
+                        </svg>
+                        <span>Boardtape</span>
+                      </li>
+                      <li class="ui-ha-sidebar__item">Media</li>
+                      <li class="ui-ha-sidebar__item">Settings</li>
+                    </ul>
+                  </aside>
+
+                  <button type="button" class="ui-stage__trigger" data-ui-zoom
+                    aria-label="Open full-size screenshot viewer">
+                    <picture>
+                      <source id="ui-stage-source" type="image/webp"
+                        srcset="/assets/img/screenshots/standalone-archive-1440.webp 1440w, /assets/img/screenshots/standalone-archive.webp 2880w"
+                        sizes="(max-width: 960px) calc(100vw - 3rem), min(1088px, 82vw)">
+                      <img id="ui-stage-img" class="ui-stage__img" src="/assets/img/screenshots/standalone-archive.png"
+                        alt="Boardtape standalone Web UI showing the Archive table with five published live sets, durations, dates, and library status."
+                        width="2880" height="1800" loading="lazy" decoding="async">
+                    </picture>
+                  </button>
+                </div>
+              </div>
+              <div class="ui-stage__note stamp" aria-hidden="true">
+                <span>Captured App Screen</span>
+                <span>Click Window To Inspect Full Size</span>
+              </div>
+            </div>
+
+            <div class="ui-showcase__footer">
+              <div class="ui-showcase__meta">
+                <p id="ui-stage-title" class="ui-showcase__title">Archive</p>
+                <p id="ui-stage-caption" class="ui-showcase__caption">
+                  Browse, search, and filter published live performances with durations, dates, and library state.
+                </p>
+              </div>
+              <div class="ui-showcase__steps" role="group" aria-label="Step through screenshots">
+                <button type="button" class="ui-step-btn" data-ui-step="-1" aria-label="Previous screenshot">Prev</button>
+                <button type="button" class="ui-step-btn" data-ui-step="1" aria-label="Next screenshot">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <dialog id="ui-lightbox" class="ui-lightbox" data-theme-surface="dark" closedby="any"
+            aria-labelledby="ui-lightbox-title">
+            <div class="ui-lightbox__shell">
+              <div class="ui-lightbox__topbar">
+                <div class="ui-lightbox__meta">
+                  <span class="ui-showcase__led" aria-hidden="true"></span>
+                  <h3 id="ui-lightbox-title" class="ui-lightbox__title stamp">Archive</h3>
+                  <span id="ui-lightbox-counter" class="ui-lightbox__counter mono">01 / 06</span>
+                  <span id="ui-lightbox-url" class="ui-lightbox__url mono">http://boardtape.local:8080/archive</span>
+                </div>
+                <div class="ui-lightbox__actions">
+                  <button type="button" class="ui-step-btn" data-ui-step="-1"
+                    aria-label="Previous screenshot">Prev</button>
+                  <button type="button" class="ui-step-btn" data-ui-step="1"
+                    aria-label="Next screenshot">Next</button>
+                  <form method="dialog">
+                    <button type="submit" class="ui-close-btn">Close</button>
+                  </form>
+                </div>
+              </div>
+              <div class="ui-lightbox__body">
+                <picture>
+                  <source id="ui-lightbox-source" type="image/webp" srcset="">
+                  <img id="ui-lightbox-img" class="ui-lightbox__img" src="" alt="" width="2880" height="1800"
+                    decoding="async">
+                </picture>
+              </div>
+              <p id="ui-lightbox-caption" class="ui-lightbox__caption"></p>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
       <!-- 5. Committed Broadcast Cobalt Roadmap Deck -->
       <section id="roadmap" class="band band--roadmap" data-theme-surface="accent" aria-labelledby="roadmap-title">
         <div class="roadmap__grid-plane" aria-hidden="true" data-parallax="0.05"></div>
@@ -1409,13 +1666,15 @@
           title="Workflow">01:00</a>
         <a href="#architecture" class="timecode-tick" data-section="architecture" aria-label="Architecture (01:30)"
           title="Architecture">01:30</a>
-        <a href="#roadmap" class="timecode-tick" data-section="roadmap" aria-label="Roadmap (02:00)"
-          title="Roadmap">02:00</a>
-        <a href="#status" class="timecode-tick" data-section="status" aria-label="Status (02:30)"
-          title="Status">02:30</a>
-        <a href="#faq" class="timecode-tick" data-section="faq" aria-label="FAQ (03:00)" title="FAQ">03:00</a>
-        <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (03:30)"
-          title="Why Boardtape?">03:30</a>
+        <a href="#interface" class="timecode-tick" data-section="interface" aria-label="Interface screenshots (02:00)"
+          title="Interface">02:00</a>
+        <a href="#roadmap" class="timecode-tick" data-section="roadmap" aria-label="Roadmap (02:30)"
+          title="Roadmap">02:30</a>
+        <a href="#status" class="timecode-tick" data-section="status" aria-label="Status (03:00)"
+          title="Status">03:00</a>
+        <a href="#faq" class="timecode-tick" data-section="faq" aria-label="FAQ (03:30)" title="FAQ">03:30</a>
+        <a href="#name" class="timecode-tick" data-section="name" aria-label="Why the name Boardtape (04:00)"
+          title="Why Boardtape?">04:00</a>
       </div>
     </nav>
   </div>

@@ -637,6 +637,209 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     7. INTERFACE SCREENSHOT SHOWCASE & LIGHTBOX
+     ------------------------------------------------------------------------ */
+  function initUiShowcase() {
+    const section = document.getElementById("interface");
+    if (!section) return;
+
+    const modeButtons = Array.from(section.querySelectorAll("[data-ui-mode]"));
+    const strips = Array.from(section.querySelectorAll("[data-ui-strip]"));
+    const badgeEl = document.getElementById("ui-stage-badge");
+    const counterEl = document.getElementById("ui-stage-counter");
+    const stageSource = document.getElementById("ui-stage-source");
+    const stageImg = document.getElementById("ui-stage-img");
+    const titleEl = document.getElementById("ui-stage-title");
+    const captionEl = document.getElementById("ui-stage-caption");
+    const zoomTriggers = Array.from(section.querySelectorAll("[data-ui-zoom]"));
+    const stepButtons = Array.from(section.querySelectorAll("[data-ui-step]"));
+
+    const windowEl = document.getElementById("ui-window");
+    const windowUrlEl = document.getElementById("ui-window-url");
+    const windowEnvEl = document.getElementById("ui-window-env");
+    const haSidebarEl = document.getElementById("ui-ha-sidebar");
+    const lightbox = document.getElementById("ui-lightbox");
+    const lbTitle = document.getElementById("ui-lightbox-title");
+    const lbCounter = document.getElementById("ui-lightbox-counter");
+    const lbUrl = document.getElementById("ui-lightbox-url");
+    const lbSource = document.getElementById("ui-lightbox-source");
+    const lbImg = document.getElementById("ui-lightbox-img");
+    const lbCaption = document.getElementById("ui-lightbox-caption");
+
+    if (!badgeEl || !counterEl || !stageSource || !stageImg || !titleEl || !captionEl) return;
+
+    const screensByMode = {};
+    for (const strip of strips) {
+      const mode = strip.dataset.uiStrip || "";
+      screensByMode[mode] = Array.from(strip.querySelectorAll(".ui-screen-btn"));
+    }
+
+    let activeMode = "standalone";
+    const selectedByMode = {
+      standalone: 0,
+      "home-assistant": 0,
+    };
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getActiveList() {
+      return screensByMode[activeMode] || [];
+    }
+
+    function syncLightbox(btn, counterText) {
+      if (!lightbox || !lbTitle || !lbCounter || !lbSource || !lbImg || !lbCaption) return;
+      const webp = btn.dataset.webp || "";
+      const png = btn.dataset.png || "";
+      const alt = btn.dataset.alt || "";
+      lbTitle.textContent = btn.dataset.title || "";
+      lbCounter.textContent = counterText;
+      if (lbUrl) lbUrl.textContent = btn.dataset.url || "";
+      lbSource.srcset = webp ? `${webp} 2880w` : "";
+      lbImg.src = png;
+      lbImg.alt = alt;
+      lbCaption.textContent = btn.dataset.caption || "";
+    }
+
+    function renderCurrent(announceChange) {
+      for (const modeBtn of modeButtons) {
+        const isActive = modeBtn.dataset.uiMode === activeMode;
+        modeBtn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      }
+
+      for (const strip of strips) {
+        strip.hidden = strip.dataset.uiStrip !== activeMode;
+      }
+
+      const list = getActiveList();
+      if (list.length === 0) return;
+
+      const idx = Math.max(0, Math.min(list.length - 1, selectedByMode[activeMode] || 0));
+      selectedByMode[activeMode] = idx;
+
+      list.forEach((btn, i) => {
+        btn.setAttribute("aria-pressed", i === idx ? "true" : "false");
+      });
+
+      const btn = list[idx];
+      const counterText = `${pad2(idx + 1)} / ${pad2(list.length)}`;
+      const frame = btn.dataset.frame || "standalone";
+      const url = btn.dataset.url || "";
+      const env = btn.dataset.env || "";
+      const webp1440 = btn.dataset.webp1440 || "";
+      const webp = btn.dataset.webp || "";
+      const png = btn.dataset.png || "";
+      const alt = btn.dataset.alt || "";
+
+      if (windowEl) windowEl.dataset.uiFrame = frame;
+      if (windowUrlEl) windowUrlEl.textContent = url;
+      if (windowEnvEl) windowEnvEl.textContent = env;
+      if (haSidebarEl) haSidebarEl.hidden = !frame.startsWith("ha-");
+
+      badgeEl.textContent = btn.dataset.badge || "";
+      counterEl.textContent = counterText;
+      stageSource.srcset = [
+        webp1440 ? `${webp1440} 1440w` : "",
+        webp ? `${webp} 2880w` : "",
+      ]
+        .filter(Boolean)
+        .join(", ");
+      stageImg.src = png;
+      stageImg.alt = alt;
+      titleEl.textContent = btn.dataset.title || "";
+      captionEl.textContent = btn.dataset.caption || "";
+
+      if (lightbox && lightbox.open) {
+        syncLightbox(btn, counterText);
+      }
+
+      if (announceChange) {
+        const modeLabel = activeMode === "home-assistant" ? "Home Assistant App" : "Standalone Web UI";
+        announce(`${modeLabel}: ${btn.dataset.title || ""} (${idx + 1} of ${list.length}).`);
+      }
+    }
+
+    function step(delta) {
+      const list = getActiveList();
+      if (list.length === 0) return;
+      const current = selectedByMode[activeMode] || 0;
+      selectedByMode[activeMode] = (current + delta + list.length) % list.length;
+      renderCurrent(true);
+    }
+
+    for (const modeBtn of modeButtons) {
+      modeBtn.addEventListener("click", () => {
+        const nextMode = modeBtn.dataset.uiMode;
+        if (!nextMode || nextMode === activeMode) return;
+        activeMode = nextMode;
+        renderCurrent(true);
+      });
+    }
+
+    for (const strip of strips) {
+      const mode = strip.dataset.uiStrip || "";
+      const list = screensByMode[mode] || [];
+      list.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          activeMode = mode;
+          selectedByMode[mode] = i;
+          renderCurrent(true);
+        });
+      });
+    }
+
+    for (const stepBtn of stepButtons) {
+      stepBtn.addEventListener("click", () => {
+        const delta = Number.parseInt(stepBtn.dataset.uiStep || "1", 10) || 1;
+        step(delta);
+      });
+    }
+
+    if (lightbox) {
+      for (const trigger of zoomTriggers) {
+        trigger.addEventListener("click", () => {
+          const list = getActiveList();
+          const idx = selectedByMode[activeMode] || 0;
+          const btn = list[idx];
+          if (!btn) return;
+          syncLightbox(btn, `${pad2(idx + 1)} / ${pad2(list.length)}`);
+          if (!lightbox.open) {
+            lightbox.showModal();
+          }
+        });
+      }
+
+      lightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          step(1);
+        }
+      });
+
+      // Fallback for browsers without closedby support (Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        lightbox.addEventListener("click", (event) => {
+          if (event.target !== lightbox) return;
+          const rect = lightbox.getBoundingClientRect();
+          const isDialogContent =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (isDialogContent) return;
+          lightbox.close();
+        });
+      }
+    }
+
+    renderCurrent(false);
+  }
+
   function initAll() {
     for (const init of [
       initParallax,
@@ -645,6 +848,7 @@
       initTimecodeRail,
       initCassetteDeck,
       initFilterBars,
+      initUiShowcase,
     ]) {
       try {
         init();
