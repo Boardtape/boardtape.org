@@ -617,7 +617,7 @@ def render_html(data: dict[str, Any]) -> str:
           <li><a class="site-nav__link" href="/compatibility/">Compatibility</a></li>
           <li><a class="site-nav__link" href="/compare/">Compare</a></li>
           <li><a class="site-nav__link" href="/changelog/" aria-current="page">Changelog</a></li>
-          <li><a class="site-nav__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+          <li><a class="site-nav__link" href="https://docs.boardtape.org/" target="_blank"
               rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
                 viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
@@ -895,7 +895,7 @@ def render_html(data: dict[str, Any]) -> str:
         <nav class="footer-col" aria-label="Resource links">
           <p class="footer-col__heading stamp">Resources</p>
           <ul class="footer-col__list">
-            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/tree/main/docs" target="_blank"
+            <li><a class="footer-col__link" href="https://docs.boardtape.org/" target="_blank"
                 rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
                   viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                   <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
