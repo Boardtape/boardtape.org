@@ -338,7 +338,7 @@ home-assistant/  Tightly trimmed PNGs formatted for home-assistant/brands
 
 COLOR PALETTE (BROADCAST LCD PUTTY & COBALT)
 --------------------------------------------
-Broadcast Cobalt     #154FC3   oklch(0.455 0.195 262)
+Broadcast Cobalt     #154FC3   oklch(0.470 0.190 262)
 Dot-Matrix Putty     #DFE1D4   oklch(0.905 0.018 115)
 Recessed LCD Panel   #C9CDBC   oklch(0.840 0.024 118)
 Bright Index Sheet   #ECEEE4   oklch(0.945 0.012 114)

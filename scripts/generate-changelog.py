@@ -593,8 +593,8 @@ def render_html(data: dict[str, Any]) -> str:
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=6">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=6">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=7">
   <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 

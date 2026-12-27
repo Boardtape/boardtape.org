@@ -741,11 +741,11 @@
 }
 
 .inline-link:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .footer-colophon__link[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-hover);
   border-bottom-color: var(--accent);
   font-weight: 700;
 }
