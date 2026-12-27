@@ -9,14 +9,9 @@ on:
       - public/changelog/**
       - public/index.html
       - tests/**
+  # No paths filter here: `validate` is a required check on main, and a pull
+  # request that a filter skipped would wait for it and never be mergeable.
   pull_request:
-    paths:
-      - .github/workflows/**
-      - data/changelog.json
-      - scripts/generate-changelog.py
-      - public/changelog/**
-      - public/index.html
-      - tests/**
 
 permissions: {}
 
