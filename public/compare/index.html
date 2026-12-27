@@ -236,7 +236,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Tracklist &amp; CUE planning</th>
-                  <td>1001tracklists bookmarklet, YT chapters/desc, CUE, JSON, CSV, <code>w/</code> merge</td>
+                  <td>1001tracklists bookmarklet (incl. JSON), YT chapters/desc, CUE, <code>w/</code> merge</td>
                   <td>Manual timestamp flags or custom scripts</td>
                   <td>Discography databases (MusicBrainz / Discogs)</td>
                   <td>Raw YouTube description text</td>
@@ -251,8 +251,8 @@
                   <td>Reads chapters; does not generate CUE sidecars</td>
                 </tr>
                 <tr>
-                  <th scope="row">Local library adoption</th>
-                  <td><code>import-dir</code> (adopt/copy/move, dry run, reads <code>.info.json</code>)</td>
+                  <th scope="row">Local library import</th>
+                  <td><code>import-dir</code> (yt-dlp <code>.m4a</code> files, with a dry run)</td>
                   <td>Download archive ID list only</td>
                   <td>Strong for studio album folders</td>
                   <td>YouTube-only ingest</td>
@@ -320,8 +320,8 @@
                   <h3 class="arch-row__title">From brittle shell scripts to an inspectable pipeline</h3>
                   <p class="arch-row__body">
                     <code>yt-dlp</code> is an indispensable building block, and a cron script works fine for ten files.
-                    It breaks down when you want to adopt an existing NAS folder without re-downloading via
-                    <code>.info.json</code>, merge co-played <code>w/</code> rows from 1001tracklists, fix a mistimed
+                    It breaks down when you want to import existing yt-dlp <code>.m4a</code> files from a NAS folder
+                    without re-downloading, merge co-played <code>w/</code> rows from 1001tracklists, fix a mistimed
                     track in a table UI, render a <code>.cue</code> sidecar, write atomically, and trigger a Music
                     Assistant rescan.
                   </p>
@@ -352,8 +352,8 @@
                   <h3 class="arch-row__title">Audio-first archiving vs. full video channel mirrors</h3>
                   <p class="arch-row__body">
                     Tube Archivist is built to mirror entire YouTube video channels with its own Elastic-backed web
-                    player. Boardtape is audio-first, runs on SQLite without heavy search clusters, adopts local
-                    <code>.m4a</code>/<code>.mp3</code>/<code>.flac</code> archives via <code>import-dir</code>, and
+                    player. Boardtape is audio-first, runs on SQLite without heavy search clusters, imports
+                    <code>.m4a</code> files that yt-dlp downloaded via <code>import-dir</code>, and
                     outputs standard audio files your music players already understand.
                   </p>
                 </div>
@@ -429,11 +429,11 @@
               <span class="topology-bay__k stamp">03 // Purist Desktop Archive</span>
               <h3 class="topology-bay__title">NAS + foobar2000 / VLC</h3>
               <p class="topology-bay__body">
-                Point <code>import-dir</code> at existing <code>.flac</code> or <code>.m4a</code> soundboard recordings
-                in copy mode. Browse clean directories over SMB with matching <code>.cue</code> sidecars and embedded
-                artwork.
+                Let Boardtape publish tagged <code>.m4a</code> recordings with embedded chapters, matching
+                <code>.cue</code> sidecars, and cover artwork into <code>/library</code>, then browse and play the clean
+                directories directly over SMB in foobar2000 or VLC.
               </p>
-              <p class="topology-bay__io mono">IMPORT-DIR -> /LIBRARY + .CUE -> SMB SHARE</p>
+              <p class="topology-bay__io mono">BOARDTAPE -> /LIBRARY + .CUE -> SMB SHARE</p>
             </article>
           </div>
         </div>

@@ -26,9 +26,9 @@ Deploy directly from the `Boardtape` Cloudflare account:
 
 Security headers, strict CSP (`default-src 'self'`), and static asset caching are configured in `public/_headers`.
 
-## Populating Phase 1 Quick Start Commands
+## Install Guides Panel
 
-Quick Start CLI snippets are intentionally deferred until Phase 1 ships. When ready, update the `#phase-1-quickstart` hardware bay panel in `public/index.html`. The copy-to-clipboard button behavior (`[data-copy]` in `public/assets/js/main.js`) is already wired and ready to reuse.
+The `#phase-1-quickstart` hardware bay panel in `public/index.html` links directly to the four official install guides on `docs.boardtape.org` (Home Assistant, Docker Compose, Docker, and PyPI) rather than embedding version-pinned commands that would go out of date.
 
 ## Pages & Automated Changelog
 

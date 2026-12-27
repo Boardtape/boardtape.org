@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boardtape · Self-Hosted Live Performance Archiver</title>
   <meta name="description"
-    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
+    content="Open-source, self-hosted archiver for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <link rel="canonical" href="https://boardtape.org/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boardtape">
   <meta property="og:title" content="Boardtape · Self-Hosted Live Performance Archiver">
   <meta property="og:description"
-    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
+    content="Open-source, self-hosted archiver for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <meta property="og:url" content="https://boardtape.org/">
   <meta property="og:image" content="https://boardtape.org/assets/img/og-card-tape.png">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Boardtape · Self-Hosted Live Performance Archiver">
   <meta name="twitter:description"
-    content="Open-source, self-hosted archiver being built for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
+    content="Open-source, self-hosted archiver for DJ sets, concerts, festival streams and radio sessions: chapters, CUE sheets, tags and artwork, with tracklists imported from your browser. Pre-release; AGPL-3.0-or-later.">
   <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-tape.png">
   <meta name="theme-color" content="#DFE1D4">
 
@@ -133,7 +133,7 @@
               <div class="hero__headline-group">
                 <h1 id="hero-title" class="hero__title">Own your live sets. Not a folder of nameless MP3s.</h1>
                 <p class="hero__lead">
-                  Boardtape is an open-source, self-hosted archiver being built for DJ sets, concerts, festival streams
+                  Boardtape is an open-source, self-hosted archiver for DJ sets, concerts, festival streams
                   and radio sessions: long-form recordings with chapters, CUE sheets, tags and artwork, matched with
                   tracklists you import from your browser.
                 </p>
@@ -304,8 +304,8 @@
           <div class="band-header">
             <h2 id="workflow-title" class="band-header__title">From source to your media server.</h2>
             <p class="band-header__summary">
-              Every performance is designed to move through an inspectable pipeline: <code>import-dir</code> copy mode
-              leaves originals untouched, files are only ever replaced by an atomic rename, and unchanged files are
+              Every performance moves through an inspectable pipeline: <code>import-dir</code> only reads originals
+              and leaves them untouched, files are only ever replaced by an atomic rename, and unchanged files are
               never rewritten.
             </p>
           </div>
@@ -554,10 +554,8 @@
                 <div>
                   <h3 class="arch-row__title">Bulk directory ingestion</h3>
                   <p class="arch-row__body">
-                    Bring an existing library of <code>.m4a</code>, <code>.mp3</code> and <code>.flac</code> recordings
-                    into Boardtape: adopt files where they are, or copy or move them into your layout, with a dry run
-                    first. It reads embedded chapters, <code>.cue</code> sidecars, yt-dlp <code>.info.json</code> files
-                    (so nothing is downloaded twice) and exported tracklists.
+                    Import existing <code>.m4a</code> files named as yt-dlp names them (<code>Title [id].m4a</code>)
+                    with a dry run first. Originals are only read—never moved or changed.
                   </p>
                 </div>
               </article>
@@ -583,9 +581,9 @@
                 <div>
                   <h3 class="arch-row__title">Chapters, CUE, tags, and artwork</h3>
                   <p class="arch-row__body">
-                    Planned to write embedded chapters (MP4/M4A; MP3 chapter frames planned), a <code>.cue</code>
-                    sidecar named after the recording, normalised tags, and cover artwork, writing only by atomic
-                    rename and never rewriting unchanged files.
+                    Writes <code>.m4a</code> files with embedded MP4 chapters, a <code>.cue</code> sidecar named after
+                    the recording, normalised tags, and cover artwork, writing only by atomic rename and never rewriting
+                    unchanged files.
                   </p>
                 </div>
               </article>
@@ -595,10 +593,11 @@
                   <span class="arch-row__tag mono">YOUTUBE SOURCE</span>
                 </div>
                 <div>
-                  <h3 class="arch-row__title">Planned first source: YouTube</h3>
+                  <h3 class="arch-row__title">First source: YouTube</h3>
                   <p class="arch-row__body">
-                    Playlists, channels, and single URLs, cookie-free by default. Boardtape is for archiving recordings
-                    you have the right to keep. It never requires account cookies and doesn't circumvent DRM.
+                    Single recordings, playlists, and channels, cookie-free by default, with subscriptions checked hourly,
+                    every six hours, daily, or on a cron schedule. Boardtape is for archiving recordings you have the
+                    right to keep. It never requires account cookies and doesn't circumvent DRM.
                   </p>
                 </div>
               </article>
@@ -1190,14 +1189,15 @@
           <div class="band-header">
             <h2 id="roadmap-title" class="band-header__title">Roadmap</h2>
             <p class="band-header__summary">
-              Phase 0 (pre-release) is the bootstrap. Phase 1 (v0.1) brings parity with the prototype on a
-              homelab, followed by live music and cloud features in Phase 2 and ecosystem scale in Phase 3.
+              Phase 0 is complete. Phase 1 (v0.1) is in progress at the release candidate stage—ready for testing on
+              a network you trust, not yet for real use—followed by live music and cloud features in Phase 2 and
+              ecosystem scale in Phase 3.
             </p>
           </div>
 
           <ol class="roadmap-queue" aria-label="Release sequence">
-            <li class="roadmap-queue__slot roadmap-queue__slot--active stamp">Phase 0 (now)</li>
-            <li class="roadmap-queue__slot stamp">Phase 1 · v0.1</li>
+            <li class="roadmap-queue__slot stamp">Phase 0 · Done</li>
+            <li class="roadmap-queue__slot roadmap-queue__slot--active stamp">Phase 1 · v0.1 (now)</li>
             <li class="roadmap-queue__slot stamp">Phase 2 · v0.2+</li>
             <li class="roadmap-queue__slot stamp">Phase 3</li>
           </ol>
@@ -1216,11 +1216,11 @@
               </div>
               <h3 class="roadmap-bay__title">Integration with Music Assistant</h3>
               <p class="roadmap-bay__body">
-                Phase 1 deliverable: tell Music Assistant to rescan when recordings are published, plus a generic
-                webhook
-                for Jellyfin, Plex, Navidrome and Home Assistant. Paired with the job runner, scheduler, daily YouTube
-                subscriptions with catch-up, setlist import (1001tracklists, CUE, JSON, CSV), <code>import-dir</code>,
-                publication tracking, a lean CLI and diagnostics.
+                Tells Music Assistant to rescan when recordings are published, plus a webhook for Jellyfin, Plex,
+                Navidrome, and Home Assistant. Paired with the job runner, scheduler, scheduled YouTube subscriptions
+                (hourly, every six hours, daily, or cron), setlist import (1001tracklists bookmarklet and its
+                <code>.json</code> export, plus CUE), <code>import-dir</code>, sign-in, API keys, an audit log, and
+                diagnostics.
               </p>
               <p class="roadmap-bay__io mono">MUSIC ASSISTANT + WEBHOOKS</p>
             </article>
@@ -1239,8 +1239,7 @@
                 </div>
                 <h3 class="roadmap-bay__title">YouTube chapters and description timestamps</h3>
                 <p class="roadmap-bay__body">
-                  Phase 1 deliverable: automated track name and cue retrieval from YouTube chapters and description
-                  timestamps as automatic chapter sources.
+                  Pulls track names and cue timings automatically from YouTube chapters and description timestamps.
                 </p>
                 <p class="roadmap-bay__io mono">TRACKLIST + CUE TIMINGS</p>
               </article>
@@ -1260,8 +1259,7 @@
                 </div>
                 <h3 class="roadmap-bay__title">Lightweight management UI</h3>
                 <p class="roadmap-bay__body">
-                  Phase 1 deliverable: a web UI with four screens: Ingest, Activity, Archive with a table-based chapter
-                  editor, and Settings.
+                  Ships a web UI with four screens: Ingest, Activity, Archive with a chapter editor, and Settings.
                 </p>
                 <p class="roadmap-bay__io mono">INGEST · ACTIVITY · ARCHIVE · SETTINGS</p>
               </article>
@@ -1296,7 +1294,7 @@
           </div>
 
           <p class="roadmap-note">
-            Roadmap items are planned work rather than shipped features. Track progress or suggest integrations in
+            Phase 2 and Phase 3 items are planned work rather than shipped features. Track progress or suggest integrations in
             <a class="roadmap-note__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
               rel="noopener noreferrer">
               <span>GitHub Issues</span>
@@ -1316,11 +1314,9 @@
             <div class="hardware-status">
               <h2 id="status-title" class="hardware-status__title">Pre-v1, open source, built in public.</h2>
               <p class="hardware-status__copy">
-                Boardtape is in Phase 0. The first pre-release, 0.1.0a1, contains the tested core ported from a working
-                prototype (timecodes, the chapter planner, the CUE renderer, MP4 chapter embedding, tagging, safe file
-                writes, the tracklist parser and the bookmarklet's extractor), a server shell with a health check and a
-                placeholder page, and the Docker image. It is not ready for real archiving: there is no login yet and
-                nothing is imported or published end to end. Phase 1, v0.1, makes it usable on a homelab.
+                Boardtape is in Phase 1. A release candidate for 0.1.0 is out: it downloads recordings, adds chapters
+                from their tracklists, publishes tagged files to your library, and tells Music Assistant. It is for
+                testing on a network you trust, not yet for real use.
               </p>
               <p class="hardware-status__copy">
                 Read the docs, follow progress, or jump into issues and ideas on GitHub.
@@ -1368,14 +1364,18 @@
               </div>
 
               <div class="bay-panel__body">
-                <!-- Phase 1 Quick Start CLI block placeholder: populate commands here once Phase 1 ships -->
                 <div class="bay-readout">
-                  <span class="bay-readout__label stamp">Quick Start Commands // Populating With Phase 1</span>
+                  <span class="bay-readout__label stamp">Install Guides // Release Candidate Testing</span>
                   <p class="bay-readout__note">
-                    Copy-paste <code>docker compose up</code> and <code>import-dir</code> Quick Start commands will land
-                    right here alongside the Phase 1 release. Until then, follow setup notes in the <a class="bay-link"
-                      href="https://docs.boardtape.org/" target="_blank"
-                      rel="noopener noreferrer">Boardtape Docs</a>.
+                    Install Boardtape for testing on a network you trust using one of the four guides:
+                    <a class="bay-link" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+                      target="_blank" rel="noopener noreferrer">Home Assistant (experimental)</a>,
+                    <a class="bay-link" href="https://docs.boardtape.org/users/how-to/install-docker-compose/"
+                      target="_blank" rel="noopener noreferrer">Docker Compose</a>,
+                    <a class="bay-link" href="https://docs.boardtape.org/users/how-to/install-docker/"
+                      target="_blank" rel="noopener noreferrer">Docker</a>, or
+                    <a class="bay-link" href="https://docs.boardtape.org/users/how-to/install-pypi/"
+                      target="_blank" rel="noopener noreferrer">PyPI</a>.
                   </p>
                 </div>
 
@@ -1386,11 +1386,11 @@
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Target Runtime</span>
-                    <span class="bay-spec__v mono">Docker Compose · SQLite (PostgreSQL supported)</span>
+                    <span class="bay-spec__v mono">Home Assistant · Docker · PyPI · SQLite / PostgreSQL</span>
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Plugin Boundary</span>
-                    <span class="bay-spec__v mono">boardtape-sdk</span>
+                    <span class="bay-spec__v mono">boardtape-sdk (0.x, unstable)</span>
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Ingest Paths</span>
@@ -1447,7 +1447,7 @@
                 <div>
                   <h3 class="arch-row__title">Does Boardtape circumvent DRM or paywalls?</h3>
                   <p class="arch-row__body">
-                    No. Boardtape never circumvents DRM or technological protection measures. The planned YouTube source
+                    No. Boardtape never circumvents DRM or technological protection measures. The YouTube source
                     is cookie-free by default, so it does not use account credentials to access private, member-only, or
                     paywalled streams.
                   </p>
