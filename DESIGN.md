@@ -64,8 +64,8 @@ typography:
   stamp:
     fontFamily: "Commit Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
     fontSize: "0.75rem"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontWeight: 400
+    lineHeight: 1.58
     letterSpacing: "0.07em"
     fontFeature: "\"tnum\" 1"
 rounded:
@@ -190,9 +190,9 @@ Boardtape's palette pairs warm olive-tinted hardware putty neutrals with dark gr
 
 ### Primary
 - **Broadcast Cobalt** (`oklch(0.470 0.190 262)` / `#154FC3`): Primary brand mark, primary CTA fills, active cue indicators, active filter states, selection backgrounds, and full-bleed roadmap and ecosystem bands.
-- **Pressed Cobalt** (`oklch(0.395 0.185 262)`): Hover and pressed state for Broadcast Cobalt buttons and light-surface cobalt links.
+- **Pressed Cobalt** (`oklch(0.395 0.185 262)`): Hover and pressed state for Broadcast Cobalt buttons and light-surface cobalt links, and text color for small cobalt text on Recessed LCD Panel (`--bg-subtle`) and Cobalt Cue Highlight (`--accent-subtle`) surfaces to meet WCAG AA (`>= 4.5:1`, ~`6.1:1`).
 - **Cobalt Ink** (`oklch(0.975 0.006 115)`): High-contrast foreground text and rules on Broadcast Cobalt surfaces.
-- **Cobalt Cue Highlight** (`oklch(0.845 0.045 256)`): Soft active-row highlight inside the interactive Sample Archive Specimen.
+- **Cobalt Cue Highlight** (`oklch(0.845 0.045 256)`): Soft active-row highlight inside the interactive Sample Archive Specimen, highlighted pipeline diagram items and steps (`.pipeline-item--accent`, `.pipeline-step--accent`), and active UI showcase screen tabs (`.ui-screen-btn[aria-pressed="true"]`).
 - **Cobalt on Hardware** (`oklch(0.720 0.155 258)`): Luminous cobalt links, phase labels, press labels, and keyboard focus outlines on inverted Matte Rack Bay surfaces.
 - **Cobalt Bay Deep** (`oklch(0.370 0.175 262)`): Recessed sub-panel fill for roadmap bays, source phase bays, and Home Assistant pack cards inside Broadcast Cobalt bands.
 - **Cobalt Muted Ink** (`oklch(0.910 0.025 255)`): Secondary prose and status metadata inside Broadcast Cobalt bands.
@@ -215,12 +215,14 @@ Boardtape's palette pairs warm olive-tinted hardware putty neutrals with dark gr
 - **Hairline Rule** (`oklch(0.695 0.022 118)`): Internal 1px grid dividers, ledger column separators, and subtle component borders on light putty surfaces.
 - **Hardware Rule** (`oklch(0.295 0.016 125)`): Internal 1px and 2px structural dividers inside dark hardware rack bays.
 
-Supporting translucent and specialty tones in code include `--rule-cobalt-hairline` (`oklch(0.975 0.006 115 / 0.34)`), `--pixel-cobalt-grid` (`oklch(0.975 0.006 115 / 0.11)`), `--pixel-watermark` (`oklch(0.190 0.020 125 / 0.055)`), `--pixel-grid-dot` (`oklch(0.190 0.020 125 / 0.11)`), and the physical writable console label tape strip background (`#F7F7F0`).
+Supporting translucent and specialty tones in code include `--rule-cobalt-hairline` (`oklch(0.975 0.006 115 / 0.34)`), `--pixel-cobalt-grid` (`oklch(0.975 0.006 115 / 0.11)`), `--pixel-watermark` (`oklch(0.190 0.020 125 / 0.055)`), `--pixel-grid-dot` (`oklch(0.190 0.020 125 / 0.11)`), the dark showcase dot grid (`oklch(0.920 0.014 115 / 0.11)`), the lightbox backdrop (`oklch(0.080 0.010 125 / 0.88)`), and the physical writable console label tape strip background (`#F7F7F0`, used in both `.tape-strip` and `.pipeline-tape`).
 
 ### Named Rules
 **The Three-Surface Cadence Rule.** Every page alternates calmly across light putty bands (Dot-Matrix Putty, Recessed LCD Panel, Bright Index Sheet), uses Broadcast Cobalt strictly for high-commitment identity and roadmap bands, and drops to inverted Matte Rack Bay for CLI, deployment, and press boilerplate blocks. Each surface sets its own focus ring via `[data-theme-surface]`: Broadcast Cobalt on light, Cobalt on Hardware on dark, and Cobalt Ink on cobalt.
 
 **The Cobalt Signal Budget Rule.** Outside full-bleed Cobalt bands, reserve Broadcast Cobalt for primary actions, active selections, cue playheads, and ledger index numbers—never for decorative paragraph borders or competing secondary tags.
+
+**The Recessed Cobalt Contrast Rule.** Small cobalt text on **Recessed LCD Panel** (`--bg-subtle`) or **Cobalt Cue Highlight** (`--accent-subtle`) uses **Pressed Cobalt** (`--accent-hover`) rather than Broadcast Cobalt (`--accent`) so contrast stays above WCAG AA (`~6.1:1` vs. `4.38:1`–`4.44:1`), while structural borders and rules remain Broadcast Cobalt.
 
 ## Typography
 
@@ -235,7 +237,7 @@ Supporting translucent and specialty tones in code include `--rule-cobalt-hairli
 - **Lead** (`400`, `clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem)`, line-height `1.5`, max measure `60ch`, `text-wrap: pretty`): Hero supporting copy and closing editorial paragraphs.
 - **Body** (`400`, `1rem`, line-height `1.58`, max measure `60ch` prose / `46ch` compact): Standard body copy, ledger descriptions, and table cells (`0.9375rem` for dense bay notes, `0.875rem` for card notes).
 - **Code** (`400`, `0.875rem`, line-height `1.6`, tabular numerals): CLI snippets, file extensions, inline technical identifiers, and hardware copy rows.
-- **Stamp** (`700`, `0.75rem`, line-height `1.2`, tracking `0.07em`, uppercase, tabular numerals): Hardware labels, buttons, navigation links, ledger codes (`01 //`), filter pills, and badge telemetry. Micro labels inside dense readouts drop to `0.6875rem`.
+- **Stamp** (`0.75rem`, `0.07em` tracking, uppercase, tabular numerals; `.stamp` sets neither `font-weight` nor `line-height`, inheriting regular weight `400` and `1.58` body line-height): Hardware labels, utility metadata, and stamped indicators. Regular weight (`400`) is kept on `.site-nav__link` and `.footer-col__link` (except `[aria-current="page"]`), `.skip-link`, `.hero__meta-strip`, `.ui-lightbox__counter`, `.ui-lightbox__url`, and unbolded `.stamp` labels such as topbars, metadata keys, and status notes. Bold weight (`700`) is set explicitly on all buttons and controls (`.btn`, `.header-cta`, `.copy-btn`, `.filter-btn`, `.deck-btn`, `.asset-dl-btn`, `.ha-dl-btn`, `.ui-mode-btn`, `.ui-zoom-btn`, `.ui-step-btn`, `.ui-close-btn`, `.ui-screen-btn`), active nav/footer links (`[aria-current="page"]`), `.changelog-entry__link`, and emphasized codes/tags/badges (such as `.ledger-col__code`, `.status-badge`, `.changelog-tag`, `.roadmap-bay__tag`, `.pipeline-col__title`, `.footer-col__heading`, `.arch-split__license-head`, `.bay-readout__label`, `.manifest-row__key`, `.not-found__code`, `.origin-def__num`, `.press-row__label`, `.roadmap-queue__slot`, `.rules-item__num`, `.source-bay__tag`, `.topology-bay__k`, `.type-card__role`, `.grammar-cell__k`, `.ui-controls__meta`, `.ui-lightbox__title`, `.ui-stage__note`, `.ui-window__env`, and `.wave-track__title`). Micro labels inside dense readouts drop to `0.6875rem`.
 
 The uppercase `BOARDTAPE` lockup wordmark uses Overused Grotesk `800` at `0.08em` tracking (`0.9375rem` in the header, `0.06em` in the footer). Inline links set `text-underline-offset: 0.22em` and `text-decoration-thickness: 1px` (`public/assets/css/reset.css`).
 
@@ -244,22 +246,23 @@ The uppercase `BOARDTAPE` lockup wordmark uses Overused Grotesk `800` at `0.08em
 
 ## Layout
 
-Boardtape uses a full-bleed ruled-band layout rather than a centered floating container. Each `.band` spans 100% width with fluid horizontal gutters (`--gutter-x: clamp(1rem, 2.6vw, 3rem)`), generous vertical padding (`--space-10` standard, `--space-12` on subtle/workflow/roadmap/hardware bands, `--space-8` on hero), and a 2px bottom boundary rule (`--rule-strong-color`, or `--rule-hw-color` on dark bands).
+Boardtape uses a full-bleed ruled-band layout rather than a centered floating container. Each `.band` spans 100% width with fluid horizontal gutters (`--gutter-x: clamp(1rem, 2.6vw, 3rem)`), generous vertical padding (`--space-10` standard, `--space-12` on subtle/workflow/interface/roadmap/hardware bands, `--space-8` on hero), and a 2px bottom boundary rule (`--rule-strong-color`, or `--rule-hw-color` on dark bands).
 
 At desktop widths (`>= 1200px`), `.page-shell` splits into a two-column grid (`minmax(0, 1fr) var(--rail-width)`) placing the sticky right-hand **Timecode Margin Rail** (`clamp(2.5rem, 3.4vw, 3.75rem)`) beside `<main>` separated by a 1px hairline rule. Below `1200px`, the rail hides and `<main>` takes full width.
 
 **Asymmetric Split Ratios:**
 - **Landing hero (`--split-hero`):** `minmax(0, 1.28fr) minmax(0, 1fr)` (thesis copy + Sample Archive Specimen separated by a 2px vertical rule; stacks below `960px`).
-- **Subpage hero:** `minmax(0, 1.2fr) minmax(0, 0.8fr)` (copy + manifest specimen; stacks below `960px`).
+- **Subpage hero (`--split-hero`):** `minmax(0, 1.28fr) minmax(0, 1fr)` on `.subpage-hero__split` and `.brand-hero__split` (copy + manifest specimen; stacks below `960px`).
 - **Architecture ledger (`--split-ledger`):** `minmax(0, 0.72fr) minmax(0, 1.28fr)` with a sticky left aside (`top: calc(3.5rem + 3rem)`); stacks below `960px`.
 - **Hardware deployment (`--split-quickstart`):** `minmax(0, 0.85fr) minmax(0, 1.15fr)`; stacks below `960px`.
-- **Signal bus workflow:** 4 equal columns (`repeat(4, minmax(0, 1fr))`), collapsing to 1 column below `960px`.
+- **Pipeline diagram (`.pipeline-diagram` / `.pipeline-grid`):** `minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr)`, collapsing to 1 column at `<= 1024px`.
+- **Plugin architecture dock (`.arch-dock__bays`):** 4 equal columns on desktop, 2 columns at `<= 1024px`, 1 column at `<= 640px`.
 - **Ruled ledger / Source / Topology grids:** 3 equal columns (`repeat(3, minmax(0, 1fr))`), collapsing to 1 column below `960px` (`900px` for asset grids).
 - **Swatch grid:** 4 columns on desktop, 2 columns at `<= 1024px`, 1 column at `<= 540px`.
 
-**Spacing Scale (4px base):** `--space-1` (`0.25rem`), `--space-2` (`0.5rem`), `--space-3` (`0.75rem`), `--space-4` (`1rem`), `--space-5` (`1.5rem`), `--space-6` (`2rem`), `--space-8` (`3rem`), `--space-10` (`4rem`), `--space-12` (`5.5rem`), `--space-16` (`7.5rem`). Background dot planes and ruled-line textures align to a `24px` pitch (`--grid-pitch`); the closing origin band (`.band--origin`) renders a `24px` horizontal ink-ruled liner-sheet backdrop (`oklch(0.190 0.020 125 / 0.055)`). Note that `--band-pad-y`, `--band-pad-tight`, and `--px-depth-rail` are defined in `tokens.css` as reserved tokens while `.band` currently uses `--space-8`, `--space-10`, and `--space-12`.
+**Spacing Scale (4px base):** `--space-1` (`0.25rem`), `--space-2` (`0.5rem`), `--space-3` (`0.75rem`), `--space-4` (`1rem`), `--space-5` (`1.5rem`), `--space-6` (`2rem`), `--space-8` (`3rem`), `--space-10` (`4rem`), `--space-12` (`5.5rem`), `--space-16` (`7.5rem`). Background dot planes and ruled-line textures align to a `24px` pitch (`--grid-pitch`); the closing origin band (`.band--origin`) renders a `24px` horizontal ink-ruled liner-sheet backdrop (`oklch(0.190 0.020 125 / 0.055)`). Note that `--band-pad-y`, `--band-pad-tight`, `--dur-instant`, `--dur-base`, `--dur-slow`, `--leading-code`, `--pixel-unit`, `--px-depth-bg`, `--px-depth-grid`, `--px-depth-rail`, `--px-max-shift`, `--rule-pixel`, `--space-16`, and `--track-normal` are defined in `tokens.css` as reserved tokens and are never read via `var()` (for instance, `.band` uses `--space-8`, `--space-10`, and `--space-12`).
 
-**Observed Breakpoints:** `1200px` (timecode rail activation), `1024px` (swatch grid), `960px` (primary splits & 3/4-column ledgers), `900px` (asset & typography grids), `820px` (changelog entry rail), `768px` (brand tag & parallax activation), `720px` (mobile 2-row utility header), `640px` (roadmap queue & footer sitemap), `540px` (compact readouts & swatch rows), `480px` (2×2 console label tape strip).
+**Observed Breakpoints:** `1200px` (`min-width`: timecode rail & `.page-shell` two-column activation), `1024px` (`max-width`: swatch grid 2-col, `.pipeline-grid` 1-col, `.arch-dock__bays` 2-col and hides `.arch-dock__bus-split`), `960px` (`max-width`: primary splits, 3-column ledgers/grids, `.arch-diagram-wrap__head` & `.arch-dock__controls`, `.roadmap-deck`, `.ha-grid`, `.origin-split`, `.footer-sitemap` brand row), `900px` (`max-width`: asset, typography & visual grammar grids), `820px` (`max-width`: changelog entry rail), `768px` (`min-width`: brand tag & JS parallax activation), `720px` (`max-width`: mobile 2-row utility header, UI showcase screen strip 2-col, hides `.ui-ha-sidebar`, stacks showcase footer), `640px` (`max-width`: roadmap queue, footer sitemap 1-col, manifest rows, `.pipeline-steps` & `.pipeline-shortcuts`, `.arch-dock__bays` 1-col & `.arch-dock__core-flow` 2-col, hides `.ui-window__env` & `.ui-lightbox__url`), `540px` (`max-width`: compact specimen/bay/HA readouts, swatch grid 1-col, grammar strip 1-col), `480px` (`max-width`: 2×2 console label tape strips `.tape-strip` & `.pipeline-tape`).
 
 ## Elevation & Depth
 
@@ -269,7 +272,7 @@ Boardtape is intentionally flat: no drop shadows, no inner shadows, no ambient g
 - **Dark tiers:** Terminal Well Deep (`oklch(0.115 0.012 125)`) recesses inside Matte Rack Bay (`#0C0E08`) for command wells and topology bays.
 - **Cobalt tiers:** Cobalt Bay Deep (`oklch(0.370 0.175 262)`) grounds roadmap, source phase, and ecosystem pack plates inside Broadcast Cobalt (`#154FC3`) bands.
 
-Subtle physical depth is reinforced on desktop (`>= 768px`) by disciplined GPU-only vertical parallax (`transform: translate3d`) on non-content background planes: hero pixel watermark (`--px-depth-bg: 0.08`), workflow dot plane (`--px-depth-grid: 0.06`), and cobalt grid plane (`0.05`), all hard-clamped to `±44px` (`--px-max-shift`) and zeroed out under `prefers-reduced-motion: reduce`.
+Subtle physical depth is reinforced on desktop (`>= 768px`) by disciplined GPU-only vertical parallax (`transform: translate3d`) on non-content background planes whose depths come from `data-parallax` attributes in the HTML: hero pixel watermark (`0.08`), workflow dot plane (`0.06`), and cobalt grid plane (`0.05`). Vertical travel is hard-clamped to `±44px` by `MAX_SHIFT` in `public/assets/js/main.js` (the matching `--px-depth-bg`, `--px-depth-grid`, and `--px-max-shift` custom properties in `tokens.css` are reserved and unread at runtime) and zeroed out under `prefers-reduced-motion: reduce`.
 
 ### Shadow Vocabulary
 - **none** (`box-shadow: none`): Universal across buttons, plates, tables, sticky headers, and bays.
@@ -307,10 +310,19 @@ Machined hardware plates with zero-radius rules and stepped, mechanical feedback
 
 ### Sticky Utility Header & Timecode Margin Rail
 - **Utility Header (`.site-header`):** Sticky full-bleed `3.5rem` minimum bar on Dot-Matrix Putty with a 2px bottom boundary rule. Three-column CSS grid (`auto 1fr auto`) divided by 1px Hairline Rule gaps: brand cell (`24×30` pixel mark + `BOARDTAPE` + tag), horizontally scrollable primary nav with 2px Cobalt active underline, and full-height Bright Index Sheet GitHub CTA that fills Cobalt on hover. Wraps to 2 rows at `<= 720px`.
-- **Timecode Margin Rail (`.timecode-rail`):** Desktop-only (`>= 1200px`) sticky vertical navigation rail running down the right edge beside `<main>`. Displays tabular timecode ticks (`0.6875rem`) adapting to each page's section count and cadence (`00:00`–`03:30` at 30s steps on `/`; `00:00`–`02:00` through `00:00`–`05:00` at 1m steps on subpages), paired with horizontal tick marks (`10px × 2px`); active tick (`aria-current="location"`) widens to `16px` and turns bold Broadcast Cobalt.
+- **Timecode Margin Rail (`.timecode-rail`):** Desktop-only (`>= 1200px`) sticky vertical navigation rail running down the right edge beside `<main>`. Displays tabular timecode ticks (`0.6875rem`) adapting to each page's section count and cadence (`00:00`–`04:00` at 30s steps on `/`; `00:00`–`02:00` through `00:00`–`05:00` at 1m steps on subpages), paired with horizontal tick marks (`10px × 2px`); active tick (`aria-current="location"`) widens to `16px` and turns bold Broadcast Cobalt.
 
 ### Sample Archive Specimen (Signature Component)
-A framed archival index plate (`.specimen`) showcasing a live set's metadata, cue position, and chapter navigation. Outer 2px Graphite-Olive border on Bright Index Sheet with a Recessed LCD Panel topbar (`8px × 8px` Cobalt LED), two-column header with bold Cobalt timecode (`1.375rem`), a 16-segment LCD progress meter (`.specimen__meter`, `10px` tall blocks transitioning via `steps(4, end)` with Cobalt playhead `.is-head`), interactive chapter rows (`.chapter-btn`, `2.75rem` min-height, Cobalt Cue Highlight when `[aria-pressed="true"]`), and a two-column Recessed LCD Panel readout strip.
+A framed archival index plate (`.specimen`) showcasing a live set's metadata, cue position, and chapter navigation. Outer 2px Graphite-Olive border on Bright Index Sheet with a Recessed LCD Panel topbar (`8px × 8px` Cobalt LED), two-column header with bold Cobalt timecode (`1.375rem`), a 16-segment LCD progress meter (`.specimen__meter`, `10px` tall blocks transitioning via `steps(4, end)` with Cobalt playhead `.is-head`), interactive chapter rows (`.chapter-btn`, `2.75rem` min-height, Cobalt Cue Highlight with Pressed Cobalt `.chapter-btn__time` when `[aria-pressed="true"]`), and a two-column Recessed LCD Panel readout strip.
+
+### Pipeline Diagram
+A three-column ingestion diagram (`.pipeline-diagram`) framed in 2px Graphite-Olive on Bright Index Sheet with a Recessed LCD Panel topbar (`8px × 8px` Cobalt LED) and footer (`--status-ok` check mark). Its `.pipeline-grid` (`minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr)`, collapsing to 1 column at `<= 1024px`) pairs input items, a Broadcast Cobalt–headed durable processing core containing a 5-column `.pipeline-steps` job bar (2 columns at `<= 640px`), a 2-column `.pipeline-shortcuts` strip, and a 4-cell `#F7F7F0` `.pipeline-tape` output strip (wrapping `2×2` at `<= 480px`), and Ready-Green delivery outputs. Accented items and steps (`.pipeline-item--accent`, `.pipeline-step--accent`) fill with Cobalt Cue Highlight and use Pressed Cobalt text.
+
+### Plugin Architecture Dock
+A stacked hardware diagram (`.arch-dock`) inside `#architecture`, framed in 2px Graphite-Olive on Bright Index Sheet with a Recessed LCD Panel topbar and bottom `.arch-dock__legend`. From top to bottom it renders a 3-column Control Surface (`.arch-dock__controls`, 1 column at `<= 960px`), a Broadcast Cobalt Durable Core spine (`.arch-dock__core`, `data-theme-surface="accent"`, 4 Cobalt Bay Deep steps wrapping `2×2` at `<= 640px`), a desktop-only directional split bus (`.arch-dock__bus-split`, hidden at `<= 1024px`), and four 2px dashed-border `.arch-bay` plugin sockets (4 columns desktop, 2 at `<= 1024px`, 1 at `<= 640px`; Broadcast Cobalt for inbound `.arch-bay--in`, Ready Green for outbound `.arch-bay--out`) containing solid 1px built-in `.arch-chip` plates and dashed `.arch-chip--sdk` future/community chips.
+
+### UI Showcase & Lightbox
+An interactive screenshot browser (`.ui-showcase`) paired with mode toggle buttons (`.ui-mode-btn`, `2.625rem` min-height, 2px border, Broadcast Cobalt fill when `[aria-pressed="true"]`). The 2px Graphite-Olive `.ui-showcase` plate on Bright Index Sheet features a Recessed LCD Panel topbar (Cobalt LED, counter, `.ui-zoom-btn`), a flex `.ui-screen-strip` tab bar (2-column grid at `<= 720px`; active `.ui-screen-btn` uses Cobalt Cue Highlight fill, Pressed Cobalt text, and a 2px Broadcast Cobalt bottom border), and a caption/step footer (`.ui-step-btn`). Inside, `.ui-stage` (`data-theme-surface="dark"`) frames a `16 / 10` `.ui-window` (`max-width: 68rem`, border `oklch(0.450 0.018 125)` shifting to Cobalt on Hardware on hover) over a Matte Rack Bay dot plane (`oklch(0.920 0.014 115 / 0.11)` at `24px` pitch). Clicking `.ui-stage__trigger` opens `dialog.ui-lightbox` (`data-theme-surface="dark"`, `min(96vw, 1480px)`, `oklch(0.080 0.010 125 / 0.88)` backdrop, `ArrowLeft`/`ArrowRight` stepping). Home Assistant Ingress window frames (`data-ui-frame="ha-light"`, `.ui-ha-sidebar`, hidden at `<= 720px`) use Home Assistant's own hex colors (`#FFFFFF`, `#3C4043`, `#E0E0E0`, `#03A9F4`, `#E5F5FD`, `#0277BD`) on purpose to depict the host interface accurately.
 
 ### Hardware Deployment Bay & Cobalt Roadmap Bay
 - **Hardware Bay (`.bay-panel`):** Terminal Well Deep fill with an unpadded outer shell and 2px Hardware Rule border so full-bleed rows sit flush edge-to-edge: Matte Rack Bay header with `8px × 8px` Ready LED (`--status-ok-hw`), copyable CLI row (`.bay-copy-row`), and padded interior `.bay-panel__body` (`1.5rem 1rem`) containing the dashed readout placeholder box (`.bay-readout`) and 2-column spec grid (`.bay-spec-grid`).
@@ -318,7 +330,7 @@ A framed archival index plate (`.specimen`) showcasing a live set's metadata, cu
 
 ### Ruled Spec Tables & Ledgers
 - **Spec Table (`.table-scroll` / `.spec-table`):** Horizontal scroll container with 2px Graphite-Olive border on Bright Index Sheet (`min-width: 48rem`), sticky left row-header column (`position: sticky; left: 0`), Recessed LCD Panel thead, and row hover stepping back to Dot-Matrix Putty.
-- **Ledgers & Signal Bus (`.ledger-3col`, `.signal-bus`, `.arch-rows`, `.changelog-list`):** Edge-to-edge hairline-divided rows and columns with zero card margins; changelog entries pair a left metadata rail (`12–15.5rem`) with right-side summary, highlights, and underlined uppercase links.
+- **Ledgers (`.ledger-3col`, `.arch-rows`, `.changelog-list`):** Edge-to-edge hairline-divided rows and columns with zero card margins; changelog entries pair a left metadata rail (`12–15.5rem`) with right-side summary, highlights, and underlined uppercase links.
 
 ### Footer Cassette Deck (Signature Component)
 Centered inside the Recessed LCD Panel footer (`.cassette-deck`, max-width `54rem`) beneath a hairline divider: full-width inline SVG cassette with dual reels rotating via `steps(12, end)` when `[data-playing="true"]`, paired with transport controls (`Sound`, `Play/Pause`, `Side A/B`), a 5-bar stepped VU meter (`.deck-vu`, bars 1–4 Cobalt, bar 5 Ready Green), and a live Commit Mono `HH:MM:SS` counter. Unmuted audio toggle (`#cassette-sound[aria-pressed="true"]`) highlights in Ready / Copied Green.
@@ -327,7 +339,7 @@ Centered inside the Recessed LCD Panel footer (`.cassette-deck`, max-width `54re
 Inside the closing `.band--origin` section on `/`, crisp-edge SVG waveforms compare a dry front-of-house soundboard feed (Broadcast Cobalt) against an audience bootleg (Timecode Muted Ink), paired with a `#F7F7F0` writable console label tape strip (`.tape-strip`) divided by `1px dashed` hairline seams into four channels (`01`–`04`, highlighting `FOH L/R` in Broadcast Cobalt; wraps `2×2` at `<= 480px`).
 
 ### System Chrome & Focus/Motion States Across All Components
-Root scrollbars use `scrollbar-width: thin` tinted with Timecode Muted Ink over Recessed LCD Panel (`reset.css`). The keyboard `.skip-link` sits fixed off-screen until focused, landing at `top: var(--space-3); left: var(--gutter-x)` in Broadcast Cobalt with Cobalt Ink text. All interactive controls show a crisp `2px solid` focus-visible outline (`offset: 2px`, `-2px` on rail ticks) switching automatically via `[data-theme-surface]`: Broadcast Cobalt on light putty, Cobalt on Hardware inside dark bays, and Cobalt Ink inside Cobalt bands. Transitions use `150ms` snapped easing (`--ease-snap`) or `steps(4, end)` (`--ease-step`) for LCD meters; no animations persist under `prefers-reduced-motion: reduce`.
+Root scrollbars use `scrollbar-width: thin` tinted with Timecode Muted Ink over Recessed LCD Panel (`reset.css`). The keyboard `.skip-link` sits fixed off-screen until focused, landing at `top: var(--space-3); left: var(--gutter-x)` in Broadcast Cobalt with Cobalt Ink text. Most interactive controls show a crisp `2px solid` focus-visible outline (`offset: 2px`; `-2px` on `.timecode-tick`) switching automatically via `[data-theme-surface]`: Broadcast Cobalt on light putty, Cobalt on Hardware inside dark bays, and Cobalt Ink inside Cobalt bands. `.ui-stage__trigger:focus-visible` sets its own outline directly (`2px solid var(--accent-on-hardware)`, `outline-offset: -2px`). Transitions use `150ms` snapped easing (`--ease-snap`) or `steps(4, end)` (`--ease-step`) for LCD meters; no animations persist under `prefers-reduced-motion: reduce`.
 
 ## Do's and Don'ts
 
