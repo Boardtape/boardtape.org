@@ -5,11 +5,20 @@
   <subtitle>Release highlights and milestones for Boardtape.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://boardtape.org/changelog/feed.xml" />
   <link rel="alternate" type="text/html" href="https://boardtape.org/changelog/" />
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author>
     <name>Boardtape</name>
     <uri>https://boardtape.org</uri>
   </author>
+  <entry>
+    <id>https://boardtape.org/changelog/#release-0.1.0rc3</id>
+    <title>v0.1.0rc3 (Pre-release) — Boardtape 0.1.0rc3</title>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010rc3---2026-12-26" />
+    <category term="Pre-release" />
+    <summary>This third release candidate fixes what a review of every screen and a second round of testing found in `0.1.0rc2`. Subscriptions no longer miss new recordings or queue old ones, what you type is no longer lost when a session ends or a save is slow, Activity says why a job failed, and a new install is led through its first steps. It is for testing on a network you trust: please try it, and report what you find.</summary>
+    <content type="html">&lt;p&gt;This third release candidate fixes what a review of every screen and a second round of testing found in &lt;code&gt;0.1.0rc2&lt;/code&gt;. Subscriptions no longer miss new recordings or queue old ones, what you type is no longer lost when a session ends or a save is slow, Activity says why a job failed, and a new install is led through its first steps. It is for testing on a network you trust: please try it, and report what you find.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;A subscription remembers every recording it has seen, so a playlist that adds new items at the bottom gets them, and a deleted or private video no longer makes old recordings queue again.&lt;/li&gt;&lt;li&gt;What you type is kept: when a session ends, the screen comes back as it was after you sign in, and the chapter editor and a set&amp;#x27;s details no longer lose edits to a slow save or a stray link.&lt;/li&gt;&lt;li&gt;Activity shows why a job failed and which set and library it belongs to, with a count of the failed jobs; Settings, &lt;em&gt;Diagnostics&lt;/em&gt;, begins with its verdict and what to do about it.&lt;/li&gt;&lt;li&gt;A new install shows the steps that fill the archive: create a library, add a recording, and connect Music Assistant, whose form now says how, step by step.&lt;/li&gt;&lt;li&gt;A lost password for the Home Assistant app&amp;#x27;s own port can be reset from Settings, inside Home Assistant. On a phone, a timecode can be typed in the chapter editor, and an iPhone no longer zooms into a field.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010rc3---2026-12-26"&gt;Read full technical notes in CHANGELOG.md&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>https://boardtape.org/changelog/#release-0.1.0rc2</id>
     <title>v0.1.0rc2 (Pre-release) — Boardtape 0.1.0rc2</title>
