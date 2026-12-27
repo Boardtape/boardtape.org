@@ -46,7 +46,7 @@ The ruleset on `main` also requires the `validate` check of [`validate-changelog
 
 ## Contract Rules
 
-- **Triggers**: `Boardtape/boardtape` starts `changelog-sync.yml` with a `workflow_dispatch` on `main`, with no inputs. Every trigger does the same thing: a full refetch of `CHANGELOG.md` and a full rebuild, and nothing from the triggering event is ever used to build page content. That holds for the dispatch, the daily schedule, a manual run, and the `repository_dispatch` types `boardtape-changelog-updated` and `boardtape-release-published`, which the workflow still accepts but `Boardtape/boardtape` no longer sends.
+- **Triggers**: `Boardtape/boardtape` starts `changelog-sync.yml` with a `workflow_dispatch` on `main`, with no inputs. Every trigger (that dispatch, the daily schedule and a manual run) does the same thing: a full refetch of `CHANGELOG.md` and a full rebuild, and nothing from the triggering event is ever used to build page content. The workflow accepts no `repository_dispatch`: `Boardtape/boardtape` stopped sending one on 2026-12-27.
 - **Fixed sync PR branch**: [`changelog-sync.yml`](../../.github/workflows/changelog-sync.yml) uses a `changelog-sync` concurrency group (`cancel-in-progress: false`), resets `changelog/sync`, force-pushes with `GH_TOKEN` (`persist-credentials: false` on checkout), and creates a PR only if one is not already open.
 - **Daily fallback**: `schedule` (`17 4 * * *` UTC) catches any missed dispatch (for example, if Boardtape's release workflow creates a release without dispatching, or while the token is expired).
 - **PEP 440 versions & pre-releases**: Versions containing `a`, `b`, `rc`, or `dev` segments (e.g. `0.1.0a1`, `0.2.0rc1`) are automatically tagged as `Pre-release`.

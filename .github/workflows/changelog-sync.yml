@@ -1,14 +1,12 @@
 name: Sync Changelog
 
-# Note: repository_dispatch only triggers workflows on the default branch (main).
-# Both repository_dispatch event types are treated identically: refetch live
+# Boardtape/boardtape's notify-changelog.yml starts this workflow on main with a
+# workflow_dispatch, when its CHANGELOG.md changes or a release is published.
+# Every trigger is treated identically: refetch live
 # Boardtape/boardtape/main/CHANGELOG.md (public repo, no token needed) and rebuild
-# the entire changelog page and Atom feed without reading client_payload.
+# the entire changelog page and Atom feed. The workflow declares no inputs and
+# reads nothing from the event that started it.
 on:
-  repository_dispatch:
-    types:
-      - boardtape-changelog-updated
-      - boardtape-release-published
   workflow_dispatch:
   schedule:
     - cron: "17 4 * * *"
