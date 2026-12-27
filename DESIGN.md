@@ -346,6 +346,7 @@ Root scrollbars use `scrollbar-width: thin` tinted with Timecode Muted Ink over 
 ### Do:
 - **Do** keep all corner radii at `0px` (`--radius-none`) across buttons, cards, badges, tables, and hardware bays.
 - **Do** write **Boardtape** as one word, capitalized, never "Board Tape" or "boardTape".
+- **Do** call Boardtape (the software) an **"archiver"**, never "an archive"; reserve **"archive"** for what Boardtape creates (the user's collection of recordings).
 - **Do** keep the `16×20` pixel mark sharp using inline SVGs with `shape-rendering="crispEdges"` or integer-scaled PNGs with `image-rendering: pixelated`.
 - **Do** match mark variants to surface contrast: Cobalt + Ink or Ink on light putty/white backgrounds; pure white on Matte Rack Bay dark or Broadcast Cobalt surfaces.
 - **Do** author and reference colors through the canonical OKLCH tokens in `public/assets/css/tokens.css`, preserving surface-aware focus outlines via `[data-theme-surface]`.
@@ -361,3 +362,4 @@ Root scrollbars use `scrollbar-width: thin` tinted with Timecode Muted Ink over 
 - **Don't** dilute Broadcast Cobalt by spraying it across body prose borders or decorative chips inside light putty bands.
 - **Don't** omit sticky first-column pinning or horizontal scroll containment (`.table-scroll`) on multi-column spec tables below desktop widths.
 - **Don't** hardcode dark-only or cobalt-only focus rings; always let `[data-theme-surface]` adapt `:focus-visible` contrast.
+- **Don't** refer to Boardtape (the software) as "an archive" (write *"self-hosted archiver for DJ sets"*, not *"self-hosted archive for DJ sets"*).
