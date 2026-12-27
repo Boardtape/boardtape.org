@@ -5,6 +5,28 @@
   "site_url": "https://boardtape.org",
   "entries": [
     {
+      "id": "release-0.1.0rc3",
+      "date": "2026-12-26",
+      "kind": "release",
+      "version": "0.1.0rc3",
+      "prerelease": true,
+      "preview": false,
+      "title": "Boardtape 0.1.0rc3",
+      "summary_paragraphs": [
+        "This third release candidate fixes what a review of every screen and a second round of testing found in `0.1.0rc2`. Subscriptions no longer miss new recordings or queue old ones, what you type is no longer lost when a session ends or a save is slow, Activity says why a job failed, and a new install is led through its first steps. It is for testing on a network you trust: please try it, and report what you find."
+      ],
+      "summary": "This third release candidate fixes what a review of every screen and a second round of testing found in `0.1.0rc2`. Subscriptions no longer miss new recordings or queue old ones, what you type is no longer lost when a session ends or a save is slow, Activity says why a job failed, and a new install is led through its first steps. It is for testing on a network you trust: please try it, and report what you find.",
+      "highlights": [
+        "A subscription remembers every recording it has seen, so a playlist that adds new items at the bottom gets them, and a deleted or private video no longer makes old recordings queue again.",
+        "What you type is kept: when a session ends, the screen comes back as it was after you sign in, and the chapter editor and a set's details no longer lose edits to a slow save or a stray link.",
+        "Activity shows why a job failed and which set and library it belongs to, with a count of the failed jobs; Settings, *Diagnostics*, begins with its verdict and what to do about it.",
+        "A new install shows the steps that fill the archive: create a library, add a recording, and connect Music Assistant, whose form now says how, step by step.",
+        "A lost password for the Home Assistant app's own port can be reset from Settings, inside Home Assistant. On a phone, a timecode can be typed in the chapter editor, and an iPhone no longer zooms into a field."
+      ],
+      "changelog_url": "https://github.com/Boardtape/boardtape/blob/main/CHANGELOG.md#010rc3---2026-12-26",
+      "release_url": "https://github.com/Boardtape/boardtape/releases/tag/v0.1.0rc3"
+    },
+    {
       "id": "release-0.1.0rc2",
       "date": "2026-12-24",
       "kind": "release",
