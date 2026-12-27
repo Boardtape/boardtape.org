@@ -148,7 +148,7 @@
               </div>
 
               <ul class="hero__meta-strip" aria-label="Compatibility summary">
-                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Phase 0 Core</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Phase 1 · Pre-release</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>MP4/M4A Chapters</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>.CUE Sidecars</li>
                 <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Music Assistant + Webhooks</li>
@@ -162,7 +162,7 @@
                     <span class="specimen__led" aria-hidden="true"></span>
                     Compatibility Overview
                   </span>
-                  <span>Phase 0 -> Phase 3</span>
+                  <span>Phase 1 -> Phase 3</span>
                 </div>
 
                 <div class="manifest-rows">
@@ -173,13 +173,13 @@
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">02 // Containers</span>
-                    <span class="manifest-row__val">.m4a, .mp3, .flac + .cue</span>
-                    <span class="manifest-row__count stamp">4 outputs</span>
+                    <span class="manifest-row__val">.m4a + .cue sidecar</span>
+                    <span class="manifest-row__count stamp">2 outputs</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">03 // Tracklists</span>
-                    <span class="manifest-row__val">1001TL, YT, CUE, JSON, CSV</span>
-                    <span class="manifest-row__count stamp">5 parsers</span>
+                    <span class="manifest-row__val">1001TL, YT, CUE, JSON</span>
+                    <span class="manifest-row__count stamp">4 parsers</span>
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">04 // Targets</span>
@@ -249,8 +249,8 @@
                   <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Optional</span></td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Native API (P1)</span></td>
-                  <td>Primary Phase 1 target. Boardtape triggers a library rescan when a recording is published.</td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Native API</span></td>
+                  <td>Primary integration. Boardtape triggers a library rescan when a recording is published.</td>
                 </tr>
                 <tr data-filter-item data-filter-tags="server hook">
                   <th scope="row">
@@ -261,7 +261,7 @@
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via Client</span></td>
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via Client</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Not Indexed</span></td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook</span></td>
                   <td>Indexes normalized tags and cover art; pair with Symfonium or Tempo for chapter scrubbing.</td>
                 </tr>
                 <tr data-filter-item data-filter-tags="server hook">
@@ -273,7 +273,7 @@
                   <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Ignored</span></td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook</span></td>
                   <td>Reads M4A/M4B chapter markers cleanly; atomic rename publishing avoids half-written scans.</td>
                 </tr>
                 <tr data-filter-item data-filter-tags="server client hook">
@@ -285,7 +285,7 @@
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Partial</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Limited</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>Ignored</span></td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook</span></td>
                   <td>Tags and artwork import reliably; chapter navigation is strongest in Plex-backed audiobook clients.</td>
                 </tr>
                 <tr data-filter-item data-filter-tags="client">
@@ -333,7 +333,7 @@
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via MA</span></td>
                   <td><span class="status-badge status-badge--partial"><span class="status-badge__dot" aria-hidden="true"></span>Via MA</span></td>
                   <td><span class="status-badge status-badge--muted"><span class="status-badge__dot" aria-hidden="true"></span>N/A</span></td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook (P1)</span></td>
+                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Webhook</span></td>
                   <td>Receives generic publish webhooks for dashboards, alerts, and Music Assistant automations.</td>
                 </tr>
               </tbody>
@@ -363,8 +363,9 @@
           <div class="band-header">
             <h2 id="formats-title" class="band-header__title">Containers, metadata, and tracklists.</h2>
             <p class="band-header__summary">
-              Boardtape keeps your audio inspectable on disk without a proprietary database wrapper. Phase 0 already
-              ships the core chapter planner, CUE renderer, MP4 chapter embedder, tagging, and tracklist parser.
+              Boardtape keeps your audio inspectable on disk without a proprietary database wrapper. The Phase 1
+              release candidate ships the chapter planner, CUE renderer, MP4 chapter embedder, tagging, and tracklist
+              parsers for testing on a network you trust.
             </p>
           </div>
 
@@ -385,26 +386,8 @@
                     <span class="spec-table__sub">AAC / ALAC</span>
                   </th>
                   <td>In + Out</td>
-                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Phase 0 Core</span></td>
-                  <td>Primary long-form container with embedded MP4 chapters, normalized tags, cover artwork, and matching <code>.cue</code> sidecar.</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>.mp3</code>
-                    <span class="spec-table__sub">MPEG Audio</span>
-                  </th>
-                  <td>In + Out</td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Core + Planned</span></td>
-                  <td>Ingested via <code>import-dir</code> with ID3 tags, cover art, and <code>.cue</code> sidecar. ID3v2 <code>CHAP</code> chapter frames are planned.</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>.flac</code>
-                    <span class="spec-table__sub">Lossless</span>
-                  </th>
-                  <td>In + Out</td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Phase 1</span></td>
-                  <td>Ingested from existing local libraries via <code>import-dir</code>, tagged with Vorbis comments, cover artwork, and <code>.cue</code> sidecar.</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td>Primary long-form container with embedded MP4 chapters, normalized tags, cover artwork, and matching <code>.cue</code> sidecar. Local imports via <code>import-dir</code> accept yt-dlp-named <code>.m4a</code> files (<code>Title [id].m4a</code>).</td>
                 </tr>
                 <tr>
                   <th scope="row">
@@ -412,26 +395,17 @@
                     <span class="spec-table__sub">CUE Sheet</span>
                   </th>
                   <td>In + Out</td>
-                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Phase 0 Core</span></td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
                   <td>Named after the recording. Merges <code>w/</code> co-played rows into one chapter and preserves unparsable rows as <code>REM SKIPPED</code>.</td>
                 </tr>
                 <tr>
                   <th scope="row">
-                    <code>.info.json</code>
-                    <span class="spec-table__sub">yt-dlp Metadata</span>
-                  </th>
-                  <td>In (import-dir)</td>
-                  <td><span class="status-badge status-badge--accent"><span class="status-badge__dot" aria-hidden="true"></span>Phase 1</span></td>
-                  <td>Read alongside existing audio during <code>import-dir</code> so archived sets are adopted without re-downloading source files.</td>
-                </tr>
-                <tr>
-                  <th scope="row">
                     Tracklists
-                    <span class="spec-table__sub">1001TL · YT · JSON · CSV</span>
+                    <span class="spec-table__sub">1001TL · YT · CUE · JSON</span>
                   </th>
                   <td>In</td>
-                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Core + Phase 1</span></td>
-                  <td>Client-side 1001tracklists bookmarklet (no server scraping), YouTube chapters and description timestamps, CUE, JSON, and CSV.</td>
+                  <td><span class="status-badge status-badge--ok"><span class="status-badge__dot" aria-hidden="true"></span>Supported</span></td>
+                  <td>Client-side 1001tracklists bookmarklet (including its downloaded <code>.json</code> file; no server scraping), YouTube chapters and description timestamps, and CUE files.</td>
                 </tr>
               </tbody>
             </table>
@@ -455,13 +429,13 @@
           <div class="source-grid">
             <article class="source-bay">
               <div class="source-bay__head">
-                <span class="source-bay__tag stamp">Phase 0 – Phase 1</span>
-                <span class="source-bay__status stamp">Homelab Parity</span>
+                <span class="source-bay__tag stamp">Phase 1 · v0.1 (now)</span>
+                <span class="source-bay__status stamp">Release Candidate</span>
               </div>
               <h3 class="source-bay__title">Core local &amp; YouTube ingest</h3>
               <ul class="source-bay__list">
-                <li><strong><code>import-dir</code>:</strong> Adopt, copy, or move existing <code>.m4a</code>, <code>.mp3</code>, and <code>.flac</code> libraries with <code>--dry-run</code> first.</li>
-                <li><strong>YouTube Source:</strong> Playlists, channels, and single URLs, cookie-free by default and strictly without DRM circumvention.</li>
+                <li><strong><code>import-dir</code>:</strong> Import existing yt-dlp-named <code>.m4a</code> files (<code>Title [id].m4a</code>) with <code>--dry-run</code> first; originals are only read.</li>
+                <li><strong>YouTube Source:</strong> Single recordings, playlists, and channels, cookie-free by default, with scheduled subscriptions and no DRM circumvention.</li>
                 <li><strong>Bookmarklet:</strong> Client-side 1001tracklists extractor sending parsed setlists straight to your Ingest screen.</li>
                 <li><strong>Chapter Auto-Sources:</strong> YouTube chapters and description timestamps parsed automatically.</li>
               </ul>
@@ -547,7 +521,7 @@
                   </div>
                   <div class="bay-spec">
                     <span class="bay-spec__k stamp">Write Semantics</span>
-                    <span class="bay-spec__v mono">Copy mode default · Atomic rename only</span>
+                    <span class="bay-spec__v mono">Originals read-only · Atomic rename only</span>
                   </div>
                 </div>
 
