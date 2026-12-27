@@ -1,7 +1,7 @@
 {
   "name": "Boardtape",
   "short_name": "Boardtape",
-  "description": "Open-source, self-hosted live performance archive for DJ sets, concerts, festival streams, and radio sessions.",
+  "description": "Open-source, self-hosted live performance archiver for DJ sets, concerts, festival streams, and radio sessions.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#DFE1D4",

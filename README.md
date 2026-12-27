@@ -1,6 +1,6 @@
 # boardtape.org
 
-Standalone static marketing site for **[Boardtape](https://github.com/Boardtape/boardtape)**, an open-source, self-hosted live performance archive for DJ sets, concerts, festival streams, and radio sessions.
+Standalone static marketing site for **[Boardtape](https://github.com/Boardtape/boardtape)**, an open-source, self-hosted live performance archiver for DJ sets, concerts, festival streams, and radio sessions.
 
 Built with plain semantic HTML, CSS custom properties, and minimal vanilla JavaScript. No bundler, framework, or build step required.
 
