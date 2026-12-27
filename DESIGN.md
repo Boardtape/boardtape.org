@@ -2,7 +2,7 @@
 name: "Boardtape"
 description: "Broadcast LCD Putty & Cobalt visual system for Boardtape, a self-hosted live performance archiver."
 colors:
-  broadcast-cobalt: "oklch(0.455 0.195 262)"
+  broadcast-cobalt: "oklch(0.470 0.190 262)"
   pressed-cobalt: "oklch(0.395 0.185 262)"
   cobalt-ink: "oklch(0.975 0.006 115)"
   cobalt-cue-highlight: "oklch(0.845 0.045 256)"
@@ -189,7 +189,7 @@ The aesthetic rejects three common visual traps: glossy consumer streaming UI (n
 Boardtape's palette pairs warm olive-tinted hardware putty neutrals with dark graphite-olive ink and a single disciplined **Broadcast Cobalt** signal hue, authored in OKLCH for predictable perceptual contrast (WCAG AA verified in `public/assets/css/tokens.css`). The root sets `color-scheme: light`—Boardtape is light-first with intentional inverted dark hardware bands, not a global dark-mode interface. Text selection (`::selection`) fills with Broadcast Cobalt and Cobalt Ink on light surfaces, inverting to Cobalt Ink fill with Broadcast Cobalt text inside `[data-theme-surface="accent"]` bands.
 
 ### Primary
-- **Broadcast Cobalt** (`oklch(0.455 0.195 262)` / `#154FC3`): Primary brand mark, primary CTA fills, active cue indicators, active filter states, selection backgrounds, and full-bleed roadmap and ecosystem bands.
+- **Broadcast Cobalt** (`oklch(0.470 0.190 262)` / `#154FC3`): Primary brand mark, primary CTA fills, active cue indicators, active filter states, selection backgrounds, and full-bleed roadmap and ecosystem bands.
 - **Pressed Cobalt** (`oklch(0.395 0.185 262)`): Hover and pressed state for Broadcast Cobalt buttons and light-surface cobalt links.
 - **Cobalt Ink** (`oklch(0.975 0.006 115)`): High-contrast foreground text and rules on Broadcast Cobalt surfaces.
 - **Cobalt Cue Highlight** (`oklch(0.845 0.045 256)`): Soft active-row highlight inside the interactive Sample Archive Specimen.

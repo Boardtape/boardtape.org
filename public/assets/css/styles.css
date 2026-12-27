@@ -655,7 +655,7 @@
 }
 
 .chapter-btn[aria-pressed="true"] .chapter-btn__time {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .chapter-btn__label {
@@ -787,7 +787,7 @@
 }
 
 .ledger-col__code {
-  color: var(--accent);
+  color: var(--accent-hover);
   font-weight: 700;
 }
 
@@ -981,7 +981,7 @@
 }
 
 .pipeline-item--accent .pipeline-item__title {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .pipeline-item--ok .pipeline-item__title {
@@ -1061,7 +1061,7 @@
 
 .pipeline-step--accent .pipeline-step__num,
 .pipeline-step--accent .pipeline-step__name {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .pipeline-step--ok .pipeline-step__num,
@@ -2550,11 +2550,11 @@
 }
 
 .footer-col__link:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .footer-col__link[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-hover);
   font-weight: 700;
 }
 
@@ -2588,7 +2588,7 @@
 }
 
 .footer-colophon__link:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
   border-bottom-color: var(--accent);
 }
 
@@ -3022,7 +3022,7 @@
 
 .ui-screen-btn[aria-pressed="true"] {
   background-color: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-hover);
   border-bottom: var(--rule-heavy) solid var(--accent);
 }
 
