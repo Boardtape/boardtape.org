@@ -515,6 +515,7 @@
         soundOn = !soundOn;
         if (soundOn) {
           unlockAudio();
+          window.dispatchEvent(new CustomEvent("boardtape:cassette-unmute"));
         }
         if (soundOn && !playing) {
           playing = true;
@@ -526,6 +527,13 @@
         announce(soundOn ? `Audio unmuted: ${SIDES[activeKey].btnText} loop playing.` : "Audio muted.");
       });
     }
+
+    window.addEventListener("boardtape:film-play", () => {
+      if (!soundOn) return;
+      soundOn = false;
+      stopAudio();
+      syncSoundState();
+    });
 
     playBtn.addEventListener("click", () => {
       playing = !playing;
@@ -855,36 +863,117 @@
 
     const videos = [];
 
+    const hydratePoster = (video) => {
+      const deferred = video.dataset.poster;
+      if (!deferred || video.getAttribute("poster")) return;
+      video.poster = deferred;
+    };
+
+    const posterObserver =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                hydratePoster(entry.target);
+                posterObserver.unobserve(entry.target);
+              }
+            },
+            { rootMargin: "400px 0px" }
+          )
+        : null;
+
+    window.addEventListener("boardtape:cassette-unmute", () => {
+      for (const v of videos) {
+        if (!v.paused) v.pause();
+      }
+    });
+
     for (const stage of stages) {
       const video = stage.querySelector("video.film__video");
       const playBtn = stage.querySelector("[data-film-play]");
       if (!video || !playBtn) continue;
 
+      const labelEl = playBtn.querySelector(".film__play-label");
+      const defaultLabel = labelEl ? labelEl.textContent : "Play";
+      const replayLabel = defaultLabel.replace(/^Play\b/i, "Replay");
+
       videos.push(video);
+      video.tabIndex = -1;
       video.controls = false;
       playBtn.hidden = false;
 
+      if (video.dataset.poster) {
+        if (posterObserver) {
+          posterObserver.observe(video);
+        } else {
+          hydratePoster(video);
+        }
+      }
+
+      const restorePlayButton = (text, announceMsg) => {
+        if (labelEl) labelEl.textContent = text;
+        playBtn.disabled = false;
+        playBtn.removeAttribute("aria-busy");
+        playBtn.hidden = false;
+        if (announceMsg) announce(announceMsg);
+      };
+
       const activateAndPlay = () => {
+        hydratePoster(video);
+        playBtn.setAttribute("aria-busy", "true");
+        playBtn.disabled = true;
+        if (labelEl) labelEl.textContent = "Loading…";
         video.controls = true;
-        playBtn.hidden = true;
+        video.tabIndex = 0;
         const result = video.play();
         if (result && typeof result.catch === "function") {
           result.catch(() => {
-            // Keep native controls visible if playback is blocked.
+            restorePlayButton(
+              defaultLabel,
+              "Could not start playback. Use the player controls or download link."
+            );
           });
         }
-        video.focus({ preventScroll: true });
       };
 
       playBtn.addEventListener("click", activateAndPlay);
+
       video.addEventListener("play", () => {
-        video.controls = true;
-        playBtn.hidden = true;
         for (const other of videos) {
           if (other !== video && !other.paused) {
             other.pause();
           }
         }
+        window.dispatchEvent(new CustomEvent("boardtape:film-play"));
+      });
+
+      video.addEventListener("playing", () => {
+        const shouldFocusVideo =
+          document.activeElement === playBtn || document.activeElement === document.body;
+        video.controls = true;
+        video.tabIndex = 0;
+        playBtn.hidden = true;
+        playBtn.disabled = false;
+        playBtn.removeAttribute("aria-busy");
+        if (labelEl) labelEl.textContent = defaultLabel;
+        if (shouldFocusVideo) {
+          window.requestAnimationFrame(() => video.focus({ preventScroll: true }));
+        }
+        announce(`Playing ${video.getAttribute("aria-label") || "film"}.`);
+      });
+
+      video.addEventListener("ended", () => {
+        video.controls = false;
+        video.tabIndex = -1;
+        restorePlayButton(replayLabel, "Film ended. Press Replay to watch again.");
+        playBtn.focus({ preventScroll: true });
+      });
+
+      video.addEventListener("error", () => {
+        video.controls = true;
+        video.tabIndex = 0;
+        restorePlayButton(defaultLabel, "Could not load film. Use the download link below.");
       });
     }
   }

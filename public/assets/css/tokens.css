@@ -58,6 +58,7 @@
   --rule-hairline-color: oklch(0.695 0.022 118);  /* Internal grid rule */
   --rule-strong-color:   oklch(0.190 0.020 125);  /* Band boundary rule */
   --rule-hw-color:       oklch(0.295 0.016 125);  /* Dark bay grid rule */
+  --rule-hw-frame:       oklch(0.450 0.018 125);  /* Dark monitor / window frame */
   --pixel-watermark:     oklch(0.190 0.020 125 / 0.055);
   --pixel-grid-dot:      oklch(0.190 0.020 125 / 0.11);
 
@@ -110,6 +111,7 @@
   --band-pad-y:       clamp(3.25rem, 6vw, 6.25rem);
   --band-pad-tight:   clamp(1.5rem, 3vw, 2.75rem);
   --header-height:    3.5rem;
+  --scroll-offset:    var(--header-height);
 
   --split-hero:       minmax(0, 1.28fr) minmax(0, 1fr);
   --split-ledger:     minmax(0, 0.72fr) minmax(0, 1.28fr);

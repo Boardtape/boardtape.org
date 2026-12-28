@@ -16,7 +16,7 @@
 }
 
 .band[id] {
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: var(--scroll-offset);
 }
 
 .band--hero {
@@ -398,6 +398,10 @@
 }
 
 @media (max-width: 720px) {
+  :root {
+    --scroll-offset: 6.25rem;
+  }
+
   .site-header__grid {
     grid-template-columns: 1fr auto;
   }
@@ -3040,7 +3044,7 @@
 .ui-window {
   max-width: 68rem;
   margin-inline: auto;
-  border: var(--rule-heavy) solid oklch(0.450 0.018 125);
+  border: var(--rule-heavy) solid var(--rule-hw-frame);
   background-color: var(--bg-hardware-deep);
   transition: border-color var(--dur-fast) var(--ease-snap);
 }
@@ -3067,7 +3071,7 @@
 .ui-window__dot {
   width: 8px;
   height: 8px;
-  border: 1px solid oklch(0.450 0.018 125);
+  border: 1px solid var(--rule-hw-frame);
   background-color: var(--bg-hardware);
 }
 
@@ -3237,7 +3241,7 @@ dialog.ui-lightbox {
   width: min(96vw, 1480px);
   max-width: min(96vw, 1480px);
   max-height: 94dvh;
-  border: var(--rule-heavy) solid oklch(0.450 0.018 125);
+  border: var(--rule-heavy) solid var(--rule-hw-frame);
   border-radius: var(--radius-none);
   background-color: var(--bg-hardware);
   color: var(--ink-on-hardware);
@@ -3337,7 +3341,7 @@ dialog.ui-lightbox::backdrop {
   height: auto;
   max-height: calc(94dvh - 8.5rem);
   object-fit: contain;
-  border: var(--rule-hairline) solid oklch(0.450 0.018 125);
+  border: var(--rule-hairline) solid var(--rule-hw-frame);
   background-color: var(--bg-hardware-deep);
 }
 
@@ -3457,6 +3461,10 @@ dialog.ui-lightbox::backdrop {
 }
 
 /* Film band */
+.band--film {
+  padding-block: var(--space-8);
+}
+
 .band-header--hardware {
   border-bottom-color: var(--rule-hw-color);
 }
@@ -3466,12 +3474,55 @@ dialog.ui-lightbox::backdrop {
 }
 
 .film {
-  max-width: 68rem;
-  margin: var(--space-8) auto 0;
+  width: 100%;
+  max-width: clamp(20rem, calc((100svh - 25rem) * 16 / 9), 64rem);
+  margin: var(--space-5) auto 0;
+  border: var(--rule-heavy) solid var(--rule-hw-frame);
+  border-radius: var(--radius-none);
+  background-color: var(--bg-hardware-deep);
+  transition: border-color var(--dur-fast) var(--ease-snap);
+}
+
+.film:has(.film__play:hover) {
+  border-color: var(--accent-on-hardware);
+}
+
+.film:has(.film__play:focus-visible) {
+  outline: 2px solid var(--accent-on-hardware);
+  outline-offset: 3px;
+}
+
+.film__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: 0.55rem var(--space-4);
+  border-bottom: var(--rule-hairline) solid var(--rule-hw-color);
+  background-color: var(--bg-hardware);
+  color: var(--ink-on-hw-muted);
+  font-size: 0.6875rem;
+}
+
+.film__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink-on-hardware);
+  font-weight: 700;
+}
+
+.film__led {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background-color: var(--accent-on-hardware);
 }
 
 .film__stage {
   position: relative;
+  background-color: var(--bg-hardware-deep);
 }
 
 .film__video {
@@ -3479,26 +3530,25 @@ dialog.ui-lightbox::backdrop {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: var(--rule-heavy) solid oklch(0.450 0.018 125);
+  border: 0;
   border-radius: var(--radius-none);
   background-color: var(--bg-hardware-deep);
-  transition: border-color var(--dur-fast) var(--ease-snap);
 }
 
 .film__video:focus-visible {
   outline: 2px solid var(--accent-on-hardware);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .film__play {
   position: absolute;
-  inset: var(--rule-heavy);
+  inset: 0;
   display: grid;
-  place-items: center;
-  padding: var(--space-4);
+  place-items: end;
+  padding: var(--space-4) var(--space-4) calc(12.5% + var(--space-3));
   border: 0;
   border-radius: var(--radius-none);
-  background-color: oklch(0.080 0.010 125 / 0.18);
+  background-color: transparent;
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease-snap);
 }
@@ -3507,25 +3557,22 @@ dialog.ui-lightbox::backdrop {
   display: none;
 }
 
-.film__play:hover {
-  background-color: oklch(0.080 0.010 125 / 0.34);
-}
-
+.film__play:hover,
 .film__play:focus-visible {
-  outline: 2px solid var(--accent-on-hardware);
-  outline-offset: -2px;
+  background-color: oklch(0.080 0.010 125 / 0.16);
+  outline: none;
 }
 
-.film__stage:has(.film__play:hover) .film__video {
-  border-color: var(--accent-on-hardware);
+.film__play[disabled] {
+  cursor: wait;
 }
 
 .film__play-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 3.5rem;
-  padding: var(--space-3) var(--space-5);
+  min-height: 3.125rem;
+  padding: 0.65rem 1.25rem;
   border: var(--rule-heavy) solid var(--accent-ink);
   border-radius: var(--radius-none);
   background-color: var(--accent);
@@ -3544,30 +3591,79 @@ dialog.ui-lightbox::backdrop {
   background-color: var(--accent-hover);
 }
 
+.film__play:focus-visible .film__play-badge {
+  outline: 2px solid var(--accent-on-hardware);
+  outline-offset: 3px;
+}
+
 .film__caption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  padding: 0.55rem var(--space-4);
+  border-top: var(--rule-hairline) solid var(--rule-hw-color);
+  background-color: var(--bg-hardware);
   color: var(--ink-on-hw-muted);
+  font-size: 0.6875rem;
 }
 
 .film__text {
-  max-width: 68rem;
+  width: 100%;
+  max-width: clamp(20rem, calc((100svh - 25rem) * 16 / 9), 64rem);
   margin: var(--space-4) auto 0;
   color: var(--ink-on-hw-muted);
 }
 
 .film__text summary {
-  width: fit-content;
-  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  border: var(--rule-hairline) solid var(--rule-hw-color);
+  border-radius: var(--radius-none);
+  background-color: var(--bg-hardware-deep);
   color: var(--ink-on-hardware);
+  font-family: var(--font-mono);
+  font-size: var(--text-stamp);
+  font-weight: 700;
+  letter-spacing: var(--track-stamp);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-snap),
+    border-color var(--dur-fast) var(--ease-snap),
+    color var(--dur-fast) var(--ease-snap);
+}
+
+.film__text summary::-webkit-details-marker {
+  display: none;
+}
+
+.film__text summary:hover {
+  border-color: var(--ink-on-hardware);
+  background-color: var(--ink-on-hardware);
+  color: var(--bg-hardware);
+}
+
+.film__chevron {
+  transition: transform var(--dur-fast) var(--ease-snap);
+}
+
+.film__text[open] .film__chevron {
+  transform: rotate(90deg);
 }
 
 .film__text p {
   max-width: var(--measure-prose);
-  margin-top: var(--space-3);
+  margin-top: 0;
+  padding: var(--space-4);
+  border: var(--rule-hairline) solid var(--rule-hw-color);
+  border-top: 0;
+  background-color: var(--bg-hardware-deep);
+  color: var(--ink-on-hw-muted);
 }
 
 /* Home Assistant's own dark theme, for the ha-dark window frame */
@@ -3592,28 +3688,90 @@ dialog.ui-lightbox::backdrop {
   font-weight: 700;
 }
 
-/* Films beside a short text, under the screenshots */
+/* Walkthrough films section, ruled below the screenshots */
+.film-section {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: var(--rule-heavy) solid var(--rule-strong-color);
+}
+
+.film-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.film-section__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: var(--leading-h3);
+  color: var(--ink-primary);
+}
+
+.film-section__desc {
+  max-width: var(--measure-prose);
+  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+}
+
 .film-items {
   display: grid;
   gap: var(--space-8);
-  margin-top: var(--space-10);
+  margin-top: var(--space-8);
 }
 
 .film-item {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  grid-template-areas: "media body";
   gap: var(--space-6);
   align-items: start;
+  scroll-margin-top: calc(var(--scroll-offset) + var(--space-4));
 }
 
-.film-item .film,
-.film-item .film__text {
+.film-item + .film-item {
+  padding-top: var(--space-8);
+  border-top: var(--rule-hairline) solid var(--rule-hairline-color);
+}
+
+.film-item > .film {
+  grid-area: media;
   max-width: none;
   margin: 0;
+  border-color: var(--rule-strong-color);
+  background-color: var(--bg-elevated);
 }
 
-.film-item .film__video {
-  border-color: var(--rule-strong-color);
+.film-item > .film-item__body {
+  grid-area: body;
+}
+
+.film-item .film:has(.film__play:hover) {
+  border-color: var(--accent);
+}
+
+.film-item .film:has(.film__play:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.film-item .film__topbar {
+  border-bottom: var(--rule-heavy) solid var(--rule-strong-color);
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.film-item .film__badge {
+  color: var(--ink-primary);
+}
+
+.film-item .film__led {
+  background-color: var(--accent);
 }
 
 .film-item .film__video:focus-visible {
@@ -3625,25 +3783,39 @@ dialog.ui-lightbox::backdrop {
   padding: var(--space-4);
 }
 
-.film-item .film__play:focus-visible {
+.film-item .film__play:focus-visible .film__play-badge {
   outline-color: var(--accent);
 }
 
-.film-item .film__stage:has(.film__play:hover) .film__video {
-  border-color: var(--accent);
-}
-
-.film-item .film__caption,
-.film-item .film__text {
+.film-item .film__caption {
+  border-top-color: var(--rule-hairline-color);
+  background-color: var(--bg-elevated);
   color: var(--ink-muted);
 }
 
-.film-item .film__caption {
-  margin-top: var(--space-3);
+.film-item .film__text {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: var(--ink-secondary);
 }
 
 .film-item .film__text summary {
+  border-color: var(--rule-strong-color);
+  background-color: var(--bg-elevated);
   color: var(--ink-primary);
+}
+
+.film-item .film__text summary:hover {
+  border-color: var(--ink-primary);
+  background-color: var(--ink-primary);
+  color: var(--bg-elevated);
+}
+
+.film-item .film__text p {
+  border-color: var(--rule-hairline-color);
+  background-color: var(--bg-elevated);
+  color: var(--ink-secondary);
 }
 
 .film-item__body {
@@ -3664,14 +3836,51 @@ dialog.ui-lightbox::backdrop {
 @media (max-width: 860px) {
   .film-item {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "body"
+      "media";
     gap: var(--space-4);
+  }
+
+  .film-item__summary {
+    max-width: var(--measure-prose);
   }
 }
 
 @media (max-width: 540px) {
+  #film .film__play {
+    position: static;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-top: var(--rule-heavy) solid var(--rule-hw-color);
+    background-color: var(--accent);
+  }
+
+  #film .film__play:hover,
+  #film .film__play:focus-visible {
+    background-color: var(--accent-hover);
+  }
+
+  #film .film__play-badge {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    min-height: 2.875rem;
+    padding: 0.65rem var(--space-4);
+    gap: var(--space-2);
+    border: 0;
+    background-color: transparent;
+    font-size: var(--text-stamp);
+  }
+
+  #film .film__play:focus-visible .film__play-badge {
+    outline: none;
+  }
+
   .film__play-badge {
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-4);
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
     gap: var(--space-2);
     font-size: var(--text-stamp);
   }
