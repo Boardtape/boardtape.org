@@ -1211,8 +1211,52 @@
             </div>
           </div>
 
-          <!-- 4.6. Film: Home Assistant -->
+          <!-- 4.6. Films: Own Server & Home Assistant -->
           <div class="film-items">
+            <article id="film-own-server" class="film-item" aria-labelledby="film-own-server-title">
+              <figure class="film">
+                <div class="film__stage">
+                  <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
+                    poster="/assets/video/boardtape-own-server-poster.webp" aria-label="Film about Boardtape on your own server, 1 minute 30 seconds, with music"
+                    aria-describedby="film-own-server-text">
+                    <source src="/assets/video/boardtape-own-server.mp4" type="video/mp4">
+                    <a href="/assets/video/boardtape-own-server.mp4">Download the film (MP4, 15 MB)</a>
+                  </video>
+                  <button type="button" class="film__play" data-film-play aria-label="Play own server film (1:30)" hidden>
+                    <span class="film__play-badge">
+                      <svg class="icon" width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                        <polygon points="2,1 11,6 2,11" />
+                      </svg>
+                      <span class="film__play-label">Play · 1:30</span>
+                    </span>
+                  </button>
+                </div>
+                <figcaption class="film__caption stamp">
+                  <span>1 Minute 30 Seconds · Music, No Narration</span>
+                  <span>Performers &amp; Sets Are Invented</span>
+                </figcaption>
+              </figure>
+              <div class="film-item__body">
+                <h3 id="film-own-server-title" class="film-item__title">On your own server in 90 seconds.</h3>
+                <p class="film-item__summary">
+                  Start Boardtape, subscribe once, and new sets arrive by themselves, as ordinary files in your own
+                  folders.
+                </p>
+                <a class="btn btn--secondary" href="https://docs.boardtape.org/users/how-to/install-docker-compose/">Install it on your server</a>
+                <details class="film__text">
+                  <summary>Read what the film shows</summary>
+                  <p id="film-own-server-text">
+                    Your favorite rendition was performed live, but the recording is one long track. Own your live sets,
+                    in the media apps you already use. Start Boardtape on your own server: it is completely free. Create
+                    your library. Subscribe once, and new sets arrive by themselves, saved even if they go offline.
+                    Tracklists are rarely perfect, so correct any track. Your sets are ordinary files, in your own
+                    folders. They stay yours, with or without Boardtape. Built for Music Assistant, and also compatible
+                    with other media servers, including Jellyfin, Plex and Navidrome. Completely free and open source.
+                  </p>
+                </details>
+              </div>
+            </article>
+
             <article id="film-home-assistant" class="film-item" aria-labelledby="film-home-assistant-title">
               <figure class="film">
                 <div class="film__stage">
