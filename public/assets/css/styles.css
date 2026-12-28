@@ -3470,6 +3470,10 @@ dialog.ui-lightbox::backdrop {
   margin: var(--space-8) auto 0;
 }
 
+.film__stage {
+  position: relative;
+}
+
 .film__video {
   display: block;
   width: 100%;
@@ -3478,11 +3482,66 @@ dialog.ui-lightbox::backdrop {
   border: var(--rule-heavy) solid oklch(0.450 0.018 125);
   border-radius: var(--radius-none);
   background-color: var(--bg-hardware-deep);
+  transition: border-color var(--dur-fast) var(--ease-snap);
 }
 
 .film__video:focus-visible {
   outline: 2px solid var(--accent-on-hardware);
   outline-offset: 2px;
+}
+
+.film__play {
+  position: absolute;
+  inset: var(--rule-heavy);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-none);
+  background-color: oklch(0.080 0.010 125 / 0.18);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-snap);
+}
+
+.film__play[hidden] {
+  display: none;
+}
+
+.film__play:hover {
+  background-color: oklch(0.080 0.010 125 / 0.34);
+}
+
+.film__play:focus-visible {
+  outline: 2px solid var(--accent-on-hardware);
+  outline-offset: -2px;
+}
+
+.film__stage:has(.film__play:hover) .film__video {
+  border-color: var(--accent-on-hardware);
+}
+
+.film__play-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-5);
+  border: var(--rule-heavy) solid var(--accent-ink);
+  border-radius: var(--radius-none);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: var(--track-stamp);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--dur-fast) var(--ease-snap);
+}
+
+.film__play:hover .film__play-badge,
+.film__play:focus-visible .film__play-badge {
+  background-color: var(--accent-hover);
 }
 
 .film__caption {
@@ -3561,6 +3620,19 @@ dialog.ui-lightbox::backdrop {
   outline-color: var(--accent);
 }
 
+.film-item .film__play {
+  place-items: end;
+  padding: var(--space-4);
+}
+
+.film-item .film__play:focus-visible {
+  outline-color: var(--accent);
+}
+
+.film-item .film__stage:has(.film__play:hover) .film__video {
+  border-color: var(--accent);
+}
+
 .film-item .film__caption,
 .film-item .film__text {
   color: var(--ink-muted);
@@ -3593,5 +3665,23 @@ dialog.ui-lightbox::backdrop {
   .film-item {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+}
+
+@media (max-width: 540px) {
+  .film__play-badge {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    gap: var(--space-2);
+    font-size: var(--text-stamp);
+  }
+
+  .film-item .film__play {
+    padding: var(--space-2);
+  }
+
+  .film-item .film__play-badge {
+    min-height: 2.375rem;
+    padding: 0.4rem 0.75rem;
   }
 }

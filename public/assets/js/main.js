@@ -846,6 +846,41 @@
     renderCurrent(false);
   }
 
+  /* ------------------------------------------------------------------------
+     8. FILM PLAY OVERLAY (PROGRESSIVE ENHANCEMENT)
+     ------------------------------------------------------------------------ */
+  function initFilmPlayers() {
+    const stages = Array.from(document.querySelectorAll(".film__stage"));
+    if (stages.length === 0) return;
+
+    for (const stage of stages) {
+      const video = stage.querySelector("video.film__video");
+      const playBtn = stage.querySelector("[data-film-play]");
+      if (!video || !playBtn) continue;
+
+      video.controls = false;
+      playBtn.hidden = false;
+
+      const activateAndPlay = () => {
+        video.controls = true;
+        playBtn.hidden = true;
+        const result = video.play();
+        if (result && typeof result.catch === "function") {
+          result.catch(() => {
+            // Keep native controls visible if playback is blocked.
+          });
+        }
+        video.focus({ preventScroll: true });
+      };
+
+      playBtn.addEventListener("click", activateAndPlay);
+      video.addEventListener("play", () => {
+        video.controls = true;
+        playBtn.hidden = true;
+      });
+    }
+  }
+
   function initAll() {
     for (const init of [
       initParallax,
@@ -855,6 +890,7 @@
       initCassetteDeck,
       initFilterBars,
       initUiShowcase,
+      initFilmPlayers,
     ]) {
       try {
         init();

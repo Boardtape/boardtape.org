@@ -36,8 +36,8 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=11">
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=12">
+  <script src="/assets/js/main.js?v=6" defer></script>
 </head>
 
 <body>
@@ -264,12 +264,22 @@
           </div>
 
           <figure class="film">
-            <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
-              poster="/assets/video/boardtape-film-poster.webp" aria-label="Boardtape film, 58 seconds, with music"
-              aria-describedby="film-text">
-              <source src="/assets/video/boardtape-film.mp4" type="video/mp4">
-              <a href="/assets/video/boardtape-film.mp4">Download the film (MP4, 15 MB)</a>
-            </video>
+            <div class="film__stage">
+              <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
+                poster="/assets/video/boardtape-film-poster.webp" aria-label="Boardtape film, 58 seconds, with music"
+                aria-describedby="film-text">
+                <source src="/assets/video/boardtape-film.mp4" type="video/mp4">
+                <a href="/assets/video/boardtape-film.mp4">Download the film (MP4, 15 MB)</a>
+              </video>
+              <button type="button" class="film__play" data-film-play aria-label="Play Boardtape film (0:58)" hidden>
+                <span class="film__play-badge">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <polygon points="2,1 11,6 2,11" />
+                  </svg>
+                  <span class="film__play-label">Play Film · 0:58</span>
+                </span>
+              </button>
+            </div>
             <figcaption class="film__caption stamp">
               <span>58 Seconds · Music, No Narration</span>
               <span>Performers &amp; Sets Are Invented</span>
@@ -1205,12 +1215,22 @@
           <div class="film-items">
             <article id="film-home-assistant" class="film-item" aria-labelledby="film-home-assistant-title">
               <figure class="film">
-                <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
-                  poster="/assets/video/boardtape-home-assistant-poster.webp" aria-label="Film about Boardtape in Home Assistant, 1 minute 24 seconds, with music"
-                  aria-describedby="film-home-assistant-text">
-                  <source src="/assets/video/boardtape-home-assistant.mp4" type="video/mp4">
-                  <a href="/assets/video/boardtape-home-assistant.mp4">Download the film (MP4, 24 MB)</a>
-                </video>
+                <div class="film__stage">
+                  <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
+                    poster="/assets/video/boardtape-home-assistant-poster.webp" aria-label="Film about Boardtape in Home Assistant, 1 minute 24 seconds, with music"
+                    aria-describedby="film-home-assistant-text">
+                    <source src="/assets/video/boardtape-home-assistant.mp4" type="video/mp4">
+                    <a href="/assets/video/boardtape-home-assistant.mp4">Download the film (MP4, 24 MB)</a>
+                  </video>
+                  <button type="button" class="film__play" data-film-play aria-label="Play Home Assistant app film (1:24)" hidden>
+                    <span class="film__play-badge">
+                      <svg class="icon" width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                        <polygon points="2,1 11,6 2,11" />
+                      </svg>
+                      <span class="film__play-label">Play · 1:24</span>
+                    </span>
+                  </button>
+                </div>
                 <figcaption class="film__caption stamp">
                   <span>1 Minute 24 Seconds · Music, No Narration</span>
                   <span>Performers &amp; Sets Are Invented</span>
