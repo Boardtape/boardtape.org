@@ -728,7 +728,7 @@
       const frame = btn.dataset.frame || "standalone";
       const url = btn.dataset.url || "";
       const env = btn.dataset.env || "";
-      const webp1440 = btn.dataset.webp1440 || "";
+      const webp1440 = btn.dataset["webp-1440"] || "";
       const webp = btn.dataset.webp || "";
       const png = btn.dataset.png || "";
       const alt = btn.dataset.alt || "";
@@ -736,7 +736,13 @@
       if (windowEl) windowEl.dataset.uiFrame = frame;
       if (windowUrlEl) windowUrlEl.textContent = url;
       if (windowEnvEl) windowEnvEl.textContent = env;
-      if (haSidebarEl) haSidebarEl.hidden = !frame.startsWith("ha-");
+      if (haSidebarEl) {
+        haSidebarEl.hidden = !frame.startsWith("ha-");
+        const activeItem = btn.dataset.haItem || "boardtape";
+        for (const item of haSidebarEl.querySelectorAll("[data-ha-item]")) {
+          item.classList.toggle("ui-ha-sidebar__item--active", item.dataset.haItem === activeItem);
+        }
+      }
 
       badgeEl.textContent = btn.dataset.badge || "";
       counterEl.textContent = counterText;

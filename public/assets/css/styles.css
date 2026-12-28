@@ -3455,3 +3455,143 @@ dialog.ui-lightbox::backdrop {
     transition: none;
   }
 }
+
+/* Film band */
+.band-header--hardware {
+  border-bottom-color: var(--rule-hw-color);
+}
+
+.band-header--hardware .band-header__summary {
+  color: var(--ink-on-hw-muted);
+}
+
+.film {
+  max-width: 68rem;
+  margin: var(--space-8) auto 0;
+}
+
+.film__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: var(--rule-heavy) solid oklch(0.450 0.018 125);
+  border-radius: var(--radius-none);
+  background-color: var(--bg-hardware-deep);
+}
+
+.film__video:focus-visible {
+  outline: 2px solid var(--accent-on-hardware);
+  outline-offset: 2px;
+}
+
+.film__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--ink-on-hw-muted);
+}
+
+.film__text {
+  max-width: 68rem;
+  margin: var(--space-4) auto 0;
+  color: var(--ink-on-hw-muted);
+}
+
+.film__text summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--ink-on-hardware);
+}
+
+.film__text p {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-3);
+}
+
+/* Home Assistant's own dark theme, for the ha-dark window frame */
+.ui-window[data-ui-frame="ha-dark"] .ui-ha-sidebar {
+  background-color: #1C1C1C;
+  color: #E1E1E1;
+  border-right: 1px solid #262626;
+}
+
+.ui-window[data-ui-frame="ha-dark"] .ui-ha-sidebar__brand {
+  border-bottom: 1px solid #262626;
+}
+
+.ui-window[data-ui-frame="ha-dark"] .ui-ha-sidebar__brand .icon {
+  color: #03A9F4;
+}
+
+.ui-window[data-ui-frame="ha-dark"] .ui-ha-sidebar__item--active {
+  background-color: #232A32;
+  color: #4FC3F7;
+  border-left-color: #03A9F4;
+  font-weight: 700;
+}
+
+/* Films beside a short text, under the screenshots */
+.film-items {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.film-item {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.film-item .film,
+.film-item .film__text {
+  max-width: none;
+  margin: 0;
+}
+
+.film-item .film__video {
+  border-color: var(--rule-strong-color);
+}
+
+.film-item .film__video:focus-visible {
+  outline-color: var(--accent);
+}
+
+.film-item .film__caption,
+.film-item .film__text {
+  color: var(--ink-muted);
+}
+
+.film-item .film__caption {
+  margin-top: var(--space-3);
+}
+
+.film-item .film__text summary {
+  color: var(--ink-primary);
+}
+
+.film-item__body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.film-item__title {
+  font-size: var(--text-h3);
+}
+
+.film-item__summary {
+  max-width: var(--measure-compact);
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+  .film-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

@@ -839,3 +839,22 @@
   font-size: 0.9375rem;
   line-height: 1.55;
 }
+
+/* Press kit pictures */
+.asset-grid--pictures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.asset-card__img--picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .asset-grid--pictures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
