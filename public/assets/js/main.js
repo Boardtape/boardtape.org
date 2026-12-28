@@ -853,11 +853,14 @@
     const stages = Array.from(document.querySelectorAll(".film__stage"));
     if (stages.length === 0) return;
 
+    const videos = [];
+
     for (const stage of stages) {
       const video = stage.querySelector("video.film__video");
       const playBtn = stage.querySelector("[data-film-play]");
       if (!video || !playBtn) continue;
 
+      videos.push(video);
       video.controls = false;
       playBtn.hidden = false;
 
@@ -877,6 +880,11 @@
       video.addEventListener("play", () => {
         video.controls = true;
         playBtn.hidden = true;
+        for (const other of videos) {
+          if (other !== video && !other.paused) {
+            other.pause();
+          }
+        }
       });
     }
   }
