@@ -36,7 +36,7 @@
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=17">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=18">
   <script src="/assets/js/main.js?v=9" defer></script>
 </head>
 
@@ -1236,21 +1236,11 @@
             <div class="film-items">
               <article id="film-own-server" class="film-item" aria-labelledby="film-own-server-title">
                 <div class="film-item__head">
-                  <div class="film-item__intro">
-                    <h4 id="film-own-server-title" class="film-item__title">On your own server in 90 seconds.</h4>
-                    <p class="film-item__summary">
-                      Start Boardtape, subscribe once, and new sets arrive by themselves, as ordinary files in your own
-                      folders.
-                    </p>
-                  </div>
-                  <a class="btn btn--secondary" href="https://docs.boardtape.org/users/how-to/install-docker-compose/"
-                    target="_blank" rel="noopener noreferrer">
-                    <span>Install it on your server</span>
-                    <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                      stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                      <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
-                    </svg>
-                  </a>
+                  <h4 id="film-own-server-title" class="film-item__title">On your own server in 90 seconds.</h4>
+                  <p class="film-item__summary">
+                    Start Boardtape, subscribe once, and new sets arrive by themselves, as ordinary files in your own
+                    folders.
+                  </p>
                 </div>
                 <figure class="film">
                   <div class="film__topbar stamp">
@@ -1281,42 +1271,42 @@
                     <span>Performers &amp; Sets Are Invented</span>
                   </figcaption>
                 </figure>
-                <details class="film__text">
-                  <summary>
-                    <svg class="icon film__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                      stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                      <path d="M4 2.5L8 6L4 9.5" />
-                    </svg>
-                    <span>Read what the film shows</span>
-                  </summary>
-                  <p id="film-own-server-text">
-                    Your favorite rendition was performed live, but the recording is one long track. Own your live sets,
-                    in the media apps you already use. Start Boardtape on your own server: it is completely free. Create
-                    your library. Subscribe once, and new sets arrive by themselves, saved even if they go offline.
-                    Tracklists are rarely perfect, so correct any track. Your sets are ordinary files, in your own
-                    folders. They stay yours, with or without Boardtape. Built for Music Assistant, and also compatible
-                    with other media servers, including Jellyfin, Plex and Navidrome. Completely free and open source.
-                  </p>
-                </details>
-              </article>
-
-              <article id="film-home-assistant" class="film-item" aria-labelledby="film-home-assistant-title">
-                <div class="film-item__head">
-                  <div class="film-item__intro">
-                    <h4 id="film-home-assistant-title" class="film-item__title">The Home Assistant app in 84 seconds.</h4>
-                    <p class="film-item__summary">
-                      Install the app, add a set, correct its tracklist, and play it in Music Assistant. There is no
-                      second sign-in, and it follows your theme.
+                <div class="film-item__actions">
+                  <details class="film__text">
+                    <summary>
+                      <svg class="icon film__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 2.5L8 6L4 9.5" />
+                      </svg>
+                      <span>Read what the film shows</span>
+                    </summary>
+                    <p id="film-own-server-text">
+                      Your favorite rendition was performed live, but the recording is one long track. Own your live sets,
+                      in the media apps you already use. Start Boardtape on your own server: it is completely free. Create
+                      your library. Subscribe once, and new sets arrive by themselves, saved even if they go offline.
+                      Tracklists are rarely perfect, so correct any track. Your sets are ordinary files, in your own
+                      folders. They stay yours, with or without Boardtape. Built for Music Assistant, and also compatible
+                      with other media servers, including Jellyfin, Plex and Navidrome. Completely free and open source.
                     </p>
-                  </div>
-                  <a class="btn btn--secondary" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+                  </details>
+                  <a class="btn btn--secondary film-item__cta" href="https://docs.boardtape.org/users/how-to/install-docker-compose/"
                     target="_blank" rel="noopener noreferrer">
-                    <span>Install the app</span>
+                    <span>Install it on your server</span>
                     <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
                       stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                       <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
                     </svg>
                   </a>
+                </div>
+              </article>
+
+              <article id="film-home-assistant" class="film-item" aria-labelledby="film-home-assistant-title">
+                <div class="film-item__head">
+                  <h4 id="film-home-assistant-title" class="film-item__title">The Home Assistant app in 84 seconds.</h4>
+                  <p class="film-item__summary">
+                    Install the app, add a set, correct its tracklist, and play it in Music Assistant. There is no
+                    second sign-in, and it follows your theme.
+                  </p>
                 </div>
                 <figure class="film">
                   <div class="film__topbar stamp">
@@ -1347,23 +1337,33 @@
                     <span>Performers &amp; Sets Are Invented</span>
                   </figcaption>
                 </figure>
-                <details class="film__text">
-                  <summary>
-                    <svg class="icon film__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                <div class="film-item__actions">
+                  <details class="film__text">
+                    <summary>
+                      <svg class="icon film__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 2.5L8 6L4 9.5" />
+                      </svg>
+                      <span>Read what the film shows</span>
+                    </summary>
+                    <p id="film-home-assistant-text">
+                      Your favorite rendition was performed live, but the recording is one long track. Own your live sets,
+                      natively inside Home Assistant and Music Assistant. Install the app: it is completely free. There is
+                      no second sign-in, it follows your theme, and it works on your phone, too. Choose where your sets
+                      live. Add a set, and watch it arrive. Tracklists are rarely perfect, so correct any track. Connect
+                      Music Assistant: one set becomes one album, with every track and every artist in its place, ready to
+                      play. Completely free and open source.
+                    </p>
+                  </details>
+                  <a class="btn btn--secondary film-item__cta" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>Install the app</span>
+                    <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
                       stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                      <path d="M4 2.5L8 6L4 9.5" />
+                      <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
                     </svg>
-                    <span>Read what the film shows</span>
-                  </summary>
-                  <p id="film-home-assistant-text">
-                    Your favorite rendition was performed live, but the recording is one long track. Own your live sets,
-                    natively inside Home Assistant and Music Assistant. Install the app: it is completely free. There is
-                    no second sign-in, it follows your theme, and it works on your phone, too. Choose where your sets
-                    live. Add a set, and watch it arrive. Tracklists are rarely perfect, so correct any track. Connect
-                    Music Assistant: one set becomes one album, with every track and every artist in its place, ready to
-                    play. Completely free and open source.
-                  </p>
-                </details>
+                  </a>
+                </div>
               </article>
             </div>
           </div>
