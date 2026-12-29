@@ -241,8 +241,10 @@
                   <h3 class="arch-row__title">Cloudflare edge hosting &amp; operational logs</h3>
                   <p class="arch-row__body">
                     <code>boardtape.org</code> and <code>docs.boardtape.org</code> are hosted and delivered through
-                    Cloudflare infrastructure. Delivering
-                    HTTPS requests, protecting against abuse, and operating site observability and request traces
+                    Cloudflare infrastructure. The videos on <code>boardtape.org</code> are delivered from
+                    <code>media.boardtape.org</code>, also through Cloudflare, and only when a visitor presses Play.
+                    Delivering HTTPS requests, protecting against abuse, and operating site observability and request
+                    traces
                     causes Cloudflare to process standard HTTP request metadata—such as your IP address, requested
                     URL, referrer, user-agent string, and timestamp—in accordance with
                     <a class="inline-link" href="https://www.cloudflare.com/privacypolicy/" target="_blank"
@@ -282,7 +284,8 @@
                     <code>boardtape.org</code> sets no cookies, does not read or write <code>localStorage</code> or
                     <code>sessionStorage</code>, and embeds no social widgets, comment systems, or ad networks. A
                     strict Content-Security-Policy is enforced on every response with <code>form-action 'none'</code>,
-                    allowing outbound connections only to Cloudflare Web Analytics.
+                    allowing outbound connections only to Cloudflare Web Analytics and <code>media.boardtape.org</code>
+                    for the videos.
                   </p>
                 </div>
               </article>
