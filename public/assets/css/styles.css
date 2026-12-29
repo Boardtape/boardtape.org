@@ -3720,34 +3720,42 @@ dialog.ui-lightbox::backdrop {
 
 .film-items {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-10);
   margin-top: var(--space-8);
 }
 
 .film-item {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  grid-template-areas: "media body";
-  gap: var(--space-6);
-  align-items: start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: clamp(20rem, calc((100svh - 25rem) * 16 / 9), 64rem);
+  margin-inline: auto;
   scroll-margin-top: calc(var(--scroll-offset) + var(--space-4));
 }
 
 .film-item + .film-item {
-  padding-top: var(--space-8);
+  padding-top: var(--space-10);
   border-top: var(--rule-hairline) solid var(--rule-hairline-color);
 }
 
+.film-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.film-item__intro {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .film-item > .film {
-  grid-area: media;
   max-width: none;
   margin: 0;
   border-color: var(--rule-strong-color);
   background-color: var(--bg-elevated);
-}
-
-.film-item > .film-item__body {
-  grid-area: body;
 }
 
 .film-item .film:has(.film__play:hover) {
@@ -3817,33 +3825,13 @@ dialog.ui-lightbox::backdrop {
   color: var(--ink-secondary);
 }
 
-.film-item__body {
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-}
-
 .film-item__title {
   font-size: var(--text-h3);
 }
 
 .film-item__summary {
-  max-width: var(--measure-compact);
+  max-width: var(--measure-prose);
   color: var(--ink-secondary);
-}
-
-@media (max-width: 860px) {
-  .film-item {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "body"
-      "media";
-    gap: var(--space-4);
-  }
-
-  .film-item__summary {
-    max-width: var(--measure-prose);
-  }
 }
 
 @media (max-width: 540px) {
