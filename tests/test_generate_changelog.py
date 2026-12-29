@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -244,6 +245,40 @@ Bootstrap pre-release.
 
         with self.assertRaises(ValueError):
             gen.sync_release_markers("<html><body>No markers</body></html>", xss_data, require_markers=True)
+
+    def test_sync_release_markers_updates_jsonld_software_version(self) -> None:
+        template = (
+            '<head>\n'
+            '  <script type="application/ld+json">\n'
+            '  {"@context":"https://schema.org","@type":"SoftwareApplication","softwareVersion":"0.1.0a1"}\n'
+            '  </script>\n'
+            '</head>\n'
+            '<span><!-- release:version -->stale<!-- /release:version --></span>'
+        )
+        rc_data = {"entries": [self.by_id["release-0.2.0rc1"]]}
+        rendered = gen.sync_release_markers(template, rc_data, require_markers=True)
+        self.assertIn('"softwareVersion":"0.2.0rc1"', rendered)
+        json_block = rendered.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+        parsed = json.loads(json_block)
+        self.assertEqual(parsed["softwareVersion"], "0.2.0rc1")
+
+        # Verify JSON escaping prevents script tag breakout and keeps valid JSON.
+        evil_data = {
+            "entries": [
+                {
+                    "id": "release-evil",
+                    "date": "2026-12-20",
+                    "kind": "release",
+                    "version": '1.0"</script><script>alert(1)',
+                    "prerelease": False,
+                    "title": "Evil",
+                }
+            ]
+        }
+        evil_rendered = gen.sync_release_markers(template, evil_data, require_markers=True)
+        self.assertNotIn('</script><script>', evil_rendered)
+        evil_block = evil_rendered.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(evil_block)["softwareVersion"], '1.0"</script><script>alert(1)')
 
 
 if __name__ == "__main__":
