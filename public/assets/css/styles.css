@@ -67,6 +67,15 @@
   padding-block: var(--space-10);
 }
 
+main > .band:last-child {
+  border-bottom: 0;
+}
+
+.band--not-found {
+  background-color: var(--bg-canvas);
+  border-bottom: 0;
+}
+
 .band-inner {
   position: relative;
   z-index: var(--z-content);
@@ -483,6 +492,16 @@
   color: var(--ink-secondary);
   max-width: var(--measure-prose);
   text-wrap: pretty;
+}
+
+.hero__lead code,
+.band-header__summary code {
+  padding: 0.08em 0.32em;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule-hairline-color);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--ink-primary);
 }
 
 .hero__lead code {
@@ -1937,6 +1956,12 @@
   color: var(--ink-on-cobalt-muted);
 }
 
+.band--roadmap .band-header__summary code {
+  background-color: var(--bg-cobalt-deep);
+  border-color: var(--rule-cobalt-hairline);
+  color: var(--accent-ink);
+}
+
 .roadmap-queue {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2161,6 +2186,7 @@
 .copy-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   min-height: 2.375rem;
   padding: 0.55rem 0.9rem;
@@ -3420,17 +3446,30 @@ dialog.ui-lightbox::backdrop {
 
 .not-found {
   display: grid;
-  place-items: center start;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
   min-height: calc(100svh - var(--header-height) - 10rem);
 }
 
 .not-found__panel {
   display: grid;
   gap: var(--space-3);
+  width: 100%;
   max-width: 42rem;
-  padding: var(--space-10);
+  padding: clamp(1.5rem, 4vw, 4rem);
   border: var(--rule-heavy) solid var(--rule-strong-color);
   background-color: var(--bg-elevated);
+}
+
+@media (max-width: 540px) {
+  .not-found__panel .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .not-found__panel .hero__actions .btn {
+    width: 100%;
+  }
 }
 
 .not-found__code {
@@ -3481,6 +3520,13 @@ dialog.ui-lightbox::backdrop {
 
 .band-header--hardware .band-header__summary {
   color: var(--ink-on-hw-muted);
+}
+
+.band--hardware .band-header__summary code,
+.band-header--hardware .band-header__summary code {
+  background-color: var(--bg-hardware-deep);
+  border-color: var(--rule-hw-color);
+  color: var(--ink-on-hardware);
 }
 
 .film {

@@ -221,7 +221,8 @@
 
 .spec-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   min-width: 48rem;
   text-align: left;
   font-size: 0.9375rem;
@@ -240,9 +241,10 @@
   position: sticky;
   left: 0;
   z-index: 2;
+  border-right: var(--rule-hairline) solid var(--rule-strong-color);
 }
 
-.spec-table thead th + th {
+.spec-table thead th:not(:first-child) + th {
   border-left: var(--rule-hairline) solid var(--rule-hairline-color);
 }
 
@@ -264,13 +266,13 @@
   left: 0;
   z-index: 1;
   background-color: var(--bg-elevated);
+  border-right: var(--rule-hairline) solid var(--rule-strong-color);
   color: var(--ink-primary);
   font-family: var(--font-display);
   font-weight: 700;
   white-space: nowrap;
 }
 
-.spec-table tbody th[scope="row"] + td,
 .spec-table tbody td + td {
   border-left: var(--rule-hairline) solid var(--rule-hairline-color);
 }
@@ -287,6 +289,25 @@
   font-family: var(--font-mono);
   font-size: 0.85em;
   color: var(--ink-primary);
+}
+
+@media (max-width: 640px) {
+  .spec-table {
+    min-width: 42rem;
+    font-size: 0.875rem;
+  }
+
+  .spec-table thead th,
+  .spec-table tbody th[scope="row"],
+  .spec-table tbody td {
+    padding: var(--space-3);
+  }
+
+  .spec-table tbody th[scope="row"] {
+    white-space: normal;
+    min-width: 8.25rem;
+    max-width: 9.5rem;
+  }
 }
 
 .spec-table__sub {

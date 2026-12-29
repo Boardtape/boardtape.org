@@ -459,7 +459,6 @@ def render_entry_html(entry: dict[str, Any]) -> str:
         rail_badges.append(
             f'<span class="changelog-entry__version stamp">v{html.escape(entry["version"], quote=True)}</span>'
         )
-    rail_badges.append(f'<span class="changelog-entry__kind stamp">{html.escape(kind_label, quote=True)}</span>')
 
     summary_html = "\n".join(
         f'                <p class="changelog-entry__summary">{format_rich_inline(para)}</p>'
@@ -592,11 +591,11 @@ def render_html(data: dict[str, Any]) -> str:
   <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=7">
-  <script src="/assets/js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=22">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=8">
+  <script src="/assets/js/main.js?v=9" defer></script>
 </head>
 
 <body>
@@ -705,7 +704,7 @@ def render_html(data: dict[str, Any]) -> str:
                   </div>
                   <div class="manifest-row">
                     <span class="manifest-row__key stamp">04 // Source</span>
-                    <span class="manifest-row__val">Boardtape/boardtape/CHANGELOG.md</span>
+                    <span class="manifest-row__val">Boardtape/<wbr>boardtape/<wbr>CHANGELOG.md</span>
                     <span class="manifest-row__count stamp">Single Truth</span>
                   </div>
                 </div>

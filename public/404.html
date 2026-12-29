@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404: Track Not Found · Boardtape</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#DFE1D4">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=22">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="site-header__grid">
       <a class="brand-cell" href="/">
@@ -39,6 +44,7 @@
           <rect x="0" y="19" width="13" height="1"/>
         </svg>
         <span class="brand-name">Boardtape</span>
+        <span class="brand-tag">STATUS · 404</span>
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list">
@@ -61,7 +67,7 @@
     </div>
   </header>
 
-  <main class="band band--subtle">
+  <main id="main" class="band band--not-found">
     <div class="band-inner not-found">
       <div class="not-found__panel">
         <h1 class="not-found__title">404: Track not found on this tape.</h1>
