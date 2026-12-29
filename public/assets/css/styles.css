@@ -3657,11 +3657,10 @@ dialog.ui-lightbox::backdrop {
 }
 
 .film__text p {
-  max-width: var(--measure-prose);
-  margin-top: 0;
+  width: 100%;
+  margin-top: -1px;
   padding: var(--space-4);
   border: var(--rule-hairline) solid var(--rule-hw-color);
-  border-top: 0;
   background-color: var(--bg-hardware-deep);
   color: var(--ink-on-hw-muted);
 }
