@@ -32,6 +32,11 @@
   padding-block: var(--space-12);
 }
 
+.band--architecture {
+  background-color: var(--bg-canvas);
+  padding-block: var(--space-12);
+}
+
 .band--roadmap {
   position: relative;
   background-color: var(--accent);
@@ -2834,7 +2839,7 @@
    -------------------------------------------------------------------------- */
 
 .band--interface {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-subtle);
   padding-block: var(--space-12);
 }
 
