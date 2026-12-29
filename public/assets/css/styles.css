@@ -433,6 +433,30 @@ main > .band:last-child {
   }
 }
 
+@media (max-width: 420px) {
+  .site-nav {
+    padding-inline: 0.5rem;
+    overflow-x: visible;
+  }
+
+  .site-nav__list {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .site-nav__link {
+    font-size: 0.65625rem;
+    letter-spacing: 0.02em;
+    gap: 0.15rem;
+  }
+
+  .site-nav__link .icon-arrow {
+    width: 8px;
+    height: 8px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    1. HERO THESIS & INTERACTIVE SAMPLE SPECIMEN
    -------------------------------------------------------------------------- */
@@ -513,6 +537,13 @@ main > .band:last-child {
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-3);
+}
+
+.hero__note {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  max-width: var(--measure-prose);
 }
 
 .hero__meta-strip {
@@ -749,6 +780,41 @@ main > .band:last-child {
 }
 
 @media (max-width: 540px) {
+  .band--hero {
+    padding-block: 1.25rem 2.25rem;
+  }
+
+  .hero__copy {
+    gap: var(--space-5);
+    padding-block: 0 var(--space-5);
+  }
+
+  .hero__headline-group {
+    gap: var(--space-3);
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 8.6vw, 2.5rem);
+    line-height: 1.0;
+  }
+
+  .hero__lead {
+    font-size: 0.96875rem;
+    line-height: 1.42;
+  }
+
+  .hero__actions {
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .hero__actions .btn {
+    padding-block: 0.625rem;
+    padding-inline: 0.9rem;
+    min-height: 2.5rem;
+    font-size: 0.8125rem;
+  }
+
   .specimen__header {
     grid-template-columns: 1fr;
   }
@@ -1766,6 +1832,19 @@ main > .band:last-child {
   gap: 0.375rem;
 }
 
+.arch-bay__planned {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.45rem;
+  border-top: var(--rule-hairline) dashed var(--rule-hairline-color);
+}
+
+.arch-bay__sublabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 .arch-chip {
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--rule-strong-color);
@@ -2242,13 +2321,29 @@ main > .band:last-child {
   max-width: var(--measure-prose);
 }
 
-.bay-readout__note code {
+.bay-readout__note code,
+.bay-list code {
   padding: 0.1em 0.35em;
   border: 1px solid var(--rule-hw-color);
   background-color: var(--bg-hardware-deep);
   font-family: var(--font-mono);
   font-size: 0.875em;
   color: var(--ink-on-hardware);
+}
+
+.bay-list {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  color: var(--ink-on-hw-muted);
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  max-width: var(--measure-prose);
+}
+
+.bay-list li::marker {
+  color: var(--accent-on-hardware);
 }
 
 .bay-spec-grid {
@@ -2733,13 +2828,13 @@ main > .band:last-child {
   color: var(--bg-elevated);
 }
 
-#cassette-sound[aria-pressed="true"] {
+#cassette-sound[data-sound="on"] {
   border-color: var(--status-ok);
   background-color: var(--bg-elevated);
   color: var(--status-ok);
 }
 
-#cassette-sound[aria-pressed="true"]:hover {
+#cassette-sound[data-sound="on"]:hover {
   background-color: var(--status-ok);
   border-color: var(--status-ok);
   color: var(--accent-ink);
@@ -3860,12 +3955,27 @@ dialog.ui-lightbox::backdrop {
   grid-row: 1;
 }
 
-.film-item__actions > .film-item__cta {
+.film-item__actions > .film-item__cta,
+.film-item__actions > .film-item__cta-group {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   align-self: start;
   z-index: 1;
+}
+
+.film-item__cta-group {
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  max-width: 19rem;
+}
+
+.film-item__note {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  text-align: right;
 }
 
 .film-item .film__text {
@@ -3919,11 +4029,18 @@ dialog.ui-lightbox::backdrop {
     width: 100%;
   }
 
-  .film-item__actions > .film-item__cta {
+  .film-item__actions > .film-item__cta,
+  .film-item__actions > .film-item__cta-group {
     grid-column: 1;
     grid-row: 2;
     justify-self: stretch;
     width: 100%;
+    max-width: none;
+    justify-items: stretch;
+  }
+
+  .film-item__note {
+    text-align: left;
   }
 }
 

@@ -31,6 +31,11 @@ RELEASE_MARKER_RE = re.compile(
     r"(<!--\s*release:(version|label)\s*-->)(.*?)(<!--\s*/release:\2\s*-->)",
     re.DOTALL,
 )
+JSONLD_SCRIPT_RE = re.compile(
+    r'(<script\s+type="application/ld\+json"\s*>)(.*?)(</script>)',
+    re.DOTALL | re.IGNORECASE,
+)
+JSONLD_VERSION_RE = re.compile(r'("softwareVersion"\s*:\s*")([^"]*)(")')
 
 LINK_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*\S+")
 PEP440_RE = re.compile(
@@ -529,7 +534,7 @@ def get_latest_release_info(data: dict[str, Any]) -> tuple[str, str, bool]:
 
 
 def sync_release_markers(html_text: str, data: dict[str, Any], *, require_markers: bool = False) -> str:
-    """Replace <!-- release:version --> and <!-- release:label --> marker contents."""
+    """Replace <!-- release:version -->, <!-- release:label -->, and JSON-LD softwareVersion."""
     version, _, is_prerelease = get_latest_release_info(data)
     values = {
         "version": html.escape(version, quote=True),
@@ -542,7 +547,17 @@ def sync_release_markers(html_text: str, data: dict[str, Any], *, require_marker
     updated, count = RELEASE_MARKER_RE.subn(_replace, html_text)
     if require_markers and count == 0:
         raise ValueError("No <!-- release:* --> markers found in target HTML.")
-    return updated
+
+    json_version = json.dumps(version)[1:-1].replace("</", r"<\/")
+
+    def _replace_jsonld(match: re.Match[str]) -> str:
+        body = JSONLD_VERSION_RE.sub(
+            lambda m: f"{m.group(1)}{json_version}{m.group(3)}",
+            match.group(2),
+        )
+        return f"{match.group(1)}{body}{match.group(3)}"
+
+    return JSONLD_SCRIPT_RE.sub(_replace_jsonld, updated)
 
 
 def render_html(data: dict[str, Any]) -> str:
@@ -561,29 +576,31 @@ def render_html(data: dict[str, Any]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Changelog · Boardtape</title>
+  <title>Changelog and Release Notes · Boardtape</title>
   <meta name="description"
-    content="Release highlights and milestones for Boardtape, synced from Boardtape/boardtape/CHANGELOG.md with an Atom 1.0 RSS feed.">
+    content="Release highlights for Boardtape, the self-hosted archiver for DJ sets and concerts, with links to full notes and an Atom feed.">
   <link rel="canonical" href="https://boardtape.org/changelog/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Boardtape">
-  <meta property="og:title" content="Changelog · Boardtape">
+  <meta property="og:title" content="Changelog and Release Notes · Boardtape">
   <meta property="og:description"
-    content="Release highlights and milestones for Boardtape, synced from Boardtape/boardtape/CHANGELOG.md with an Atom 1.0 RSS feed.">
+    content="Release highlights for Boardtape, the self-hosted archiver for DJ sets and concerts, with links to full notes and an Atom feed.">
   <meta property="og:url" content="https://boardtape.org/changelog/">
   <meta property="og:image" content="https://boardtape.org/assets/img/og-card-concert.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A pixel-art concert on a big stage, with the words: Your favorite rendition was performed live.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Changelog · Boardtape">
+  <meta name="twitter:title" content="Changelog and Release Notes · Boardtape">
   <meta name="twitter:description"
-    content="Release highlights and milestones for Boardtape, synced from Boardtape/boardtape/CHANGELOG.md with an Atom 1.0 RSS feed.">
+    content="Release highlights for Boardtape, the self-hosted archiver for DJ sets and concerts, with links to full notes and an Atom feed.">
   <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-concert.png">
   <meta name="theme-color" content="#DFE1D4">
 
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/atom+xml" title="Boardtape Changelog"
     href="https://boardtape.org/changelog/feed.xml">
@@ -593,9 +610,9 @@ def render_html(data: dict[str, Any]) -> str:
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=22">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=23">
   <link rel="stylesheet" href="/assets/css/pages.css?v=8">
-  <script src="/assets/js/main.js?v=9" defer></script>
+  <script src="/assets/js/main.js?v=10" defer></script>
 </head>
 
 <body>

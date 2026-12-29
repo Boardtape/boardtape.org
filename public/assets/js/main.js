@@ -489,7 +489,7 @@
 
     function syncSoundState() {
       if (!soundBtn) return;
-      soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      soundBtn.dataset.sound = soundOn ? "on" : "off";
       soundBtn.setAttribute("aria-label", soundOn ? "Mute cassette audio" : "Unmute cassette audio");
       const textEl = soundBtn.querySelector(".deck-btn__text");
       if (textEl) textEl.textContent = soundOn ? "Sound On" : "Muted";
@@ -499,7 +499,6 @@
 
     function syncPlayState() {
       deck.dataset.playing = playing ? "true" : "false";
-      playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
       const textEl = playBtn.querySelector(".deck-btn__text");
       if (textEl) textEl.textContent = playing ? "Pause" : "Play";
       if (playIcon) {
@@ -549,7 +548,6 @@
       activeKey = activeKey === "A" ? "B" : "A";
       savedOffsets[activeKey] = 0;
       const side = SIDES[activeKey];
-      sideBtn.setAttribute("aria-pressed", activeKey === "B" ? "true" : "false");
       const textEl = sideBtn.querySelector(".deck-btn__text");
       if (textEl) textEl.textContent = side.btnText;
       sideLabel.textContent = side.label;
