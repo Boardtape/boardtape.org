@@ -20,6 +20,9 @@
 /assets/brand/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/assets/video/*
+  Cache-Control: public, max-age=86400
+
 /assets/img/*
   Cache-Control: public, max-age=86400
 

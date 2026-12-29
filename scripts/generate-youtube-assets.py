@@ -292,7 +292,7 @@ def draw_cassette(
     draw_tracked_text(
         canvas,
         (origin_x + 45 * scale, origin_y + 27.5 * scale),
-        "SIDE A · C-90 · LIVE ARCHIVE",
+        "SIDE A · C-90 · LIVE SET",
         fonts["mono_700"],
         size=3.05 * scale,
         tracking=0.28 * scale,
