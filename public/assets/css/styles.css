@@ -4001,7 +4001,7 @@ dialog.ui-lightbox::backdrop {
 }
 
 .film-item__actions > .film__text {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
 }
 
