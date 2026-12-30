@@ -26,6 +26,150 @@
   font-display: swap;
 }
 
+/* Metric-matched fallback faces to minimize CLS during font swap */
+@font-face {
+  font-family: "Overused Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica Neue"), local("Helvetica");
+  font-weight: 300 599;
+  font-style: normal;
+  size-adjust: 96.51%;
+  ascent-override: 103.62%;
+  descent-override: 36.27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Helvetica Neue Bold"), local("Helvetica Bold");
+  font-weight: 600 749;
+  font-style: normal;
+  size-adjust: 93.50%;
+  ascent-override: 106.95%;
+  descent-override: 37.43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Helvetica Neue Bold"), local("Helvetica Bold");
+  font-weight: 750 900;
+  font-style: normal;
+  size-adjust: 97.51%;
+  ascent-override: 102.55%;
+  descent-override: 35.89%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback Roboto";
+  src: local("Roboto");
+  font-weight: 300 599;
+  font-style: normal;
+  size-adjust: 97.80%;
+  ascent-override: 102.25%;
+  descent-override: 35.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback Roboto";
+  src: local("Roboto Bold");
+  font-weight: 600 749;
+  font-style: normal;
+  size-adjust: 96.00%;
+  ascent-override: 104.17%;
+  descent-override: 36.46%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback Roboto";
+  src: local("Roboto Bold");
+  font-weight: 750 900;
+  font-style: normal;
+  size-adjust: 100.00%;
+  ascent-override: 100.00%;
+  descent-override: 35.00%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback DejaVu";
+  src: local("DejaVu Sans");
+  font-weight: 300 599;
+  font-style: normal;
+  size-adjust: 86.00%;
+  ascent-override: 116.28%;
+  descent-override: 40.70%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback DejaVu";
+  src: local("DejaVu Sans Bold");
+  font-weight: 600 749;
+  font-style: normal;
+  size-adjust: 82.00%;
+  ascent-override: 121.95%;
+  descent-override: 42.68%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overused Grotesk Fallback DejaVu";
+  src: local("DejaVu Sans Bold");
+  font-weight: 750 900;
+  font-style: normal;
+  size-adjust: 86.00%;
+  ascent-override: 116.28%;
+  descent-override: 40.70%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Commit Mono Fallback";
+  src: local("Courier New"), local("Liberation Mono");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 100%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Commit Mono Fallback";
+  src: local("Courier New Bold"), local("Liberation Mono Bold");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 100%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Commit Mono Fallback DejaVu";
+  src: local("DejaVu Sans Mono");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 99.60%;
+  ascent-override: 90.36%;
+  descent-override: 20.08%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Commit Mono Fallback DejaVu";
+  src: local("DejaVu Sans Mono Bold");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 99.60%;
+  ascent-override: 90.36%;
+  descent-override: 20.08%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
 
@@ -66,12 +210,14 @@
   --focus-offset:        2px;
 
   /* 2. TYPOGRAPHY TOKENS */
-  --font-display: "Overused Grotesk", ui-sans-serif, system-ui, -apple-system,
-                  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-body:    "Overused Grotesk", ui-sans-serif, system-ui, -apple-system,
-                  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono:    "Commit Mono", ui-monospace, SFMono-Regular, Menlo,
-                  Monaco, Consolas, "Liberation Mono", monospace;
+  --font-display: "Overused Grotesk", "Overused Grotesk Fallback",
+                  "Overused Grotesk Fallback Roboto", "Overused Grotesk Fallback DejaVu",
+                  ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body:    "Overused Grotesk", "Overused Grotesk Fallback",
+                  "Overused Grotesk Fallback Roboto", "Overused Grotesk Fallback DejaVu",
+                  ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    "Commit Mono", "Commit Mono Fallback", "Commit Mono Fallback DejaVu",
+                  ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   --text-hero:     clamp(2.35rem, 1.35rem + 3.8vw, 5.15rem);
   --text-h2:       clamp(1.65rem, 1.15rem + 1.8vw, 2.85rem);
