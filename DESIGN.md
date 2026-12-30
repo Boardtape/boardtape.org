@@ -239,7 +239,7 @@ Supporting translucent and specialty tones in code include `--rule-cobalt-hairli
 **Telemetry & Stamp Font:** Commit Mono (`Commit Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace`) — a self-hosted mechanical monospace (weights 400 and 700, SIL OFL 1.1) giving timecodes, CUE readouts, CLI commands, and uppercase hardware stamps uniform tabular rhythm.
 
 ### Hierarchy
-- **Hero** (`800`, `clamp(2.35rem, 1.35rem + 3.8vw, 5.15rem)`, line-height `0.98`, tracking `-0.028em`, max measure `18ch`, `text-wrap: balance`): Landing and subpage thesis headlines.
+- **Hero** (`800`, `clamp(2.35rem, 1.35rem + 3.8vw, 5.15rem)`, line-height `0.98`, tracking `-0.028em`, max measure `18ch`, `text-wrap: balance`): Subpage thesis headlines. The homepage `.hero__split .hero__title` scales up to `clamp(2.75rem, 1.5rem + 5.2vw, 6.5rem)` (`line-height: 0.96`, `max-width: 11ch`; `clamp(2.25rem, 10.5vw, 2.85rem)` and `0.98` below `540px`) for the two-line tagline lockup.
 - **H2** (`800`, `clamp(1.65rem, 1.15rem + 1.8vw, 2.85rem)`, line-height `1.08`, tracking `-0.028em`, max measure `20ch`): Band section headings.
 - **H3** (`700`, `clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem)`, line-height `1.22`, tracking `0em`): Card, ledger column, bay, table row group, and changelog entry titles.
 - **Lead** (`400`, `clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem)`, line-height `1.5`, max measure `60ch`, `text-wrap: pretty`): Hero supporting copy and closing editorial paragraphs.

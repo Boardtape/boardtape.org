@@ -482,7 +482,7 @@ main > .band:last-child {
   display: grid;
   grid-template-columns: var(--split-hero);
   align-items: stretch;
-  min-height: clamp(500px, 72svh, 760px);
+  min-height: clamp(440px, 52svh, 560px);
 }
 
 .hero__copy {
@@ -508,6 +508,12 @@ main > .band:last-child {
   letter-spacing: var(--track-tight);
   max-width: var(--measure-headline);
   text-wrap: balance;
+}
+
+.hero__split .hero__title {
+  font-size: clamp(2.75rem, 1.5rem + 5.2vw, 6.5rem);
+  line-height: 0.96;
+  max-width: 11ch;
 }
 
 .hero__lead {
@@ -796,6 +802,12 @@ main > .band:last-child {
   .hero__title {
     font-size: clamp(2rem, 8.6vw, 2.5rem);
     line-height: 1.0;
+  }
+
+  .hero__split .hero__title {
+    font-size: clamp(2.25rem, 10.5vw, 2.85rem);
+    line-height: 0.98;
+    max-width: 11ch;
   }
 
   .hero__lead {
