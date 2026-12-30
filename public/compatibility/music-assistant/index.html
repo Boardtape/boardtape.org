@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJ Sets and Concerts in Music Assistant · Boardtape</title>
+  <meta name="description"
+    content="Archive DJ sets and concerts with chapters and play them in Music Assistant, with the experimental Boardtape app for Home Assistant.">
+  <link rel="canonical" href="https://boardtape.org/compatibility/music-assistant/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boardtape">
+  <meta property="og:title" content="DJ Sets and Concerts in Music Assistant · Boardtape">
+  <meta property="og:description"
+    content="Archive DJ sets and concerts with chapters and play them in Music Assistant, with the experimental Boardtape app for Home Assistant.">
+  <meta property="og:url" content="https://boardtape.org/compatibility/music-assistant/">
+  <meta property="og:image" content="https://boardtape.org/assets/img/og-card-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The words Bring the show home, beside a pixel-art living room with a concert on its screen.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DJ Sets and Concerts in Music Assistant · Boardtape">
+  <meta name="twitter:description"
+    content="Archive DJ sets and concerts with chapters and play them in Music Assistant, with the experimental Boardtape app for Home Assistant.">
+  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-home.png">
+  <meta name="theme-color" content="#DFE1D4">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="Boardtape Changelog"
+    href="https://boardtape.org/changelog/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Boardtape",
+        "item": "https://boardtape.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Compatibility",
+        "item": "https://boardtape.org/compatibility/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Music Assistant",
+        "item": "https://boardtape.org/compatibility/music-assistant/"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="/assets/fonts/OverusedGroteskRoman-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CommitMono-400-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=26">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=9">
+  <script src="/assets/js/main.js?v=10" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Full-Bleed Utility Header -->
+  <header class="site-header">
+    <div class="site-header__grid">
+      <a class="brand-cell" href="/">
+        <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+        <span class="brand-name">Boardtape</span>
+        <span class="brand-tag">MUSIC ASSISTANT</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="/compatibility/" aria-current="true">Compatibility</a></li>
+          <li><a class="site-nav__link" href="/compare/">Compare</a></li>
+          <li><a class="site-nav__link" href="/changelog/">Changelog</a></li>
+          <li><a class="site-nav__link" href="https://docs.boardtape.org/" target="_blank"
+              rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg></a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="https://github.com/Boardtape/boardtape" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+          stroke-width="1.75" aria-hidden="true">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <main id="main">
+      <!-- 0. Overview Hero -->
+      <section id="overview" class="band band--hero hero" aria-labelledby="ma-hero-title">
+        <svg class="hero__watermark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+          aria-hidden="true" data-parallax="0.08">
+          <rect x="0" y="0" width="12" height="1" />
+          <rect x="0" y="1" width="14" height="1" />
+          <rect x="0" y="2" width="15" height="2" />
+          <rect x="0" y="4" width="5" height="2" />
+          <rect x="11" y="4" width="5" height="2" />
+          <rect x="0" y="7" width="5" height="1" />
+          <rect x="10" y="7" width="5" height="1" />
+          <rect x="0" y="8" width="14" height="1" />
+          <rect x="0" y="9" width="2" height="1" />
+          <rect x="12" y="9" width="2" height="1" />
+          <rect x="0" y="10" width="14" height="1" />
+          <rect x="0" y="11" width="15" height="1" />
+          <rect x="0" y="12" width="5" height="1" />
+          <rect x="11" y="12" width="5" height="1" />
+          <rect x="0" y="14" width="5" height="2" />
+          <rect x="11" y="14" width="5" height="2" />
+          <rect x="0" y="16" width="16" height="1" />
+          <rect x="0" y="17" width="15" height="1" />
+          <rect x="0" y="18" width="3" height="1" />
+          <rect x="6" y="18" width="2" height="1" />
+          <rect x="11" y="18" width="3" height="1" />
+          <rect x="0" y="19" width="13" height="1" />
+        </svg>
+
+        <div class="band-inner">
+          <div class="subpage-hero__split">
+            <div class="subpage-hero__copy">
+              <div class="hero__headline-group">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                  <ol>
+                    <li><a href="/compatibility/">Compatibility</a></li>
+                    <li><a href="/compatibility/music-assistant/" aria-current="page">Music Assistant</a></li>
+                  </ol>
+                </nav>
+                <h1 id="ma-hero-title" class="hero__title">Play DJ sets and concerts in Music Assistant.</h1>
+                <p class="hero__lead">
+                  Boardtape is a self-hosted archiver for DJ sets, concerts, festival streams, and radio sessions. It
+                  keeps each recording whole, adds chapters, tags, and cover artwork, and notifies Music Assistant so
+                  your sets show up as albums you can skip through track by track.
+                </p>
+                <p class="hero-notice">
+                  <strong>Experimental app:</strong> The Boardtape app for Home Assistant is experimental and needs
+                  Home Assistant 2026.12.0 or later, on Home Assistant OS, on a 64-bit machine. (Home Assistant called
+                  its apps add-ons until 2026.)
+                </p>
+                <div class="hero__actions">
+                  <a class="btn btn--primary"
+                    href="https://docs.boardtape.org/users/tutorials/home-assistant-music-assistant/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>Follow the Tutorial</span>
+                    <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                      stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                    </svg>
+                  </a>
+                  <a class="btn btn--secondary" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>Install in Home Assistant</span>
+                    <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                      stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                    </svg>
+                  </a>
+                  <a class="btn btn--secondary" href="/compatibility/">
+                    <span>All Players</span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="hero__meta-strip" aria-label="Setup summary">
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Music Assistant 2.10+</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Experimental HA App</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>/media/boardtape</li>
+                <li class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span>Whole-File Chapters</li>
+              </ul>
+            </div>
+
+            <div class="subpage-hero__aside">
+              <div class="specimen" aria-label="Music Assistant and Home Assistant setup overview">
+                <div class="specimen__topbar stamp">
+                  <span class="specimen__badge">
+                    <span class="specimen__led" aria-hidden="true"></span>
+                    Integration Profile
+                  </span>
+                  <span>HA OS -> Music Assistant</span>
+                </div>
+
+                <div class="manifest-rows">
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">01 // Player</span>
+                    <span class="manifest-row__val">Music Assistant 2.10+</span>
+                    <span class="manifest-row__count stamp">Album + Tracks</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">02 // App</span>
+                    <span class="manifest-row__val">Boardtape for Home Assistant</span>
+                    <span class="manifest-row__count stamp">Experimental</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">03 // Host</span>
+                    <span class="manifest-row__val">HA 2026.12.0+ · HA OS · 64-bit</span>
+                    <span class="manifest-row__count stamp">~200 MiB+</span>
+                  </div>
+                  <div class="manifest-row">
+                    <span class="manifest-row__key stamp">04 // Folder</span>
+                    <span class="manifest-row__val"><code>/media/<wbr>boardtape</code></span>
+                    <span class="manifest-row__count stamp">Local files</span>
+                  </div>
+                </div>
+
+                <div class="specimen__readout">
+                  <div>
+                    <span class="readout-cell__key stamp">Output</span>
+                    <span class="readout-cell__val mono">.m4a chapters + .cue + cover</span>
+                  </div>
+                  <div>
+                    <span class="readout-cell__key stamp">Sync</span>
+                    <span class="readout-cell__val mono">Native Music Assistant API</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. The Problem -->
+      <section id="problem" class="band band--subtle" aria-labelledby="problem-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="problem-title" class="band-header__title">A two-hour set is one long track.</h2>
+            <p class="band-header__summary">
+              Music players are built around albums of separate songs. A DJ set, concert, or radio session does not fit
+              that shape out of the box.
+            </p>
+          </div>
+
+          <div class="ledger-3col">
+            <article class="ledger-col">
+              <span class="ledger-col__code stamp">01 // One Long File</span>
+              <h3 class="ledger-col__title">No tracklist in your player</h3>
+              <p class="ledger-col__body">
+                A recorded set arrives as a single continuous file. Without chapters, Music Assistant has no tracklist
+                to show—only one multi-hour track.
+              </p>
+            </article>
+
+            <article class="ledger-col">
+              <span class="ledger-col__code stamp">02 // Scrubbing Blind</span>
+              <h3 class="ledger-col__title">Hard to jump to a moment</h3>
+              <p class="ledger-col__body">
+                Finding a favorite song inside a two-hour recording, or seeing which artist made the track playing
+                right now, means scrubbing back and forth by guesswork.
+              </p>
+            </article>
+
+            <article class="ledger-col">
+              <span class="ledger-col__code stamp">03 // Splitting Breaks Mixes</span>
+              <h3 class="ledger-col__title">Loose files lose the set</h3>
+              <p class="ledger-col__body">
+                Chopping a continuous DJ mix into separate files breaks transitions and scatters tracks that belong to
+                one continuous recording.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. What Boardtape Does About It -->
+      <section id="what-boardtape-does" class="band band--workflow" aria-labelledby="does-title">
+        <div class="workflow__dot-plane" aria-hidden="true" data-parallax="0.06"></div>
+
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="does-title" class="band-header__title">One whole recording, played like an album.</h2>
+            <p class="band-header__summary">
+              Boardtape keeps each recording whole as a tagged <code>.m4a</code> file with embedded chapters, cover
+              artwork, and a <code>.cue</code> sidecar. In Home Assistant, it publishes to <code>/media/boardtape</code>
+              and notifies Music Assistant when a new set is ready or its tracklist changes. Music Assistant reads
+              that folder as a Local files source and presents each set as an album with one track per chapter, so
+              playing any track jumps straight to that point in the continuous recording.
+            </p>
+          </div>
+
+          <div class="shot-stack">
+            <figure class="shot-card">
+              <div class="shot-card__topbar stamp">
+                <span class="shot-card__badge">
+                  <span class="shot-card__led" aria-hidden="true"></span>
+                  <span>Music Assistant // Album View</span>
+                </span>
+                <span class="mono">Invented Example Set</span>
+              </div>
+              <div class="shot-card__media">
+                <picture>
+                  <source type="image/webp"
+                    srcset="/assets/img/screenshots/music-assistant-album-1440.webp 1440w, /assets/img/screenshots/music-assistant-album.webp 2880w"
+                    sizes="(max-width: 960px) calc(100vw - 2rem), calc(100vw - 6rem)">
+                  <img class="shot-card__img" src="/assets/img/screenshots/music-assistant-album.png"
+                    alt="Harbor Lights After-Hours Set as an album in Music Assistant: its cover, a Play button, ten tracks and one hour 38 minutes, with the first two tracks listed."
+                    width="2880" height="1800" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <figcaption class="shot-card__caption">
+                Harbor Lights After-Hours Set as an album in Music Assistant: its cover, a Play button, and ten tracks
+                built from the recording's chapters while the audio file stays whole.
+              </figcaption>
+            </figure>
+
+            <div class="shot-grid">
+              <figure class="shot-card">
+                <div class="shot-card__topbar stamp">
+                  <span class="shot-card__badge">
+                    <span class="shot-card__led" aria-hidden="true"></span>
+                    <span>Home Assistant // Archive</span>
+                  </span>
+                  <span class="mono">Ingress · Light Theme</span>
+                </div>
+                <div class="shot-card__media">
+                  <picture>
+                    <source type="image/webp"
+                      srcset="/assets/img/screenshots/ha-archive-light-1440.webp 1440w, /assets/img/screenshots/ha-archive-light.webp 2880w"
+                      sizes="(max-width: 960px) calc(100vw - 2rem), 50vw">
+                    <img class="shot-card__img" src="/assets/img/screenshots/ha-archive-light.png"
+                      alt="Boardtape's Archive inside Home Assistant in the light theme: three published live sets, and the words Signed in through Home Assistant."
+                      width="2880" height="1800" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption class="shot-card__caption">
+                  Boardtape opens from Home Assistant's sidebar. Home Assistant signs you in, and the interface follows
+                  your light or dark theme.
+                </figcaption>
+              </figure>
+
+              <figure class="shot-card">
+                <div class="shot-card__topbar stamp">
+                  <span class="shot-card__badge">
+                    <span class="shot-card__led" aria-hidden="true"></span>
+                    <span>Home Assistant // Players</span>
+                  </span>
+                  <span class="mono">Music Assistant Sync</span>
+                </div>
+                <div class="shot-card__media">
+                  <picture>
+                    <source type="image/webp"
+                      srcset="/assets/img/screenshots/ha-settings-light-1440.webp 1440w, /assets/img/screenshots/ha-settings-light.webp 2880w"
+                      sizes="(max-width: 960px) calc(100vw - 2rem), 50vw">
+                    <img class="shot-card__img" src="/assets/img/screenshots/ha-settings-light.png"
+                      alt="The Players settings inside Home Assistant, with Music Assistant and three webhook players listed."
+                      width="2880" height="1800" loading="lazy" decoding="async">
+                  </picture>
+                </div>
+                <figcaption class="shot-card__caption">
+                  In Players settings, Boardtape finds Music Assistant and tells it to rescan
+                  <code>/media/boardtape</code> when a recording is published or its chapters change.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. What You Need -->
+      <section id="requirements" class="band band--hardware" data-theme-surface="dark"
+        aria-labelledby="requirements-title">
+        <div class="band-inner">
+          <div class="hardware-split">
+            <div class="hardware-status">
+              <h2 id="requirements-title" class="hardware-status__title">What you need.</h2>
+              <p class="hardware-status__copy">
+                The Boardtape app for Home Assistant is experimental. Before you install it beside Music Assistant,
+                check these requirements from the official install guide and tutorial.
+              </p>
+              <div class="hardware-status__links">
+                <a class="btn btn--hardware" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+                  target="_blank" rel="noopener noreferrer">
+                  <span>Install Guide</span>
+                  <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                  </svg>
+                </a>
+                <a class="btn btn--hardware-ghost"
+                  href="https://docs.boardtape.org/users/tutorials/home-assistant-music-assistant/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>Music Assistant Tutorial</span>
+                  <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="bay-panel">
+              <div class="bay-panel__header stamp">
+                <span class="bay-panel__status">
+                  <span class="bay-panel__led" aria-hidden="true"></span>
+                  <span>Home Assistant App Requirements</span>
+                </span>
+                <span class="bay-panel__phase">EXPERIMENTAL</span>
+              </div>
+
+              <div class="bay-panel__body">
+                <div class="bay-spec-grid">
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Home Assistant</span>
+                    <span class="bay-spec__v mono">2026.12.0+ · Home Assistant OS · 64-bit</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Access</span>
+                    <span class="bay-spec__v mono">Home Assistant administrator account</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Music Assistant</span>
+                    <span class="bay-spec__v mono">2.10+ · Speaker or browser to play on</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Memory</span>
+                    <span class="bay-spec__v mono">~200 MiB (more for long recordings)</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Media Folder</span>
+                    <span class="bay-spec__v mono">/media/boardtape (only writable media path)</span>
+                  </div>
+                  <div class="bay-spec">
+                    <span class="bay-spec__k stamp">Recording Source</span>
+                    <span class="bay-spec__v mono">YouTube URL or files in share folder</span>
+                  </div>
+                </div>
+
+                <div class="bay-readout">
+                  <span class="bay-readout__label stamp">Disk Space &amp; Optional Own Port</span>
+                  <p class="bay-readout__note">
+                    Allow room for each recording twice: the published file in <code>/media/boardtape</code>, and the
+                    original download in the app's own data (kept until 30 days after deletion so edits need no new
+                    download). The app can also listen on a port of its own for browsers not signed in to Home
+                    Assistant and for API clients.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. The Steps in Brief + Home Assistant Film -->
+      <section id="steps" class="band band--subtle" aria-labelledby="steps-title">
+        <div class="band-inner">
+          <div class="band-header">
+            <h2 id="steps-title" class="band-header__title">The steps in brief.</h2>
+            <p class="band-header__summary">
+              Here is the outline from install to playback. Follow the official docs for the exact buttons, repository
+              address, and sample tracklist rather than relying on a summary.
+            </p>
+          </div>
+
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-item__num stamp">01 // Install</span>
+              <h3 class="step-item__title">Install both apps in Home Assistant</h3>
+              <p class="step-item__body">
+                Install Music Assistant (2.10 or later) and the experimental Boardtape app from the custom repository
+                listed in <a class="inline-link"
+                  href="https://docs.boardtape.org/users/how-to/install-home-assistant/" target="_blank"
+                  rel="noopener noreferrer">Install in Home Assistant</a>, start both, and show them in the sidebar.
+              </p>
+            </li>
+            <li class="step-item">
+              <span class="step-item__num stamp">02 // Create a library</span>
+              <h3 class="step-item__title">Point Boardtape at /media/boardtape</h3>
+              <p class="step-item__body">
+                Open Boardtape from the sidebar and create your first library in <code>/media/boardtape</code>, the
+                only folder in Home Assistant's media folder that the app can write to.
+              </p>
+            </li>
+            <li class="step-item">
+              <span class="step-item__num stamp">03 // Archive and chapter</span>
+              <h3 class="step-item__title">Add a recording and attach a tracklist</h3>
+              <p class="step-item__body">
+                Add a YouTube recording you have the right to keep (or import existing files from Home Assistant's
+                <code>share</code> folder, which Boardtape reads without changing), then attach a tracklist to build
+                its chapters.
+              </p>
+            </li>
+            <li class="step-item">
+              <span class="step-item__num stamp">04 // Connect Music Assistant</span>
+              <h3 class="step-item__title">Add the source and link rescans</h3>
+              <p class="step-item__body">
+                Add <code>/media/boardtape</code> as a Local files music source in Music Assistant, then connect Music
+                Assistant in Boardtape's Players settings with a long-lived access token so new sets and edits rescan
+                automatically.
+              </p>
+            </li>
+          </ol>
+
+          <div class="step-actions">
+            <a class="btn btn--primary"
+              href="https://docs.boardtape.org/users/tutorials/home-assistant-music-assistant/" target="_blank"
+              rel="noopener noreferrer">
+              <span>Play your first live set (Tutorial)</span>
+              <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href="https://docs.boardtape.org/users/how-to/install-home-assistant/"
+              target="_blank" rel="noopener noreferrer">
+              <span>Install in Home Assistant</span>
+              <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="film-embed">
+            <article id="film-home-assistant" class="film-item" aria-labelledby="film-home-assistant-title">
+              <div class="film-item__head">
+                <h3 id="film-home-assistant-title" class="film-item__title">Watch the Home Assistant app in 84 seconds.</h3>
+                <p class="film-item__summary">
+                  Install the app, add a set, correct its tracklist, and play it in Music Assistant. There is no
+                  second sign-in, and it follows your theme.
+                </p>
+              </div>
+              <figure class="film">
+                <div class="film__topbar stamp">
+                  <span class="film__badge">
+                    <span class="film__led" aria-hidden="true"></span>
+                    <span>Walkthrough // Home Assistant</span>
+                  </span>
+                  <span class="mono">01:24 · Music</span>
+                </div>
+                <div class="film__stage">
+                  <video class="film__video" controls preload="none" playsinline width="1920" height="1080"
+                    data-poster="/assets/video/boardtape-home-assistant-poster.webp"
+                    aria-label="Film about Boardtape in Home Assistant, 1 minute 24 seconds, with music">
+                    <source src="https://media.boardtape.org/video/boardtape-home-assistant.mp4" type="video/mp4">
+                    <a href="https://media.boardtape.org/video/boardtape-home-assistant.mp4">Download the film (MP4, 23 MB)</a>
+                  </video>
+                  <button type="button" class="film__play" data-film-play
+                    aria-label="Play Home Assistant app film (1:24)" hidden>
+                    <span class="film__play-badge">
+                      <svg class="icon" width="16" height="16" viewBox="0 0 12 12" fill="currentColor"
+                        aria-hidden="true">
+                        <polygon points="2,1 11,6 2,11" />
+                      </svg>
+                      <span class="film__play-label">Play · 1:24</span>
+                    </span>
+                  </button>
+                </div>
+                <figcaption class="film__caption stamp">
+                  <span>1 Minute 24 Seconds · Music, No Narration</span>
+                  <span>Performers &amp; Sets Are Invented</span>
+                </figcaption>
+              </figure>
+              <div class="film-item__actions">
+                <details class="film__text">
+                  <summary>
+                    <svg class="icon film__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                      stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M4 2.5L8 6L4 9.5" />
+                    </svg>
+                    <span>Read what the film shows</span>
+                  </summary>
+                  <p id="film-home-assistant-text">
+                    Your favorite rendition was performed live, but the recording is one long track. Bring the show home
+                    with Boardtape, an archiver for live performances, natively inside Home Assistant. Install the app:
+                    it is completely free. There is no second sign-in, it follows your theme, and it works on your
+                    phone, too. Choose where your sets live. Add a set, and watch it arrive. Tracklists are rarely
+                    perfect, so correct any track. Connect Music Assistant: one set becomes one album, with every track
+                    and every artist in its place, ready to play. Completely free and open source.
+                  </p>
+                </details>
+                <a class="btn btn--secondary film-item__cta"
+                  href="https://docs.boardtape.org/users/how-to/install-home-assistant/" target="_blank"
+                  rel="noopener noreferrer">
+                  <span>Install the app</span>
+                  <svg class="icon icon-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none"
+                    stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. What It Does Not Do Yet -->
+      <section id="limits" class="band band--architecture" aria-labelledby="limits-title">
+        <div class="band-inner">
+          <div class="arch-split">
+            <div class="arch-split__aside">
+              <div class="arch-split__sticky">
+                <h2 id="limits-title" class="arch-split__title">What it does not do yet.</h2>
+                <p class="arch-split__copy">
+                  Boardtape 0.1 is a release candidate for testing on a network you trust, not yet for real use, and
+                  the Home Assistant app is experimental.
+                </p>
+                <div class="arch-split__license">
+                  <p class="arch-split__license-head stamp">Before You Rely On It</p>
+                  <p>
+                    Take a backup in Home Assistant before you rely on your archive, and report issues on
+                    <a class="inline-link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                      rel="noopener noreferrer">GitHub Issues</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-rows">
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">NO PLAYBACK</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Boardtape does not play audio itself</h3>
+                  <p class="arch-row__body">
+                    Boardtape prepares and publishes chaptered files to your library folder. Playback happens in Music
+                    Assistant or another player.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">ONE SOURCE</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">YouTube is the only download source in 0.1</h3>
+                  <p class="arch-row__body">
+                    You can download recordings from YouTube that you have the right to keep, or import existing
+                    yt-dlp-named <code>.m4a</code> files from Home Assistant's <code>share</code> folder. Other
+                    download sources are not in 0.1.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">NO SPLITTING</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Sets are not split into separate tracks</h3>
+                  <p class="arch-row__body">
+                    Every recording stays whole as one <code>.m4a</code> file with embedded chapters and a
+                    <code>.cue</code> sidecar. Split per-track output is not in 0.1.
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">HA APP LIMITS</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Home Assistant app requirements and caveats</h3>
+                  <p class="arch-row__body">
+                    The app requires Home Assistant 2026.12.0 or later on Home Assistant OS on a 64-bit machine, and
+                    only Home Assistant administrators can open it. Home Assistant does not ask before leaving
+                    Boardtape through the sidebar, so unsaved changes are lost if you navigate away (Boardtape warns
+                    at the foot of the window while edits are unsaved).
+                  </p>
+                </div>
+              </article>
+
+              <article class="arch-row">
+                <div class="arch-row__key">
+                  <span class="arch-row__tag mono">STORAGE</span>
+                </div>
+                <div>
+                  <h3 class="arch-row__title">Each recording is stored twice</h3>
+                  <p class="arch-row__body">
+                    The published file lives in <code>/media/boardtape</code>, and the original download stays in the
+                    app's own data until 30 days after you delete the set, so changing metadata or chapters needs no
+                    new download.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Desktop Margin Timecode Rail (>= 1200px) -->
+    <nav class="timecode-rail" aria-label="Section timeline">
+      <div class="timecode-rail__track">
+        <a href="#overview" class="timecode-tick is-active" data-section="overview" aria-current="location"
+          aria-label="Overview (00:00)" title="Overview">00:00</a>
+        <a href="#problem" class="timecode-tick" data-section="problem" aria-label="The Problem (01:00)"
+          title="The Problem">01:00</a>
+        <a href="#what-boardtape-does" class="timecode-tick" data-section="what-boardtape-does"
+          aria-label="How It Works (02:00)" title="How It Works">02:00</a>
+        <a href="#requirements" class="timecode-tick" data-section="requirements" aria-label="What You Need (03:00)"
+          title="What You Need">03:00</a>
+        <a href="#steps" class="timecode-tick" data-section="steps" aria-label="Steps and Film (04:00)"
+          title="Steps and Film">04:00</a>
+        <a href="#limits" class="timecode-tick" data-section="limits" aria-label="What It Does Not Do Yet (05:00)"
+          title="Not Yet">05:00</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Bleed Colophon & Footer -->
+  <footer class="site-footer">
+    <div class="band-inner">
+      <div class="footer-sitemap">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 16 20" shape-rendering="crispEdges" fill="currentColor"
+              aria-hidden="true">
+              <rect x="0" y="0" width="12" height="1" />
+              <rect x="0" y="1" width="14" height="1" />
+              <rect x="0" y="2" width="15" height="2" />
+              <rect x="0" y="4" width="5" height="2" />
+              <rect x="11" y="4" width="5" height="2" />
+              <rect x="0" y="7" width="5" height="1" />
+              <rect x="10" y="7" width="5" height="1" />
+              <rect x="0" y="8" width="14" height="1" />
+              <rect x="0" y="9" width="2" height="1" />
+              <rect x="12" y="9" width="2" height="1" />
+              <rect x="0" y="10" width="14" height="1" />
+              <rect x="0" y="11" width="15" height="1" />
+              <rect x="0" y="12" width="5" height="1" />
+              <rect x="11" y="12" width="5" height="1" />
+              <rect x="0" y="14" width="5" height="2" />
+              <rect x="11" y="14" width="5" height="2" />
+              <rect x="0" y="16" width="16" height="1" />
+              <rect x="0" y="17" width="15" height="1" />
+              <rect x="0" y="18" width="3" height="1" />
+              <rect x="6" y="18" width="2" height="1" />
+              <rect x="11" y="18" width="3" height="1" />
+              <rect x="0" y="19" width="13" height="1" />
+            </svg>
+            <div class="footer-brand__text">
+              <span class="footer-brand__name">Boardtape</span>
+            </div>
+          </div>
+          <p class="footer-brand__desc">
+            Bring the show home. A self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
+          </p>
+        </div>
+
+        <nav class="footer-col footer-col--first" aria-label="Product links">
+          <p class="footer-col__heading stamp">Product</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="/">Overview</a></li>
+            <li><a class="footer-col__link" href="/compatibility/">Compatibility</a></li>
+            <li><a class="footer-col__link" href="/compatibility/music-assistant/" aria-current="page">Music Assistant</a></li>
+            <li><a class="footer-col__link" href="/compare/">Compare</a></li>
+            <li><a class="footer-col__link" href="/changelog/">Changelog</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Resource links">
+          <p class="footer-col__heading stamp">Resources</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://docs.boardtape.org/" target="_blank"
+                rel="noopener noreferrer"><span>Docs</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://www.youtube.com/@boardtape" target="_blank"
+                rel="noopener noreferrer" aria-label="YouTube channel (@boardtape)"><span>YouTube</span><svg
+                  class="icon icon-arrow" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                  stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="/brand/">Brand &amp; Press Kit</a></li>
+            <li><a class="footer-col__link" href="/changelog/feed.xml">Atom Feed</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project links">
+          <p class="footer-col__heading stamp">Project</p>
+          <ul class="footer-col__list">
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://www.reddit.com/r/Boardtape/" target="_blank"
+                rel="noopener noreferrer" aria-label="Reddit community (r/Boardtape)"><span>Reddit</span><svg
+                  class="icon icon-arrow" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                  stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/issues" target="_blank"
+                rel="noopener noreferrer"><span>Issues</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+            <li><a class="footer-col__link" href="https://github.com/Boardtape/boardtape/releases" target="_blank"
+                rel="noopener noreferrer"><span>Releases</span><svg class="icon icon-arrow" width="10" height="10"
+                  viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" />
+                </svg></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-meta">Open Source · <a class="footer-colophon__link"
+            href="https://github.com/Boardtape/boardtape/blob/main/LICENSE" target="_blank"
+            rel="noopener noreferrer">AGPL-3.0-or-later</a> · <a class="footer-colophon__link"
+            href="/privacy/">Privacy</a> · <a class="footer-colophon__link" href="/legal/">Legal</a></p>
+        <p class="footer-colophon">
+          Built by <a class="footer-colophon__link" href="https://andrew.egenes.family/" target="_blank"
+            rel="noopener noreferrer">Andrew Egenes</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>

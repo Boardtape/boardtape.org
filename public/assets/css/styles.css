@@ -380,12 +380,14 @@ main > .band:last-child {
 }
 
 .site-nav__link:hover,
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current="page"],
+.site-nav__link[aria-current="true"] {
   color: var(--ink-primary);
   border-bottom-color: var(--accent);
 }
 
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current="page"],
+.site-nav__link[aria-current="true"] {
   font-weight: 700;
 }
 
@@ -4003,27 +4005,12 @@ dialog.ui-lightbox::backdrop {
   grid-row: 1;
 }
 
-.film-item__actions > .film-item__cta,
-.film-item__actions > .film-item__cta-group {
+.film-item__actions > .film-item__cta {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   align-self: start;
   z-index: 1;
-}
-
-.film-item__cta-group {
-  display: grid;
-  justify-items: end;
-  gap: 0.4rem;
-  max-width: 19rem;
-}
-
-.film-item__note {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--ink-secondary);
-  text-align: right;
 }
 
 .film-item .film__text {
@@ -4077,18 +4064,11 @@ dialog.ui-lightbox::backdrop {
     width: 100%;
   }
 
-  .film-item__actions > .film-item__cta,
-  .film-item__actions > .film-item__cta-group {
+  .film-item__actions > .film-item__cta {
     grid-column: 1;
     grid-row: 2;
     justify-self: stretch;
     width: 100%;
-    max-width: none;
-    justify-items: stretch;
-  }
-
-  .film-item__note {
-    text-align: left;
   }
 }
 
@@ -4119,4 +4099,16 @@ dialog.ui-lightbox::backdrop {
     height: 1.5rem;
     transform: translateX(2px);
   }
+}
+
+/* Shared inline text links */
+.inline-link {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inline-link:hover {
+  color: var(--accent-hover);
 }

@@ -610,8 +610,8 @@ def render_html(data: dict[str, Any]) -> str:
 
   <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="/assets/css/reset.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=25">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=8">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=26">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=9">
   <script src="/assets/js/main.js?v=10" defer></script>
 </head>
 
@@ -904,6 +904,7 @@ def render_html(data: dict[str, Any]) -> str:
           <ul class="footer-col__list">
             <li><a class="footer-col__link" href="/">Overview</a></li>
             <li><a class="footer-col__link" href="/compatibility/">Compatibility</a></li>
+            <li><a class="footer-col__link" href="/compatibility/music-assistant/">Music Assistant</a></li>
             <li><a class="footer-col__link" href="/compare/">Compare</a></li>
             <li><a class="footer-col__link" href="/changelog/" aria-current="page">Changelog</a></li>
           </ul>
