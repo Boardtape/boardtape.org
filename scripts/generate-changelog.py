@@ -587,15 +587,15 @@ def render_html(data: dict[str, Any]) -> str:
   <meta property="og:description"
     content="Release highlights for Boardtape, the self-hosted archiver for DJ sets and concerts, with links to full notes and an Atom feed.">
   <meta property="og:url" content="https://boardtape.org/changelog/">
-  <meta property="og:image" content="https://boardtape.org/assets/img/og-card-concert.png">
+  <meta property="og:image" content="https://boardtape.org/assets/img/og-card-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A pixel-art concert on a big stage, with the words: Your favorite rendition was performed live.">
+  <meta property="og:image:alt" content="The words Bring the show home, beside a pixel-art living room with a concert on its screen.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Changelog and Release Notes · Boardtape">
   <meta name="twitter:description"
     content="Release highlights for Boardtape, the self-hosted archiver for DJ sets and concerts, with links to full notes and an Atom feed.">
-  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-concert.png">
+  <meta name="twitter:image" content="https://boardtape.org/assets/img/og-card-home.png">
   <meta name="theme-color" content="#DFE1D4">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -895,7 +895,7 @@ def render_html(data: dict[str, Any]) -> str:
             </div>
           </div>
           <p class="footer-brand__desc">
-            Self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
+            Bring the show home. A self-hosted live performance archiver for DJ sets, concerts, and radio sessions.
           </p>
         </div>
 

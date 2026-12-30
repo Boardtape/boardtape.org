@@ -184,6 +184,14 @@ The aesthetic rejects three common visual traps: glossy consumer streaming UI (n
 - Two self-hosted SIL OFL 1.1 typefaces: **Overused Grotesk** for bold display and readable prose, paired with **Commit Mono** for tabular timecodes, stamps, and CLI readouts.
 - Tactile, mechanical motion using snapped easing (`cubic-bezier(0.16, 1, 0.3, 1)`), discrete 4-step meter transitions, and 12-step cassette reel rotation—collapsed cleanly under `prefers-reduced-motion: reduce`.
 
+## Tagline
+
+**Bring the show home.**
+
+- **Exact spelling:** Capital `B`, everything else lowercase, ending with a period (`Bring the show home.`). Keep the exact same casing and punctuation inside social titles such as `Boardtape: Bring the show home.`.
+- **Never stands alone:** Always pair the tagline with a plain descriptive line explaining that Boardtape is a self-hosted audio archiver for DJ sets, concerts, festival streams, and radio sessions. Because Boardtape keeps audio recordings—it does not sell tickets, stream concerts, or save video—the tagline must not appear without nearby context.
+- **History:** Replaces the previous tagline `"Own your live sets."` and its longer forms (`"Not a folder of nameless MP3s."` and `"Not nameless MP3s."`).
+
 ## Colors
 
 Boardtape's palette pairs warm olive-tinted hardware putty neutrals with dark graphite-olive ink and a single disciplined **Broadcast Cobalt** signal hue, authored in OKLCH for predictable perceptual contrast (WCAG AA verified in `public/assets/css/tokens.css`). The root sets `color-scheme: light`—Boardtape is light-first with intentional inverted dark hardware bands, not a global dark-mode interface. Text selection (`::selection`) fills with Broadcast Cobalt and Cobalt Ink on light surfaces, inverting to Cobalt Ink fill with Broadcast Cobalt text inside `[data-theme-surface="accent"]` bands.
