@@ -56,3 +56,10 @@ To sync merged PRs and releases automatically from `Boardtape/boardtape` (includ
 ```sh
 python3 scripts/generate-brand-assets.py
 ```
+
+- Social banners, link-preview cards, and the README hero in `public/assets/img/` are generated from `scripts/generate-youtube-assets.py` and `scripts/generate-social-assets.py` (sharing tokens, font loading, the pixel mark, and cassette drawing via `scripts/social_assets_common.py`, with waveform cell data in `scripts/social_waveforms.py`):
+
+```sh
+python3 scripts/generate-youtube-assets.py
+python3 scripts/generate-social-assets.py
+```

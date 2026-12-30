@@ -4,69 +4,48 @@
 from __future__ import annotations
 
 import argparse
-import io
 import math
-import re
-import xml.etree.ElementTree as ET
+import sys
 from pathlib import Path
 
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = ROOT / "public" / "index.html"
-FONTS_DIR = ROOT / "public" / "assets" / "fonts"
-OUT_DIR = ROOT / "public" / "assets" / "img"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# Exact 16x20 pixel mark rectangles (canonical Boardtape B logomark)
-MARK_RECTS: list[tuple[int, int, int, int]] = [
-    (0, 0, 12, 1),
-    (0, 1, 14, 1),
-    (0, 2, 15, 2),
-    (0, 4, 5, 2),
-    (11, 4, 5, 2),
-    (0, 7, 5, 1),
-    (10, 7, 5, 1),
-    (0, 8, 14, 1),
-    (0, 9, 2, 1),
-    (12, 9, 2, 1),
-    (0, 10, 14, 1),
-    (0, 11, 15, 1),
-    (0, 12, 5, 1),
-    (11, 12, 5, 1),
-    (0, 14, 5, 2),
-    (11, 14, 5, 2),
-    (0, 16, 16, 1),
-    (0, 17, 15, 1),
-    (0, 18, 3, 1),
-    (6, 18, 2, 1),
-    (11, 18, 3, 1),
-    (0, 19, 13, 1),
-]
-
-# Design tokens from DESIGN.md & existing social banners
-BG_DARK = "#0C0E08"          # Matte Rack Bay
-DOT_DARK = "#191C14"         # Hardware dot plane
-GUIDE_LINE = "#161912"       # Subtle vertical column guides
-RACK_RAIL = "#1D2218"        # Horizontal framing rails (TV area)
-COBALT = "#154FC3"           # Broadcast Cobalt
-COBALT_MID = "#2665E0"       # Mid cobalt waveform
-COBALT_BRIGHT = "#4B86F5"    # Core / highlighted cobalt on hardware
-COBALT_DIM = "#0D2558"       # Waveform halo / dither
-INK = "#12150B"              # Graphite-Olive Ink
-WHITE = "#FFFFFF"
-SILKSCREEN = "#E4E6DB"       # Hardware Silkscreen Ink
-ELEVATED = "#ECEEE4"         # Bright Index Sheet
-META_INK = "#A0A398"         # Hardware Metadata Ink
-MUTED_INK = "#7B8270"        # Secondary hardware metadata
-LED_GREEN = "#6DCD7E"        # Ready LED on Hardware
-LED_GREEN_MID = "#34B861"    # VU meter green
-LED_UNLIT = "#242A1F"        # Unlit VU segment
-AMBER = "#E8A438"            # Peak hold / REC LED
-BAY_BORDER = "#2B3224"       # Hardware panel frame
-TAPE_BG = "#F7F7F0"          # Writable console label tape strip
-TAPE_RULE = "#B8BCA9"        # Tape dashed divider
+from social_assets_common import (
+    AMBER,
+    BAY_BORDER,
+    BG_DARK,
+    COBALT,
+    COBALT_BRIGHT,
+    COBALT_DIM,
+    COBALT_MID,
+    DOT_DARK,
+    GUIDE_LINE,
+    INK,
+    LED_GREEN,
+    LED_GREEN_MID,
+    LED_UNLIT,
+    META_INK,
+    MUTED_INK,
+    OUT_DIR,
+    RACK_RAIL,
+    ROOT,
+    SILKSCREEN,
+    TAGLINE,
+    TAPE_BG,
+    TAPE_RULE,
+    WHITE,
+    draw_cassette,
+    draw_mark_pil,
+    draw_tracked_text,
+    load_font_bytes,
+    make_font,
+    measure_tracked_text,
+    parse_cassette_rects,
+    rgb,
+    rgba,
+)
 
 # Official YouTube banner dimensions & safe zones
 BANNER_W = 2560
@@ -77,232 +56,6 @@ MOBILE_LEFT = 507            # (2560 - 1546) // 2
 MOBILE_RIGHT = 2053          # MOBILE_LEFT + 1546
 TABLET_LEFT = 352            # (2560 - 1855) // 2
 TABLET_RIGHT = 2207          # TABLET_LEFT + 1855
-
-
-def rgb(hex_color: str) -> tuple[int, int, int]:
-    h = hex_color.lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
-
-
-def rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
-    r, g, b = rgb(hex_color)
-    return (r, g, b, alpha)
-
-
-def load_font_bytes() -> dict[str, bytes]:
-    """Convert repo WOFF2 fonts into in-memory TTF/OTF bytes for Pillow."""
-    og_vf = TTFont(FONTS_DIR / "OverusedGroteskRoman-VF.woff2")
-    og_bold = instantiateVariableFont(og_vf, {"wght": 800})
-    og_bold.flavor = None
-    og_buf = io.BytesIO()
-    og_bold.save(og_buf)
-
-    cm_400 = TTFont(FONTS_DIR / "CommitMono-400-Regular.woff2")
-    cm_400.flavor = None
-    cm400_buf = io.BytesIO()
-    cm_400.save(cm400_buf)
-
-    cm_700 = TTFont(FONTS_DIR / "CommitMono-700-Regular.woff2")
-    cm_700.flavor = None
-    cm700_buf = io.BytesIO()
-    cm_700.save(cm700_buf)
-
-    return {
-        "display_800": og_buf.getvalue(),
-        "mono_400": cm400_buf.getvalue(),
-        "mono_700": cm700_buf.getvalue(),
-    }
-
-
-def make_font(font_bytes: bytes, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(io.BytesIO(font_bytes), size=size)
-
-
-def measure_tracked_text(
-    draw: ImageDraw.ImageDraw,
-    text: str,
-    font: ImageFont.FreeTypeFont,
-    tracking: float,
-) -> float:
-    if not text:
-        return 0.0
-    total = 0.0
-    for idx, ch in enumerate(text):
-        total += draw.textlength(ch, font=font)
-        if idx < len(text) - 1:
-            total += tracking
-    return total
-
-
-def draw_tracked_text(
-    canvas: Image.Image,
-    xy: tuple[float, float],
-    text: str,
-    font_bytes: bytes,
-    size: float,
-    tracking: float,
-    fill: str,
-    anchor_y: str = "top",
-    align: str = "left",
-    supersample: int = 2,
-) -> tuple[float, float]:
-    """Render tracked text crisply via supersampling and return (width, height)."""
-    ss_font = make_font(font_bytes, max(1, round(size * supersample)))
-    ss_tracking = tracking * supersample
-    probe = Image.new("RGBA", (1, 1), (0, 0, 0, 0))
-    pd = ImageDraw.Draw(probe)
-    ss_w = math.ceil(measure_tracked_text(pd, text, ss_font, ss_tracking)) + 16 * supersample
-
-    ascent, descent = ss_font.getmetrics()
-    pad_y = 6 * supersample
-    ss_h = ascent + descent + pad_y * 2
-
-    layer = Image.new("RGBA", (ss_w, ss_h), (0, 0, 0, 0))
-    ld = ImageDraw.Draw(layer)
-    cursor_x = 8.0 * supersample
-    baseline_y = pad_y + ascent
-    color = rgba(fill)
-
-    for idx, ch in enumerate(text):
-        ld.text((cursor_x, baseline_y), ch, font=ss_font, fill=color, anchor="ls")
-        cursor_x += ld.textlength(ch, font=ss_font)
-        if idx < len(text) - 1:
-            cursor_x += ss_tracking
-
-    out_w = max(1, round(ss_w / supersample))
-    out_h = max(1, round(ss_h / supersample))
-    rendered = layer.resize((out_w, out_h), resample=Image.Resampling.LANCZOS)
-
-    text_w = (cursor_x - 8.0 * supersample) / supersample
-    x, y = xy
-    if align == "center":
-        paste_x = round(x - text_w / 2.0 - 8.0)
-    elif align == "right":
-        paste_x = round(x - text_w - 8.0)
-    else:
-        paste_x = round(x - 8.0)
-
-    if anchor_y == "baseline":
-        paste_y = round(y - baseline_y / supersample)
-    elif anchor_y == "middle":
-        bbox = rendered.getbbox()
-        if bbox:
-            mid = (bbox[1] + bbox[3]) / 2.0
-            paste_y = round(y - mid)
-        else:
-            paste_y = round(y - out_h / 2.0)
-    else:
-        bbox = rendered.getbbox()
-        top = bbox[1] if bbox else 0
-        paste_y = round(y - top)
-
-    canvas.alpha_composite(rendered, (paste_x, paste_y))
-    bbox = rendered.getbbox()
-    vis_h = (bbox[3] - bbox[1]) if bbox else size
-    return (text_w, float(vis_h))
-
-
-def draw_mark_pil(
-    draw: ImageDraw.ImageDraw,
-    origin_x: int,
-    origin_y: int,
-    scale: int,
-    fill: tuple[int, ...],
-) -> None:
-    for x, y, w, h in MARK_RECTS:
-        x0 = origin_x + x * scale
-        y0 = origin_y + y * scale
-        x1 = x0 + w * scale - 1
-        y1 = y0 + h * scale - 1
-        draw.rectangle([x0, y0, x1, y1], fill=fill)
-
-
-def parse_cassette_rects() -> list[tuple[float, float, float, float, str]]:
-    """Extract positioned <rect> elements from <svg class="cassette-svg"> in public/index.html."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    match = re.search(r'<svg class="cassette-svg".*?</svg>', html, re.S)
-    if not match:
-        raise RuntimeError("Could not locate cassette-svg in public/index.html")
-    root = ET.fromstring(match.group(0))
-
-    rects: list[tuple[float, float, float, float, str]] = []
-
-    def walk(node: ET.Element, tx: float, ty: float, fill: str) -> None:
-        tag = node.tag.split("}")[-1]
-        cur_fill = node.attrib.get("fill", fill)
-        cur_tx, cur_ty = tx, ty
-        transform = node.attrib.get("transform", "")
-        if transform:
-            tm = re.search(r"translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)", transform)
-            if tm:
-                cur_tx += float(tm.group(1))
-                cur_ty += float(tm.group(2))
-        if tag == "rect":
-            x = float(node.attrib["x"]) + cur_tx
-            y = float(node.attrib["y"]) + cur_ty
-            w = float(node.attrib["width"])
-            h = float(node.attrib["height"])
-            if cur_fill:
-                rects.append((x, y, w, h, cur_fill))
-        elif tag in ("svg", "g"):
-            for child in node:
-                walk(child, cur_tx, cur_ty, cur_fill)
-
-    walk(root, 0.0, 0.0, "")
-    if not rects:
-        raise RuntimeError("No rectangles parsed from cassette-svg")
-    return rects
-
-
-def draw_cassette(
-    canvas: Image.Image,
-    origin_x: int,
-    origin_y: int,
-    scale: int,
-    rects: list[tuple[float, float, float, float, str]],
-    fonts: dict[str, bytes],
-) -> tuple[int, int]:
-    """Draw Boardtape's canonical 180x84 pixel cassette at exact integer scale."""
-    draw = ImageDraw.Draw(canvas)
-    for x, y, w, h, fill in rects:
-        # Skip the footer's light-background dither shadow (y >= 80, #B4B9A6)
-        if fill.upper() == "#B4B9A6" or y >= 80:
-            continue
-        x0 = origin_x + round(x * scale)
-        y0 = origin_y + round(y * scale)
-        x1 = origin_x + round((x + w) * scale) - 1
-        y1 = origin_y + round((y + h) * scale) - 1
-        draw.rectangle([x0, y0, x1, y1], fill=rgba(fill))
-
-    # Label text inside the white title area (y: 10..20 SVG units => scale * 10..20)
-    draw_tracked_text(
-        canvas,
-        (origin_x + 45 * scale, origin_y + 15.0 * scale),
-        "BOARDTAPE",
-        fonts["display_800"],
-        size=6.2 * scale,
-        tracking=0.45 * scale,
-        fill=INK,
-        anchor_y="middle",
-        align="left",
-        supersample=4,
-    )
-
-    # Subtitle inside cobalt stripe (y: 25..30 SVG units => scale * 25..30)
-    draw_tracked_text(
-        canvas,
-        (origin_x + 45 * scale, origin_y + 27.5 * scale),
-        "SIDE A · C-90 · LIVE SET",
-        fonts["mono_700"],
-        size=3.05 * scale,
-        tracking=0.28 * scale,
-        fill=ELEVATED,
-        anchor_y="middle",
-        align="left",
-        supersample=4,
-    )
-
-    return (180 * scale, 84 * scale)
 
 
 def draw_waveform(canvas: Image.Image) -> None:
@@ -648,7 +401,7 @@ def draw_mobile_safe_center(
 
     # Dynamically choose headline size so it stays well inside x: 1152..2000
     probe_draw = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    headline = "Own your live sets."
+    headline = TAGLINE
     headline_size = 86
     headline_tracking = -2.2
     while headline_size >= 64:
