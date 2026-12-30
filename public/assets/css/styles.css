@@ -380,12 +380,14 @@ main > .band:last-child {
 }
 
 .site-nav__link:hover,
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current="page"],
+.site-nav__link[aria-current="true"] {
   color: var(--ink-primary);
   border-bottom-color: var(--accent);
 }
 
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current="page"],
+.site-nav__link[aria-current="true"] {
   font-weight: 700;
 }
 
@@ -3999,7 +4001,7 @@ dialog.ui-lightbox::backdrop {
 }
 
 .film-item__actions > .film__text {
-  grid-column: 1 / -1;
+  grid-column: 1;
   grid-row: 1;
 }
 
@@ -4119,4 +4121,16 @@ dialog.ui-lightbox::backdrop {
     height: 1.5rem;
     transform: translateX(2px);
   }
+}
+
+/* Shared inline text links */
+.inline-link {
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inline-link:hover {
+  color: var(--accent-hover);
 }
